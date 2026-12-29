@@ -1,6 +1,10 @@
-# Used by the gallery only. The published JAR has no dependency at all.
+# Used by the gallery and by the IDE only. The published JAR has no dependency at all.
 [versions]
 jte = "3.2.4"
+# The one that jte-kotlin brings along.
+kotlin = "2.2.20"
 
 [libraries]
 jte-kotlin = { group = "gg.jte", name = "jte-kotlin", version.ref = "jte" }
+jte-runtime = { group = "gg.jte", name = "jte-runtime", version.ref = "jte" }
+kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }

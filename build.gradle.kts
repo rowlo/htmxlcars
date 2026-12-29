@@ -13,7 +13,13 @@ version = "0.1.0-SNAPSHOT"
 //   jte/lcars/**                    the templates, as source: jte compiles them together with the templates of the app
 //   META-INF/resources/lcars/**     stylesheet, font, scripts, which Spring Boot and every servlet container serve at /lcars/
 //
-// It holds no class and has no dependency.
+// It holds no class and has no dependency. The two below are for the IDE: without them it knows neither listOf nor Content in
+// a template.
+
+dependencies {
+    compileOnly(libs.jte.runtime)
+    compileOnly(libs.kotlin.stdlib)
+}
 
 val stylesheets: File = file("src/main/css")
 
@@ -37,6 +43,7 @@ tasks.processResources {
     inputs.property("stylesheetHash", hash)
     from("src/main/jte") {
         into("jte")
+        exclude(".jteroot") // marks the folder for the jte plugin of IntelliJ
         filter { line -> line.replace("@stylesheetHash@", hash) }
     }
     into("META-INF/resources/lcars") { from(bundleStylesheet, "src/main/font") }
@@ -65,6 +72,7 @@ val gallery: SourceSet = sourceSets.create("gallery")
 
 dependencies {
     "galleryImplementation"(libs.jte.kotlin)
+    "galleryCompileOnly"(libs.kotlin.stdlib) // for the IDE, too: jte-kotlin has it at run time only
     "galleryRuntimeOnly"(files(tasks.jar))
 }
 
@@ -75,7 +83,8 @@ val galleryTemplates = tasks.register<Sync>("galleryTemplates") {
         eachFile { path = path.removePrefix("jte/") }
         includeEmptyDirs = false
     }
-    from("src/gallery/jte")
+    // lcars is a link to src/main/jte/lcars: the kte plugin of IntelliJ looks for templates below one .jteroot only.
+    from("src/gallery/jte") { exclude(".jteroot", "lcars") }
     into(layout.buildDirectory.dir("gallery-templates"))
 }
 
