@@ -8,20 +8,36 @@
 @param menuLabel: String = "Menu"
 @param fixed: Boolean = true
 @param color: String? = null
+@param topMenu: Content? = null
+@param bottomMenu: Content? = null
 
 <%--
     The standard LCARS page: a bar above, a sidebar, a bar below, joined by two elbows. The slots take buttons, titles and
     spacers directly, without a bar or column around them.
     Below 40rem of width the sidebar turns into a menu that [menuLabel] opens from the bottom bar. A menu button that swaps
     content instead of loading a page closes the menu with popoverTarget = "<id>-menu", popoverTargetAction = "hide".
+    [topMenu] and [bottomMenu] are what follows [topbar] and [bottombar] in their bars, but on a narrow screen the buttons in
+    them move into the menu, too, so that each bar stays one clean line. A title or spacer in them shows in the bar only.
+    Both slots are rendered twice, once for the bar and once for the menu: nothing in them may have an id.
     [fixed] keeps the frame in place and scrolls the content; without it, the whole page scrolls.
 --%>
 <div id="${id}" class="lcars-frame${if (fixed) " lcars-layout--fixed" else ""}" data-lcars-color="${color}">
-    <header class="lcars-bar lcars-frame__top">${topbar}</header>
-    <nav id="${id}-menu" class="lcars-menu" popover="auto" aria-label="${menuLabel}">${sidebar}</nav>
+    <header class="lcars-bar lcars-frame__top">${topbar}@if(topMenu != null)<div class="lcars-frame__entries">${topMenu}</div>@endif</header>
+    <nav id="${id}-menu" class="lcars-menu" popover="auto" aria-label="${menuLabel}">
+        @if(topMenu != null)
+            <div class="lcars-menu__entries">${topMenu}</div>
+        @endif
+        ${sidebar}
+        @if(bottomMenu != null)
+            <div class="lcars-menu__entries">${bottomMenu}</div>
+        @endif
+    </nav>
     <main class="lcars-layout__content">${content}</main>
     <footer class="lcars-bar lcars-frame__bottom">
         <button type="button" class="lcars-button lcars-chrome lcars-menu-button" popovertarget="${id}-menu">${menuLabel}</button>
         ${bottombar}
+        @if(bottomMenu != null)
+            <div class="lcars-frame__entries">${bottomMenu}</div>
+        @endif
     </footer>
 </div>

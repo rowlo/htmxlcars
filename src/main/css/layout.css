@@ -3,7 +3,8 @@
  * height. Here one markup serves every size and media queries arrange it:
  *
  *   40rem and wider   the full frame with its elbows; the sidebar stands beside the content
- *   narrower          bar, content, bar; the sidebar is a menu that slides up from a button in the bottom bar
+ *   narrower          bar, content, bar; the sidebar is a menu that slides up from a button in the bottom bar,
+ *                     together with what the bars of a frame give away
  *   lower than 31rem  a phone in landscape: the full frame with thinner chrome (tokens.css). Around a guide layout with a
  *                     menu of its own the frame gives way altogether
  *
@@ -76,6 +77,16 @@
         > .lcars-spacer { display: none; }
     }
 
+    /* What a frame has in its bars or, on a narrow screen, in its menu. The box itself is none: bar and menu arrange the
+       buttons like their own. */
+    .lcars-frame__entries { display: contents; }
+
+    .lcars-menu__entries {
+        display: contents;
+
+        > :is(.lcars-title, .lcars-spacer) { display: none; }
+    }
+
     .lcars-analytical__alternate { display: flex; flex-wrap: wrap; gap: var(--lcars-gap); > .lcars-button { flex: 1 1 auto; } }
 
     .lcars-slide {
@@ -88,12 +99,13 @@
     /* The bars stay on screen here, so they give up their empty length before they wrap; the end cap fills the rest. */
     @media (width < 40rem) {
         :is(.lcars-frame, .lcars-page) > .lcars-bar > .lcars-spacer:not(:last-child) { display: none; }
+        .lcars-frame__entries { display: none; }
     }
 
     /* ---- wide: the frame closes ---- */
 
     @media (width >= 40rem) {
-        .lcars-menu-button { display: none; }
+        :is(.lcars-menu-button, .lcars-menu__entries) { display: none; }
 
         .lcars-menu,
         .lcars-menu:popover-open {

@@ -319,6 +319,29 @@ const steps = {
         assert.equal(await page.locator(".lcars-guide__content").evaluate((element) => element.scrollTop), 200)
         assert.equal(await page.locator(".lcars-layout__content").evaluate((element) => element.scrollHeight - element.clientHeight), 0)
     },
+    async "on a phone each bar of the frame is one line, and the menu holds the buttons of the bars, too"(page, browser) {
+        const heights = (tab) => tab.evaluate(() => [".lcars-frame__top", ".lcars-frame__bottom"].map((bar) => document.querySelector(bar).getBoundingClientRect().height))
+        for (const width of [390, 320]) {
+            const phone = await (await browser.newContext({ ...PHONE, viewport: { width, height: 844 } })).newPage()
+            // The theme with the longest name, because the bottom bar shows it.
+            await phone.request.post(`${BASE}/api/theme?name=cardassian`)
+            for (const path of ["index", "buttons", "blocks", "forms", "feedback", "text", "live", "themes", "guide"]) {
+                await phone.goto(`${BASE}/${path}.html`)
+                await phone.evaluate(() => document.fonts.ready)
+                assert.deepEqual(await heights(phone), [44, 44], `${path} at ${width}`)
+            }
+            const analytical = phone.getByRole("link", { name: "Analytical" })
+            assert.ok(!(await analytical.isVisible()))
+            await phone.getByRole("button", { name: "Menu" }).tap()
+            const entries = await phone.locator(".lcars-menu .lcars-button:visible").allTextContents()
+            assert.deepEqual(entries, ["Analytical", "Guide", "Slide", "Message", "Chrome", "Buttons", "Blocks", "Forms", "Feedback", "Text", "Live", "Themes"])
+            await analytical.tap()
+            await phone.waitForURL("**/analytical.html")
+        }
+        await page.goto(`${BASE}/index.html`)
+        assert.equal(await page.getByRole("link", { name: "Analytical" }).count(), 1)
+        assert.ok(await page.locator(".lcars-frame__top").getByRole("link", { name: "Analytical" }).isVisible())
+    },
     async "on a phone the sidebar is a menu, on a desktop it stands in the frame"(page, browser) {
         await page.goto(`${BASE}/index.html`)
         const live = page.getByRole("link", { name: "Live" })

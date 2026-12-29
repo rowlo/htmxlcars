@@ -14,6 +14,8 @@
         topbar = @`
             @template.lcars.components.title(text = title, level = 1)
             @template.lcars.components.spacer()
+        `,
+        topMenu = @`
             @template.lcars.components.button(label = "Analytical", href = "/analytical.html", color = "primary-alt-2")
             @template.lcars.components.button(label = "Guide", href = "/guide.html", current = current == "guide")
             @template.lcars.components.button(label = "Slide", href = "/slide.html", color = "primary-alt-3")
@@ -33,6 +35,8 @@
         bottombar = @`
             @template.lcars.components.spacer()
             @template.gallery.fragments.theme-switcher(theme = Theme.current(theme))
+        `,
+        bottomMenu = @`
             @template.lcars.components.title(text = "htmxlcars")
         `,
         content = if (full) content else @`<div class="lcars-layout__center">${content}</div>`)

@@ -108,7 +108,7 @@ Each template opens with its parameters and a comment on their values.
 | `lcars.layouts` | |
 |---|---|
 | `document` | the HTML page: stylesheet, theme, red alert |
-| `frame` | the standard page: bars, sidebar, elbows. On a phone the sidebar is a menu |
+| `frame` | the standard page: bars, sidebar, elbows. On a phone the sidebar is a menu, and `topMenu` and `bottomMenu` move there from the bars |
 | `scripts` | the script tags, for an app with its own document template |
 | `page` | two bars without a sidebar, for a login or a message |
 | `analytical` | the bridge console: a status window above the content |
@@ -166,7 +166,7 @@ frame. The media queries do the rest:
 | | |
 |---|---|
 | from 40rem of width | the full frame with elbows |
-| below | the sidebar becomes a menu, opened from the bottom bar |
+| below | the sidebar becomes a menu, opened from the bottom bar. The buttons in `topMenu` and `bottomMenu` of a `frame` move into it, so the bars stay one line |
 | below 31rem of height | thinner bars, for a phone in landscape. Around a `guide` with a `menu` the frame disappears, and its menu moves into the guide |
 | `pointer: coarse` | bars and buttons 44 px high |
 | `prefers-reduced-motion` | no blinking |
