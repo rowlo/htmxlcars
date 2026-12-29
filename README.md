@@ -1,8 +1,24 @@
 # htmxlcars
 
+## tl;dr
+
+Run this and see it live on <http://localhost:8080>:
+
+```
+./gradlew serveGallery
+```
+
+## What it is
+
 The LCARS interface of [htmLCARS](https://github.com/Xiphoseer/htmlcars) as [jte](https://jte.gg) templates (`.kte`) for
 htmx 4, in a JAR. The JAR holds templates, one stylesheet, one font and two small scripts. It holds no class and has no
 dependency.
+
+![The Themes page of the gallery: a click on the frame of a card puts the page on its theme, first voyager, then andorian, then klingon](docs/images/theme-switch.gif)
+
+| Desktop: the layout `guide` | Tablet: blocks in a `frame` | Phone: the same `frame` |
+|---|---|---|
+| <img src="docs/images/guide-desktop.png" width="480" alt="Overview and details side by side in the theme uss-na"> | <img src="docs/images/blocks-tablet.png" width="225" alt="Containers, a table and signs beside the sidebar"> | <img src="docs/images/live-phone.png" width="140" alt="Clock, stardate and a form; the sidebar is a menu in the bottom bar"> |
 
 ```
 jte/lcars/**                    the templates, as source

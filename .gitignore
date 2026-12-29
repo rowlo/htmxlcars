@@ -8,6 +8,9 @@
 /.kotlin/
 /jte-classes/
 
+# Originals of recordings and other scratch files
+/tmp/
+
 # Editors and operating systems
 .idea/
 *.iml
