@@ -1,0 +1,25 @@
+@param query: Map<String, List<String>>
+
+@template.gallery.fragments.document(title = "Message", alert = true, content = @`
+    @template.lcars.layouts.page(
+        info = "LCARS access 47",
+        topbar = @`
+            @template.lcars.components.title(text = "LCARS")
+            @template.lcars.components.button(label = "Home", href = "/index.html")
+            @template.lcars.components.spacer()
+        `,
+        bottombar = @`
+            @template.lcars.components.spacer()
+            @template.lcars.components.title(text = "Console 1337")
+        `,
+        content = @`
+            @template.lcars.components.message(role = "alert", content = @`
+                <h1>Red alert</h1>
+                <h2>Please stand by</h2>
+                <h3>Starfleet command</h3>
+                <h4>Alpha - Epsilon - Theta</h4>
+                <h5>Management console</h5>
+                <h6>Library Computer Access and Retrieval System</h6>
+            `)
+        `)
+`)

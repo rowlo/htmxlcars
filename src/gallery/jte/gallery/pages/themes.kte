@@ -1,0 +1,30 @@
+@import gallery.Theme
+
+@param query: Map<String, List<String>>
+
+@template.gallery.fragments.page(title = "Themes", current = "themes", content = @`
+    @template.lcars.components.cards(content = @`
+        @for(theme in Theme.NAMES + listOf("blue-alert", "yellow-alert", "red-alert"))
+            <%-- An alert is a state, not a theme to stay on. --%>
+            !{val request = if (theme in Theme.NAMES) "/api/theme?name=" + theme else null}
+            <div class="${if (request != null) "gallery-clickable" else null}" data-lcars-theme="${theme}" hx-post="${request}" hx-swap="none"
+                 hx-trigger="${if (request != null) "click[!target.closest('.lcars-container__inlay')]" else null}">
+                @template.lcars.components.container(title = theme, actions = if (request == null) null else @`
+                    @template.gallery.fragments.theme-select(name = theme, theme = Theme.current("voyager"))
+                `, content = @`
+                    @template.lcars.components.bar(size = "smaller", content = @`
+                        @template.lcars.components.title(text = "Bar")
+                        @template.lcars.components.spacer()
+                    `)
+                    <br>
+                    @template.lcars.components.button-grid(content = @`
+                        @for(color in listOf("primary", "primary-alt-1", "primary-alt-2", "primary-alt-3", "secondary", "secondary-alt-1", "secondary-alt-2", "secondary-alt-3"))
+                            @template.lcars.components.button(label = color.replace("ary", "").replace("-alt", ""), color = color)
+                        @endfor
+                    `)
+                    <p>Text with <a href="#">a link</a> and <a href="#" class="lcars-link-alt">another</a>.</p>
+                `)
+            </div>
+        @endfor
+    `)
+`)

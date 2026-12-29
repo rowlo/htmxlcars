@@ -1,0 +1,5 @@
+/* What only the gallery needs. The components take their styles from lcars.css. */
+
+/* A card whose frame takes a click. The samples inside it do not. */
+.gallery-clickable { cursor: pointer; }
+.gallery-clickable .lcars-container__inlay { cursor: auto; }

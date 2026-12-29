@@ -1,0 +1,25 @@
+@import gg.jte.Content
+
+@param id: String
+@param title: String
+@param content: Content
+@param actions: Content? = null
+@param closeLabel: String = "Close"
+@param color: String? = null
+
+<%--
+    A modal dialog without JavaScript: a button with command = "show-modal", commandFor = "<id>" opens it, and Escape, a
+    click beside it or the close button closes it. A button in [actions] that also sends a request closes the dialog with
+    command = "close", commandFor = "<id>".
+--%>
+<dialog id="${id}" class="lcars-dialog" closedby="any" aria-labelledby="${id}-title" data-lcars-color="${color}">
+    <div class="lcars-bar lcars-bar--start-square">
+        <h2 id="${id}-title" class="lcars-title">${title}</h2>
+    </div>
+    <div class="lcars-dialog__content">${content}</div>
+    <div class="lcars-bar lcars-bar--start-none">
+        <div class="lcars-spacer" aria-hidden="true"></div>
+        ${actions}
+        <button type="button" class="lcars-button lcars-chrome" command="close" commandfor="${id}">${closeLabel}</button>
+    </div>
+</dialog>

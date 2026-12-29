@@ -1,0 +1,37 @@
+@param hxPost: String
+@param formula: String = ""
+@param log: List<String> = listOf()
+@param id: String = "lcars-calculator"
+
+<%--
+    The calculator of htmLCARS without its JavaScript. Every key posts the form: [formula] and [log] as they are shown, and
+    the pressed "key" (0 to 9, +, −, ×, ÷, =, C). The endpoint renders this template again with the new formula and log, so
+    it keeps no state. An entry of [log] reads "2+3 = 5". A click on it posts what is before " = " as "recall" instead of a
+    "key", and the endpoint makes that the formula again. All buttons have ids, which lets htmx give the focus back after the swap.
+--%>
+<form id="${id}" class="lcars-calculator" method="post" action="${hxPost}" hx-post="${hxPost}" hx-target="this" hx-swap="outerHTML">
+    <input type="hidden" name="formula" value="${formula}">
+    <output class="lcars-calculator__display lcars-field lcars-chrome">${formula}</output>
+    <button id="${id}-7" type="submit" name="key" value="7" class="lcars-button lcars-chrome">7</button>
+    <button id="${id}-8" type="submit" name="key" value="8" class="lcars-button lcars-chrome">8</button>
+    <button id="${id}-9" type="submit" name="key" value="9" class="lcars-button lcars-chrome">9</button>
+    <button id="${id}-plus" type="submit" name="key" value="+" class="lcars-button lcars-chrome" data-lcars-color="primary" aria-label="plus">+</button>
+    <button id="${id}-4" type="submit" name="key" value="4" class="lcars-button lcars-chrome">4</button>
+    <button id="${id}-5" type="submit" name="key" value="5" class="lcars-button lcars-chrome">5</button>
+    <button id="${id}-6" type="submit" name="key" value="6" class="lcars-button lcars-chrome">6</button>
+    <button id="${id}-minus" type="submit" name="key" value="−" class="lcars-button lcars-chrome" data-lcars-color="primary" aria-label="minus">−</button>
+    <button id="${id}-1" type="submit" name="key" value="1" class="lcars-button lcars-chrome">1</button>
+    <button id="${id}-2" type="submit" name="key" value="2" class="lcars-button lcars-chrome">2</button>
+    <button id="${id}-3" type="submit" name="key" value="3" class="lcars-button lcars-chrome">3</button>
+    <button id="${id}-times" type="submit" name="key" value="×" class="lcars-button lcars-chrome" data-lcars-color="primary" aria-label="times">×</button>
+    <button id="${id}-clear" type="submit" name="key" value="C" class="lcars-button lcars-chrome" data-lcars-color="secondary" aria-label="clear">C</button>
+    <button id="${id}-0" type="submit" name="key" value="0" class="lcars-button lcars-chrome">0</button>
+    <button id="${id}-equals" type="submit" name="key" value="=" class="lcars-button lcars-chrome" data-lcars-color="secondary-alt-1" aria-label="equals">=</button>
+    <button id="${id}-divide" type="submit" name="key" value="÷" class="lcars-button lcars-chrome" data-lcars-color="primary" aria-label="divide">÷</button>
+    <div class="lcars-calculator__divider lcars-field lcars-chrome" data-lcars-color="primary-alt-3" aria-hidden="true"></div>
+    <ol class="lcars-calculator__log" aria-label="Log">
+        @for((index, entry) in log.withIndex())
+            <li><button id="${id}-log-${index}" type="submit" name="recall" value="${entry.substringBefore(" = ")}" class="lcars-button lcars-chrome lcars-button--round" data-lcars-color="secondary-alt-1">${entry}</button><input type="hidden" name="log" value="${entry}"></li>
+        @endfor
+    </ol>
+</form>

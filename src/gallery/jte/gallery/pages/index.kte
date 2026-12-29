@@ -1,0 +1,59 @@
+@param query: Map<String, List<String>>
+
+@template.gallery.fragments.page(title = "Chrome", current = "index", content = @`
+    <h2>Bars in five sizes</h2>
+    @for(size in listOf("large", "larger", "normal", "smaller", "small"))
+        @template.lcars.components.bar(size = size, content = @`
+            @template.lcars.components.title(text = size.uppercase())
+            @template.lcars.components.button(label = "123")
+            @template.lcars.components.button(label = "ABC", color = "secondary-alt-2")
+            @template.lcars.components.button(label = "XYZ", color = "secondary-alt-1")
+            @template.lcars.components.spacer()
+        `)
+        <br>
+    @endfor
+    <h2>Caps and inlays</h2>
+    @template.lcars.components.bar(start = "square", content = @`
+        @template.lcars.components.spacer(color = "secondary")
+        @template.lcars.components.spacer(color = "secondary-alt-2", inlay = "down")
+        @template.lcars.components.spacer(color = "secondary")
+    `)
+    <br>
+    @template.lcars.components.bar(end = "square", content = @`
+        @template.lcars.components.title(text = "Square end")
+        @template.lcars.components.spacer()
+        @template.lcars.components.spacer(color = "primary-alt-1", inlay = "up")
+    `)
+    <br>
+    @template.lcars.components.bar(start = "none", end = "none", content = @`
+        @template.lcars.components.title(text = "No caps")
+        @template.lcars.components.spacer()
+    `)
+
+    <h2>A bar that runs out of room</h2>
+    @template.lcars.components.bar(content = @`
+        @template.lcars.components.title(text = "Main engineering")
+        @for(deck in 31..42)
+            @template.lcars.components.button(label = "Deck " + deck, color = if (deck % 2 == 0) "primary-alt-2" else "secondary-alt-3")
+        @endfor
+    `)
+
+    <h2>Column and fields</h2>
+    @template.lcars.components.cards(content = @`
+        @template.lcars.components.column(content = @`
+            @template.lcars.components.title(text = "Column")
+            @template.lcars.components.button(label = "Impulse")
+            @template.lcars.components.button(label = "Warp", color = "secondary-alt-1")
+            @template.lcars.components.spacer(color = "secondary")
+        `)
+        <div>
+            @for(align in listOf("top-start", "top-end", "bottom-start", "bottom-end", "center"))
+                @template.lcars.components.field(align = align, size = "large", color = "primary-alt-3", content = @`${align}`)
+                <br>
+            @endfor
+            @template.lcars.components.field(round = true, color = "secondary-alt-1", content = @`round`)
+            <br>
+            @template.lcars.components.field(blink = 4, content = @`blink`)
+        </div>
+    `)
+`)

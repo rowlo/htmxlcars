@@ -1,0 +1,37 @@
+@import java.time.ZonedDateTime
+
+@param query: Map<String, List<String>>
+
+@template.gallery.fragments.document(title = "Analytical", content = @`
+    @template.lcars.layouts.analytical(
+        alternate = @`
+            @template.lcars.components.button(label = "Sensors", color = "secondary-alt-2")
+            @template.lcars.components.button(label = "Shields", color = "secondary-alt-1")
+        `,
+        status = @`
+            <h1>Astrometrics</h1>
+            <p>Stardate @template.lcars.widgets.stardate(at = ZonedDateTime.now())</p>
+            @template.lcars.components.meter(label = "Scan", value = 47.0)
+        `,
+        topbar = @`
+            @template.lcars.components.spacer(color = "secondary")
+            @template.lcars.components.spacer(color = "secondary-alt-2", inlay = "down")
+            @template.lcars.components.spacer(color = "secondary")
+        `,
+        bottombar = @`
+            @template.lcars.components.spacer()
+            @template.lcars.components.spacer(color = "primary-alt-1", inlay = "up")
+        `,
+        sidebar = @`
+            @template.lcars.components.button(label = "Gallery", href = "/index.html")
+            @template.lcars.components.button(label = "Stars", color = "secondary-alt-1")
+            @template.lcars.components.button(label = "Nebulae", color = "primary-alt-3")
+            @template.lcars.components.spacer(color = "secondary")
+            @template.lcars.components.button(label = "Wormholes", color = "secondary-alt-3")
+        `,
+        content = @`
+            <h2>Sector 001</h2>
+            <p>The most iconic console: a status window above, the content below, and two elbows back to back between them.</p>
+            @template.lcars.components.badge(key = "001", title = "Sol", color = "azure-blue", content = @`Eight planets, one of them with coffee.`)
+        `)
+`)

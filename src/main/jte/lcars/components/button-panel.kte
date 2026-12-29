@@ -1,0 +1,8 @@
+@import gg.jte.Content
+
+@param content: Content
+@param id: String? = null
+@param label: String? = null
+
+<%-- Buttons in pairs: two neighbors form one pill. An odd one at the end spans both columns. [label] names the group for assistive technology. --%>
+<div id="${id}" class="lcars-button-panel" role="${if (label != null) "group" else null}" aria-label="${label}">${content}</div>

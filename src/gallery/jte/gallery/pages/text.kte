@@ -1,0 +1,15 @@
+@param query: Map<String, List<String>>
+
+@template.gallery.fragments.page(title = "Text", current = "text", content = @`
+    <h1>Heading 1</h1><h2>Heading 2</h2><h3>Heading 3</h3><h4>Heading 4</h4><h5>Heading 5</h5><h6>Heading 6</h6>
+    <p>Text is set in Helvetica, headings in the LCARS font. A link <a href="#">stands in brackets</a>, and <code>code</code> takes a color of the theme. On a wide screen a paragraph is justified, on a phone it runs ragged, because a short line tears holes into justified text.</p>
+    @template.lcars.components.rule()
+    @template.lcars.components.rule(color = "secondary-alt-1")
+    <pre>Hello World
+This is a new line!</pre>
+    @template.lcars.components.quote(content = @`Things are only impossible until they are not.`)
+    @template.lcars.components.quote(variant = "leftline", color = "primary-alt-1", content = @`Make it so.`)
+    @template.lcars.components.quote(variant = "underline", color = "secondary-alt-1", content = @`Tea, Earl Grey, hot.`)
+    <ul><li>Item 1</li><li>Item 2</li></ul>
+    <dl><dt>Term</dt><dd>Description</dd></dl>
+`)

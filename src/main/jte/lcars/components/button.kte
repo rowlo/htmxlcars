@@ -1,0 +1,68 @@
+@import gg.jte.Content
+
+@param label: String = ""
+@param content: Content? = null
+@param id: String? = null
+@param href: String? = null
+@param type: String = "button"
+@param name: String? = null
+@param value: String? = null
+@param form: String? = null
+@param code: String? = null
+@param color: String? = null
+@param size: String? = null
+@param shape: String? = null
+@param block: Boolean = false
+@param alignStart: Boolean = false
+@param blink: Int? = null
+@param disabled: Boolean = false
+@param pressed: Boolean? = null
+@param current: Boolean = false
+@param accessibleLabel: String? = null
+@param popoverTarget: String? = null
+@param popoverTargetAction: String? = null
+@param command: String? = null
+@param commandFor: String? = null
+@param tooltip: String? = null
+@param hxGet: String? = null
+@param hxPost: String? = null
+@param hxPut: String? = null
+@param hxPatch: String? = null
+@param hxDelete: String? = null
+@param hxTarget: String? = null
+@param hxSwap: String? = null
+@param hxTrigger: String? = null
+@param hxInclude: String? = null
+@param hxVals: String? = null
+@param hxConfirm: String? = null
+@param hxIndicator: String? = null
+@param hxSync: String? = null
+@param hxPushUrl: String? = null
+@param hxSwapOob: String? = null
+
+<%--
+    The LCARS button. With [href] it is a link, otherwise a button; both look the same and take the same htmx parameters.
+    [shape] is round, round-start or round-end; without it the button is a plain block, as in a bar. [code] puts a number in
+    front of the label. [pressed] makes it a switch (aria-pressed), [current] marks the page the reader is on.
+    [content] replaces [label] where the label needs markup.
+    [command] and [commandFor] drive a dialog without JavaScript ("show-modal", "close"), [popoverTarget] a popover.
+    [tooltip] is the id of a tooltip template that describes the button.
+--%>
+@if(href != null)
+<a id="${id}" href="${href}" class="lcars-button lcars-chrome${if (shape != null) " lcars-button--" + shape else ""}${if (block) " lcars-button--block" else ""}${if (alignStart) " lcars-button--start" else ""}"
+   data-lcars-color="${color}" data-lcars-size="${size}" data-lcars-blink="${blink?.toString()}"
+   aria-current="${if (current) "page" else null}" aria-label="${accessibleLabel}" data-lcars-tooltip="${tooltip}" aria-describedby="${tooltip}"
+   hx-get="${hxGet}" hx-post="${hxPost}" hx-put="${hxPut}" hx-patch="${hxPatch}"
+   hx-delete="${hxDelete}" hx-target="${hxTarget}" hx-swap="${hxSwap}" hx-trigger="${hxTrigger}"
+   hx-include="${hxInclude}" hx-vals="${hxVals}" hx-confirm="${hxConfirm}" hx-indicator="${hxIndicator}"
+   hx-sync="${hxSync}" hx-push-url="${hxPushUrl}" hx-swap-oob="${hxSwapOob}">@if(code != null)<span class="lcars-button__code">${code}</span>@endif<span>${label}${content}</span></a>
+@else
+<button id="${id}" type="${type}" name="${name}" value="${value}" form="${form}" disabled="${disabled}" class="lcars-button lcars-chrome${if (shape != null) " lcars-button--" + shape else ""}${if (block) " lcars-button--block" else ""}${if (alignStart) " lcars-button--start" else ""}"
+        data-lcars-color="${color}" data-lcars-size="${size}" data-lcars-blink="${blink?.toString()}"
+        aria-pressed="${pressed?.toString()}" aria-current="${if (current) "page" else null}" aria-label="${accessibleLabel}" data-lcars-tooltip="${tooltip}" aria-describedby="${tooltip}"
+        popovertarget="${popoverTarget}" popovertargetaction="${popoverTargetAction}" command="${command}" commandfor="${commandFor}"
+        hx-get="${hxGet}" hx-post="${hxPost}" hx-put="${hxPut}" hx-patch="${hxPatch}"
+        hx-delete="${hxDelete}" hx-target="${hxTarget}" hx-swap="${hxSwap}" hx-trigger="${hxTrigger}"
+        hx-include="${hxInclude}" hx-vals="${hxVals}" hx-confirm="${hxConfirm}" hx-indicator="${hxIndicator}"
+        hx-sync="${hxSync}" hx-push-url="${hxPushUrl}" hx-swap-oob="${hxSwapOob}">@if(code != null)<span class="lcars-button__code">${code}</span>@endif<span>${label}${content}</span></button>
+@endif

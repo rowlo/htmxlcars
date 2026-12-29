@@ -1,0 +1,149 @@
+/*
+ * Design tokens. An app adjusts the look by overriding these, never by overriding component rules.
+ * The palette keeps the names of htmLCARS. Only this file and themes.css hold literal colors.
+ */
+@font-face {
+    font-family: LCARSGTJ3;
+    src: url("LCARSGTJ3.ttf") format("truetype");
+    font-display: swap;
+}
+
+@layer lcars {
+    :root {
+        --lcars-screen-bg: #000;
+        --lcars-screen-fg: #fff;
+        --lcars-raised-bg: #222;
+        --lcars-backdrop: rgb(0 0 0 / 0.7);
+
+        --lcars-title-font: LCARSGTJ3, "Arial Narrow", Helvetica, sans-serif;
+        --lcars-text-font: Helvetica, Arial, sans-serif;
+
+        /* The black joint between two blocks, the outer radius of an elbow and the radius of its inner curve. */
+        --lcars-gap: 0.3rem;
+        --lcars-elbow: 3rem;
+        --lcars-curve: 1rem;
+        --lcars-radius: 1rem;
+        --lcars-padding: 1rem;
+
+        /* The thickness of a bar and the height of a button; every other chrome measure derives from it. */
+        --lcars-size: 2rem;
+
+        /* palette */
+        --lcars-color-black: #000;
+        --lcars-color-navy-blue: #008;
+        --lcars-color-strong-blue: #00c;
+        --lcars-color-pure-blue: #00f;
+        --lcars-color-blue: #01e;
+        --lcars-color-dark-midnight-blue: #036;
+        --lcars-color-nearly-pure-blue: #03f;
+        --lcars-color-very-dark-cyan: #066;
+        --lcars-color-baltic-blue: #069;
+        --lcars-color-mostly-pure-blue: #06f;
+        --lcars-color-dark-cyan: #099;
+        --lcars-color-carribean-green: #0c9;
+        --lcars-color-pure-green: #0f0;
+        --lcars-color-monochrome-green-2: #0f3;
+        --lcars-color-monochrome-green-3: #0f6;
+        --lcars-color-cyan-blue: #133d87;
+        --lcars-color-gray: rgba(34,51,85,0.467);
+        --lcars-color-main-blue: #2350b5;
+        --lcars-color-monochrome-black: #282828;
+        --lcars-color-very-dark-red: #300;
+        --lcars-color-dark-moderate-blue: #335da7;
+        --lcars-color-azure-blue: #369;
+        --lcars-color-mariner: #36c;
+        --lcars-color-dodger-blue-alt: #36f;
+        --lcars-color-bavaria-blue: #39c;
+        --lcars-color-monochrome-green-1: #3f0;
+        --lcars-color-monochrome-apple: #3f3;
+        --lcars-color-saturated-blue: #4159ff;
+        --lcars-color-indigo: #45b;
+        --lcars-color-moderate-blue: #4a72ca;
+        --lcars-color-black-swan: #4d4d4d;
+        --lcars-color-dodger-blue: #59f;
+        --lcars-color-blood-red: #600;
+        --lcars-color-dark-brown: #664406;
+        --lcars-color-eggplant: #646;
+        --lcars-color-lead-gray: #666;
+        --lcars-color-danub: #68c;
+        --lcars-color-monochrome-apple-c: #6f6;
+        --lcars-color-cosmic: #746;
+        --lcars-color-steel-gray: #808080;
+        --lcars-color-tamarillo: #821;
+        --lcars-color-very-light-blue: #8d9bff;
+        --lcars-color-chelsea-gem: #965032;
+        --lcars-color-very-soft-blue: #97c3e1;
+        --lcars-color-crimson-red: #900;
+        --lcars-color-orange-brown: #996509;
+        --lcars-color-lavender-purple: #97a;
+        --lcars-color-cold-gray: #999;
+        --lcars-color-anakiwa: #9cf;
+        --lcars-color-blue-bell: #99c;
+        --lcars-color-melrose: #99f;
+        --lcars-color-medium-carmine: #a53;
+        --lcars-color-rust: #b41;
+        --lcars-color-bourbon: #b62;
+        --lcars-color-husk: #ba5;
+        --lcars-color-free-speech-red: #c80000;
+        --lcars-color-rangoon-red: #c00;
+        --lcars-color-chestnut-rose: #c66;
+        --lcars-color-hopbush: #c69;
+        --lcars-color-strong-orange: #cc870c;
+        --lcars-color-desaturated-red: #c99;
+        --lcars-color-lilac: #c9c;
+        --lcars-color-chinese-silver: #ccc;
+        --lcars-color-grayish-green: #cdb;
+        --lcars-color-periwinkle: #cdf;
+        --lcars-color-red-damask: #d64;
+        --lcars-color-very-light-gray: #eee;
+        --lcars-color-sandy-brown: #e95;
+        --lcars-color-sunset-orange: #f55;
+        --lcars-color-pure-red: #f00;
+        --lcars-color-bittersweet: #f66;
+        --lcars-color-bright-coral: #f77;
+        --lcars-color-light-orange: #f7c64a;
+        --lcars-color-very-light-red: #f88;
+        --lcars-color-atomic-tangerine: #f90;
+        --lcars-color-neon-carrot: #f93;
+        --lcars-color-orange-peel: #f96;
+        --lcars-color-pale-magenta: #f9c;
+        --lcars-color-very-light-pink: #ff9191;
+        --lcars-color-light-salmon-pink: #f99;
+        --lcars-color-all-gold: #ffa90f;
+        --lcars-color-patient-pink: #faa;
+        --lcars-color-amber: #ffb000;
+        --lcars-color-pale-red: #fbb;
+        --lcars-color-light-amber: #fc0;
+        --lcars-color-golden-tanoi: #fc6;
+        --lcars-color-peach-orange: #fc9;
+        --lcars-color-light-red: #fcc;
+        --lcars-color-medium-yellow: #ffd966;
+        --lcars-color-very-pale-red: #fdd;
+        --lcars-color-laser-lemon: #ff6;
+        --lcars-color-pale-canary: #ff9;
+        --lcars-color-white: #fff;
+    }
+
+    [data-lcars-size="small"] { --lcars-size: 1rem; }
+    [data-lcars-size="smaller"] { --lcars-size: 1.5rem; }
+    [data-lcars-size="normal"] { --lcars-size: 2rem; }
+    [data-lcars-size="larger"] { --lcars-size: 2.5rem; }
+    [data-lcars-size="large"] { --lcars-size: 3rem; }
+
+    /* A finger needs 44 px. Bars given an explicit size keep it: small ones are decoration. */
+    @media (pointer: coarse) {
+        :root,
+        [data-lcars-size="normal"],
+        [data-lcars-size="larger"] { --lcars-size: 2.75rem; }
+    }
+
+    /* A phone in landscape has width to spare and no height. */
+    @media (height < 31rem) {
+        :root {
+            --lcars-size: 2.25rem;
+            --lcars-elbow: 2rem;
+            --lcars-curve: 0.6rem;
+            --lcars-padding: 0.5rem;
+        }
+    }
+}

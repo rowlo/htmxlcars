@@ -1,0 +1,8 @@
+@import gallery.Calculator
+
+@param query: Map<String, List<String>>
+
+@template.lcars.widgets.calculator(
+    hxPost = "/api/calculator",
+    formula = query["recall"]?.first() ?: Calculator.press(query["formula"]?.first() ?: "", query["key"]?.first() ?: ""),
+    log = if (query["key"]?.first() == "=") ((query["log"] ?: listOf()) + (query["formula"]!!.first() + " = " + Calculator.press(query["formula"]!!.first(), "="))).takeLast(6) else query["log"] ?: listOf())

@@ -1,0 +1,35 @@
+@param query: Map<String, List<String>>
+
+@template.gallery.fragments.page(title = "Feedback", current = "feedback", content = @`
+    @template.lcars.components.banner(title = "Information", content = @`<p>The next maintenance window opens at stardate 79990.</p>`)
+    @template.lcars.components.banner(title = "Saved", variant = "success", content = @`<p>The course is laid in.</p>`)
+    @template.lcars.components.banner(title = "Attention", variant = "warning", content = @`<p>The meter has been silent for 51 minutes. The last value is shown.</p>`)
+    @template.lcars.components.banner(title = "Failure", variant = "error", content = @`<p>The inverter does not answer. Check its network connection, then try again.</p>`)
+
+    <h2>Dialog</h2>
+    @template.lcars.components.button(id = "open-dialog", label = "Eject the core", shape = "round", color = "secondary", command = "show-modal", commandFor = "eject")
+    @template.lcars.components.dialog(id = "eject", title = "Eject the core?", closeLabel = "Cancel", content = @`
+        <p>The ship keeps impulse power only. This cannot be undone.</p>
+    `, actions = @`
+        @template.lcars.components.button(label = "Eject", color = "secondary", command = "close", commandFor = "eject")
+    `)
+
+    <h2>Tabs</h2>
+    @template.gallery.api.tabs(query = query)
+
+    <h2>Tooltip</h2>
+    @template.lcars.components.bar(content = @`
+        @template.lcars.components.button(label = "Warp", tooltip = "tip-warp")
+        @template.lcars.components.button(label = "Impulse", color = "secondary", tooltip = "tip-impulse")
+        @template.lcars.components.spacer()
+    `)
+    @template.lcars.components.tooltip(id = "tip-warp", text = "Faster than light. Not inside a solar system.")
+    @template.lcars.components.tooltip(id = "tip-impulse", position = "bottom", label = "Impulse drive", content = @`
+        <p>A quarter of the speed of light.</p>
+        <p><a href="/text.html">Regulations</a></p>
+    `)
+    <p>Output @template.lcars.components.tooltip-trigger(tooltip = "tip-output", content = @`<strong>5.4 kW</strong>`), measured by the inverter.</p>
+    @template.lcars.components.tooltip(id = "tip-output", text = "The mean of the last minute.", position = "right", color = "primary-alt-1")
+    <h2>Spinner</h2>
+    <p>@template.lcars.components.spinner() Scanning the sector</p>
+`)

@@ -1,0 +1,21 @@
+@import gg.jte.Content
+
+@param label: String
+@param content: Content
+@param elapsed: Int? = null
+@param id: String? = null
+@param color: String? = null
+@param hxSwapOob: String? = null
+@param labelInside: Boolean = true
+@param timeAsCode: Boolean = false
+
+<%--
+    Events along a line. [content] is a list of timeline-point templates in the order of time. [elapsed] is how much of the
+    line is behind, in whole percent. The points have the shapes of buttons: round at the start of the first and at the end of
+    the last, plain in between. [labelInside] = false puts the label beside its block. [timeAsCode] shows the time like the code
+    of a button; that suits a short one ("22:30") and needs 56rem of width, with less the time stands below its block.
+    Where the timeline has little width it becomes a vertical list, whatever the variant. No script needed.
+--%>
+<div id="${id}" class="lcars-timeline${if (labelInside) "" else " lcars-timeline--labels-outside"}${if (timeAsCode) " lcars-timeline--code" else ""}" data-lcars-color="${color}" hx-swap-oob="${hxSwapOob}">
+    <ol aria-label="${label}" data-lcars-percent="${elapsed?.coerceIn(0, 100)?.toString()}">${content}</ol>
+</div>

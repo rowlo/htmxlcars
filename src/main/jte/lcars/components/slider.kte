@@ -1,0 +1,33 @@
+@param name: String
+@param label: String
+@param value: String
+@param min: String = "0"
+@param max: String = "100"
+@param step: String = "1"
+@param text: String? = null
+@param id: String? = null
+@param disabled: Boolean = false
+@param color: String? = null
+@param hxGet: String? = null
+@param hxPost: String? = null
+@param hxPut: String? = null
+@param hxPatch: String? = null
+@param hxTarget: String? = null
+@param hxSwap: String? = null
+@param hxTrigger: String? = null
+@param hxInclude: String? = null
+@param hxVals: String? = null
+@param hxIndicator: String? = null
+@param hxSync: String? = null
+
+<%--
+    A native range. [text] shows the value with its unit beside the label. It is rendered by the server, so it moves with the
+    slider only when a request swaps this control: hxPost with hxTarget = "closest .lcars-control", hxSwap = "outerHTML".
+--%>
+<div class="lcars-control">
+    <label class="lcars-control__label" for="${id ?: name}"><span>${label}</span><span>${text ?: value}</span></label>
+    <input id="${id ?: name}" name="${name}" type="range" class="lcars-slider" value="${value}" min="${min}" max="${max}" step="${step}" disabled="${disabled}" data-lcars-color="${color}"
+           hx-get="${hxGet}" hx-post="${hxPost}" hx-put="${hxPut}" hx-patch="${hxPatch}"
+           hx-target="${hxTarget}" hx-swap="${hxSwap}" hx-trigger="${hxTrigger}" hx-include="${hxInclude}"
+           hx-vals="${hxVals}" hx-indicator="${hxIndicator}" hx-sync="${hxSync}">
+</div>

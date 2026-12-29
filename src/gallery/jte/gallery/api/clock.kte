@@ -1,0 +1,5 @@
+@import java.time.LocalTime
+
+@param query: Map<String, List<String>>
+
+@template.lcars.widgets.clock(time = LocalTime.now(), pattern = "HH:mm:ss", large = true, hxGet = "/api/clock", every = "1s")

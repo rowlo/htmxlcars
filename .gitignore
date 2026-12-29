@@ -1,0 +1,15 @@
+# Local environment, holds credentials
+.envrc
+.env
+
+# Build output
+/build/
+/.gradle/
+/.kotlin/
+/jte-classes/
+
+# Editors and operating systems
+.idea/
+*.iml
+.DS_Store
+/.claude/settings.local.json

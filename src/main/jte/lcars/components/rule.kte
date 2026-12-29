@@ -1,0 +1,3 @@
+@param color: String? = null
+
+<hr class="lcars-rule" data-lcars-color="${color}">

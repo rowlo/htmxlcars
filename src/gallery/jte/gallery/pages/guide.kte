@@ -1,0 +1,37 @@
+@param query: Map<String, List<String>>
+
+@template.gallery.fragments.page(title = "Guide", current = "guide", theme = "uss-na", full = true, content = @`
+    @template.lcars.layouts.guide(
+        overview = @`
+            @for((index, chapter) in listOf("Command", "Navigation", "Tactical", "Engineering", "Sensors", "Medical", "Shuttles", "Transporter", "Holodeck", "Protocol", "First contact", "Prime directive").withIndex())
+                @template.lcars.components.button(label = chapter, href = "#", color = "primary-alt-1", current = index == 3)
+            @endfor
+        `,
+        sections = @`
+            @template.lcars.components.button(label = "4.1", href = "#", color = "primary-alt-3", current = true)
+            @template.lcars.components.button(label = "4.2", href = "#", color = "primary-alt-3")
+            @template.lcars.components.button(label = "4.3", href = "#", color = "primary-alt-3")
+        `,
+        topbar = @`
+            @template.lcars.components.button(label = "Back", href = "#", color = "primary-alt-2")
+            @template.lcars.components.button(label = "Forward", href = "#", color = "primary-alt-2")
+            @template.lcars.components.spacer()
+            @template.lcars.components.spacer(inlay = "down", color = "primary-alt-1")
+            @template.lcars.components.spacer()
+        `,
+        menu = @`
+            @template.lcars.components.button(label = "Chrome", href = "/index.html", color = "primary-alt-3")
+            @template.lcars.components.button(label = "Themes", href = "/themes.html", color = "primary-alt-3")
+            @template.lcars.components.button(label = "Live", href = "/live.html", color = "primary-alt-3")
+        `,
+        content = @`
+            <h2>Engineering</h2>
+            <p>The overview on one side, the details on the other, and each scrolls on its own. A <a href="#">link</a> and a
+                <a href="#" class="lcars-link-alt">term with a definition</a> have two colors.</p>
+            @for(system in listOf("Warp core", "Impulse drive", "Deflector", "Structural integrity", "Life support", "Power grid"))
+                <h3>${system}</h3>
+                <p>Check the intermix ratio, then the plasma conduits. Report a deviation of more than three percent to the bridge
+                    at once, and write it into the log of the shift.</p>
+            @endfor
+        `)
+`)

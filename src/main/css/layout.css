@@ -1,0 +1,286 @@
+/*
+ * Page layouts. htmLCARS measured the window with JavaScript and swapped the markup below 700 px of width or 500 px of
+ * height. Here one markup serves every size and media queries arrange it:
+ *
+ *   40rem and wider   the full frame with its elbows; the sidebar stands beside the content
+ *   narrower          bar, content, bar; the sidebar is a menu that slides up from a button in the bottom bar
+ *   lower than 31rem  a phone in landscape: the full frame with thinner chrome (tokens.css). Around a guide layout with a
+ *                     menu of its own the frame gives way altogether
+ *
+ * The menu is the native popover attribute. In the wide layout, the stylesheet simply shows the closed popover in place.
+ */
+@layer lcars {
+    .lcars-frame,
+    .lcars-page,
+    .lcars-analytical,
+    .lcars-slide {
+        display: grid;
+        padding: max(var(--lcars-padding), env(safe-area-inset-top)) max(var(--lcars-padding), env(safe-area-inset-right))
+            max(var(--lcars-padding), env(safe-area-inset-bottom)) max(var(--lcars-padding), env(safe-area-inset-left));
+        min-block-size: 100dvh;
+    }
+
+    /* Fixed: the chrome stays, only the content scrolls. */
+    .lcars-layout--fixed {
+        block-size: 100dvh;
+
+        > .lcars-layout__content { overflow-y: auto; overscroll-behavior: contain; }
+    }
+
+    .lcars-layout__content { min-inline-size: 0; }
+
+    .lcars-layout__center {
+        max-inline-size: 60rem;
+        margin-inline: auto;
+    }
+
+    /* ---- narrow: the layout everything starts from ---- */
+
+    .lcars-frame,
+    .lcars-page,
+    .lcars-analytical {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.7rem;
+    }
+
+    .lcars-frame { grid-template-rows: auto minmax(0, 1fr) auto; }
+    .lcars-page { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+    .lcars-page > .lcars-layout__content { grid-row: 3; }
+    .lcars-page > .lcars-bar:last-child { grid-row: 4; }
+    .lcars-analytical { grid-template-rows: repeat(4, auto) minmax(0, 1fr); }
+
+    .lcars-page__info { min-block-size: 1.1rem; font-size: 0.85rem; font-weight: bold; text-align: end; }
+
+    .lcars-menu {
+        inline-size: 100%;
+        max-inline-size: none;
+        max-block-size: 80dvh;
+        inset: auto 0 0;
+        margin: 0;
+        padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom));
+        border: 0;
+        border-block-start: 0.5rem solid var(--lcars-chrome-bg);
+        background-color: var(--lcars-screen-bg);
+        color: var(--lcars-screen-fg);
+        overflow-y: auto;
+
+        &:popover-open {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+            gap: 0.5rem;
+        }
+
+        &::backdrop { background-color: var(--lcars-backdrop); }
+
+        > .lcars-title { grid-column: 1 / -1; }
+        > .lcars-spacer { display: none; }
+    }
+
+    .lcars-analytical__alternate { display: flex; flex-wrap: wrap; gap: var(--lcars-gap); > .lcars-button { flex: 1 1 auto; } }
+
+    .lcars-slide {
+        grid-template-rows: auto auto minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .lcars-slide__line { block-size: 1rem; border-radius: 0.5rem; }
+
+    /* The bars stay on screen here, so they give up their empty length before they wrap; the end cap fills the rest. */
+    @media (width < 40rem) {
+        :is(.lcars-frame, .lcars-page) > .lcars-bar > .lcars-spacer:not(:last-child) { display: none; }
+    }
+
+    /* ---- wide: the frame closes ---- */
+
+    @media (width >= 40rem) {
+        .lcars-menu-button { display: none; }
+
+        .lcars-menu,
+        .lcars-menu:popover-open {
+            position: static;
+            display: flex;
+            flex-direction: column;
+            gap: var(--lcars-gap);
+            inline-size: auto;
+            min-inline-size: 9rem;
+            max-block-size: none;
+            block-size: auto;
+            padding: 0;
+            border: 0;
+            scrollbar-width: none;
+
+            > .lcars-spacer { display: block; }
+            > .lcars-title { flex: 0 0 auto; text-align: end; }
+        }
+
+        .lcars-frame,
+        .lcars-analytical {
+            gap: 0;
+
+            /* An elbow is one box over the corner of two rails. The curve on its inside is a quarter of black circle. */
+            &::before,
+            &::after {
+                content: "";
+                background-color: var(--lcars-chrome-bg);
+            }
+
+            &::before {
+                grid-area: upper;
+                background-image: radial-gradient(circle at 100% 100%, var(--lcars-screen-bg) var(--lcars-curve), transparent calc(var(--lcars-curve) + 0.5px));
+                border-start-start-radius: var(--lcars-elbow);
+            }
+
+            &::after {
+                grid-area: lower;
+                background-image: radial-gradient(circle at 100% 0, var(--lcars-screen-bg) var(--lcars-curve), transparent calc(var(--lcars-curve) + 0.5px));
+                border-end-start-radius: var(--lcars-elbow);
+            }
+
+            > .lcars-bar {
+                margin-inline-start: var(--lcars-gap);
+
+                &::before { display: none; }
+            }
+
+            > .lcars-menu { grid-area: side; margin-block: var(--lcars-gap); }
+            > .lcars-layout__content { grid-area: content; }
+        }
+
+        .lcars-frame {
+            grid-template:
+                "upper upper top" auto
+                "upper upper ." var(--lcars-curve)
+                "side . content" minmax(0, 1fr)
+                "lower lower ." var(--lcars-curve)
+                "lower lower bottom" auto
+                / auto var(--lcars-curve) minmax(0, 1fr);
+
+            > .lcars-frame__top { grid-area: top; }
+            > .lcars-frame__bottom { grid-area: bottom; }
+        }
+
+        /* Two elbows back to back: the upper one closes the status window, the lower one opens the content. */
+        .lcars-analytical {
+            grid-template:
+                "alternate . status" minmax(7rem, auto)
+                "lower lower ." var(--lcars-curve)
+                "lower lower top" auto
+                ". . ." var(--lcars-gap)
+                "upper upper bottom" auto
+                "upper upper ." var(--lcars-curve)
+                "side . content" minmax(0, 1fr)
+                / auto var(--lcars-curve) minmax(0, 1fr);
+
+            > .lcars-analytical__alternate { grid-area: alternate; flex-flow: column; margin-block-end: var(--lcars-gap); }
+            > .lcars-analytical__status { grid-area: status; }
+            > .lcars-analytical__top { grid-area: top; }
+            > .lcars-analytical__bottom { grid-area: bottom; }
+            > .lcars-menu { margin-block-end: 0; }
+        }
+
+        .lcars-slide {
+            grid-template: minmax(0, 1fr) / minmax(10rem, 16rem) 1rem minmax(0, 1fr);
+
+            > .lcars-slide__side { overflow-y: auto; align-content: start; }
+            > .lcars-slide__line { block-size: auto; }
+        }
+    }
+
+    /* ---- guide: an overview and the details of what is chosen in it, inside a frame ---- */
+
+    /* The frame does not scroll here: the overview and the details do, each for itself. */
+    .lcars-layout__content:has(> .lcars-guide) { display: grid; overflow: hidden; }
+
+    /* Two halves of one S: the rail and the lower bar of the overview, the upper bar and the rail of the details. */
+    .lcars-guide {
+        display: grid;
+        grid-template: minmax(0, 1fr) minmax(0, 2fr) / minmax(0, 1fr);
+        gap: var(--lcars-gap);
+        min-block-size: 0;
+    }
+
+    .lcars-guide__overview {
+        display: grid;
+        grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto;
+        min-block-size: 0;
+
+        > .lcars-guide__rail { grid-area: 1 / 2 / span 2; min-inline-size: 2rem; &::before { display: none; } }
+        > .lcars-bar { flex-wrap: nowrap; }
+    }
+
+    .lcars-guide__list {
+        align-content: start;
+        margin: 0 0.8rem 0.8rem 0;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--lcars-chrome-bg) transparent;
+    }
+
+    .lcars-guide__details {
+        display: grid;
+        grid-template: auto minmax(0, 1fr) / auto minmax(0, 1fr);
+        min-block-size: 0;
+
+        > .lcars-guide__rail { grid-area: 1 / 1 / span 2; &::before { flex-basis: calc(1.5rem + var(--lcars-curve)); } }
+        > .lcars-bar {
+            flex-wrap: nowrap;
+
+            &::before { flex-basis: 1rem; border-radius: 0; }
+            > .lcars-spacer { flex-basis: 0; }
+        }
+    }
+
+    .lcars-guide__content {
+        min-inline-size: 0;
+        padding: 0.8rem 0 0 1rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+
+        > :first-child { margin-block-start: 0; }
+    }
+
+    /* Chrome at both ends, buttons in between, black joints. The free length belongs to the end. */
+    .lcars-guide__rail {
+        display: flex;
+        flex-direction: column;
+        gap: var(--lcars-gap);
+        overflow-y: auto;
+        scrollbar-width: none;
+
+        &::before,
+        &::after { content: ""; flex: 0 0 1rem; background-color: var(--lcars-chrome-bg); }
+        &::after { flex-grow: 1; }
+
+        > .lcars-button { flex: 0 0 auto; min-inline-size: 5rem; }
+    }
+
+    .lcars-guide__menu { display: none; }
+
+    /* No length for decoration: the end cap fills the bar. */
+    @media (width < 40rem) {
+        .lcars-guide__details > .lcars-bar {
+            > .lcars-spacer { display: none; }
+            &::after { flex-grow: 1; }
+        }
+    }
+
+    @media (width >= 40rem) {
+        .lcars-guide { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 2fr); }
+    }
+
+    /* No height to spare: the frame goes, and its menu moves into the rail between overview and details. */
+    @media (width >= 40rem) and (height < 31rem) {
+        .lcars-frame:has(.lcars-guide__menu) {
+            grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+
+            &::before,
+            &::after,
+            > :not(.lcars-layout__content) { display: none; }
+            > .lcars-layout__content { grid-area: 1 / 1; }
+
+            .lcars-guide__menu { display: contents; > .lcars-button { flex: 0 0 auto; min-inline-size: 5rem; } }
+            .lcars-guide__overview > .lcars-guide__rail::before { display: block; }
+            .lcars-guide__list { --lcars-button-width: 6rem; }
+        }
+    }
+}

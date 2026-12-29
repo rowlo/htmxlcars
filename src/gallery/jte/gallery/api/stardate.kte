@@ -1,0 +1,5 @@
+@import java.time.ZonedDateTime
+
+@param query: Map<String, List<String>>
+
+@template.lcars.widgets.stardate(at = ZonedDateTime.now(), large = true, hxGet = "/api/stardate")

@@ -1,0 +1,17 @@
+@import gg.jte.Content
+
+@param content: Content
+@param topbar: Content
+@param bottombar: Content = @``
+@param info: String = ""
+@param id: String = "lcars-page"
+@param fixed: Boolean = true
+@param color: String? = null
+
+<%-- A page between two bars, with an info line at the upper right. For a page without navigation of its own: a login, a form, a message. --%>
+<div id="${id}" class="lcars-page${if (fixed) " lcars-layout--fixed" else ""}" data-lcars-color="${color}">
+    <header class="lcars-bar">${topbar}</header>
+    <div class="lcars-page__info">${info}</div>
+    <main class="lcars-layout__content">${content}</main>
+    <footer class="lcars-bar">${bottombar}</footer>
+</div>

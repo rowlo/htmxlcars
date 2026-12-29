@@ -1,0 +1,8 @@
+@import gg.jte.Content
+
+@param content: Content
+@param variant: String = "box"
+@param color: String? = null
+
+<%-- [variant] is box, leftline or underline. --%>
+<blockquote class="lcars-quote lcars-quote--${variant}" data-lcars-color="${color}">${content}</blockquote>

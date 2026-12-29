@@ -1,0 +1,30 @@
+@param query: Map<String, List<String>>
+
+@template.gallery.fragments.page(title = "Forms", current = "forms", content = @`
+    <form class="lcars-form">
+        @template.lcars.components.cards(content = @`
+            @template.lcars.components.input(name = "name", label = "Name", placeholder = "Kathryn Janeway", required = true, autocomplete = "name")
+            @template.lcars.components.input(name = "registry", label = "Registry", value = "NCC-74656", hint = "As painted on the hull.")
+            @template.lcars.components.input(name = "warp", label = "Warp factor", type = "number", value = "11", max = "9.99", error = "The engine stops at 9.99.")
+            @template.lcars.components.select(name = "quadrant", label = "Quadrant", options = mapOf("alpha" to "Alpha", "beta" to "Beta", "gamma" to "Gamma", "delta" to "Delta"), selected = "delta")
+        `)
+        @template.lcars.components.input(name = "log", label = "Captain's log", rows = 4, value = "We found a nebula. There is coffee in it.")
+        @template.lcars.components.slider(name = "current", label = "Charging current", value = "10", min = "6", max = "16", text = "10 A")
+        @template.lcars.components.choice(name = "mode", label = "Charge control", options = mapOf("OFF" to "Off", "SURPLUS" to "Surplus", "ON" to "On"), selected = "SURPLUS")
+        @template.lcars.components.cards(content = @`
+            @template.lcars.components.toggle(name = "shields", label = "Shields", checked = true)
+            @template.lcars.components.toggle(name = "cloak", label = "Cloaking device", color = "secondary-alt-2")
+            @template.lcars.components.toggle(name = "destruct", label = "Self-destruct", disabled = true)
+        `)
+        @template.lcars.components.bar(content = @`
+            @template.lcars.components.spacer()
+            @template.lcars.components.button(label = "Reset", type = "reset", color = "secondary")
+            @template.lcars.components.button(label = "Engage", type = "submit", color = "secondary-alt-1")
+        `)
+    </form>
+    <h2>Heading: one of several</h2>
+    @template.lcars.components.dial(label = "Heading", content = @`
+        @template.lcars.components.dial-ring(id = "heading", name = "heading", label = "Direction", single = true, selected = listOf("N"), unavailable = listOf("S"),
+            innerRadius = 40.0, startAngle = -22.5, options = listOf("N", "NE", "E", "SE", "S", "SW", "W", "NW").associateWith { it })
+    `)
+`)

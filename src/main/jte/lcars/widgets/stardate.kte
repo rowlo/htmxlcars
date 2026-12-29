@@ -1,0 +1,11 @@
+@import java.time.ZonedDateTime
+@import java.util.Locale
+
+@param at: ZonedDateTime
+@param id: String = "lcars-stardate"
+@param large: Boolean = false
+@param hxGet: String? = null
+@param every: String = "60s"
+
+<%-- The stardate of htmLCARS: 40500 at the start of 1987, 1000 units for each year. A unit lasts almost nine hours, so a tenth changes every 53 minutes. With [hxGet] it refreshes itself, as the clock does. --%>
+<span id="${id}" class="lcars-readout${if (large) " lcars-readout--large" else ""}" hx-get="${hxGet}" hx-trigger="${if (hxGet != null) "every " + every else null}" hx-swap="${if (hxGet != null) "outerHTML" else null}">${String.format(Locale.ROOT, "%.1f", 40500 + (at.year - 1987) * 1000 + (at.dayOfYear - 1 + at.toLocalTime().toSecondOfDay() / 86400.0) * 1000 / 365)}</span>

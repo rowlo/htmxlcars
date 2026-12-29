@@ -1,0 +1,109 @@
+/*
+ * Chrome: the coloured frame around everything. A bar runs across, a column runs down; both are rows of blocks with a
+ * black joint in between, closed by a round cap at each end.
+ *
+ * A bar wraps when it runs out of room, so it needs no breakpoint: the blocks that do not fit form a second bar below.
+ */
+@layer lcars {
+    /* The one rule that paints chrome. The text turns black or white by the lightness of the block, so a dark theme
+       color (Starfleet blue, blood red) stays readable. */
+    .lcars-chrome {
+        background-color: var(--lcars-chrome-bg);
+        color: oklch(from var(--lcars-chrome-bg) clamp(0, (0.575 - l) * 100000, 1) 0 0);
+    }
+
+    .lcars-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: var(--lcars-gap);
+        min-inline-size: 0;
+
+        &::before,
+        &::after {
+            content: "";
+            min-block-size: var(--lcars-size);
+            background-color: var(--lcars-chrome-bg);
+        }
+
+        &::before {
+            flex: 0 0 var(--lcars-size);
+            border-radius: calc(var(--lcars-size) / 2) 0 0 calc(var(--lcars-size) / 2);
+        }
+
+        /* The end cap fills what is left of its row. A spacer in the same row outweighs it 1000 to 1. */
+        &::after {
+            flex: 1 0 var(--lcars-size);
+            border-radius: 0 calc(var(--lcars-size) / 2) calc(var(--lcars-size) / 2) 0;
+        }
+
+        > * { min-block-size: var(--lcars-size); }
+    }
+
+    /* A plain spacer at the end of a bar carries the cap itself, so no joint cuts the empty length in two. */
+    .lcars-bar:not(.lcars-bar--end-square, .lcars-bar--end-none):has(> .lcars-spacer--plain:last-child) {
+        &::after { display: none; }
+        > .lcars-spacer:last-child { border-radius: 0 calc(var(--lcars-size) / 2) calc(var(--lcars-size) / 2) 0; }
+    }
+
+    /* A square cap in a second color, or no cap. */
+    .lcars-bar--start-square::before,
+    .lcars-bar--end-square::after {
+        flex-basis: calc(1.25 * var(--lcars-size));
+        background-color: var(--lcars-theme-secondary-alt-1);
+        border-radius: 0;
+    }
+
+    .lcars-bar--end-square:has(> .lcars-spacer)::after { flex-grow: 0; }
+    .lcars-bar--start-none::before,
+    .lcars-bar--end-none::after { display: none; }
+
+    .lcars-column {
+        display: flex;
+        flex-direction: column;
+        gap: var(--lcars-gap);
+        min-inline-size: 6rem;
+
+        &::before,
+        &::after {
+            content: "";
+            flex: 0 0 var(--lcars-size);
+            background-color: var(--lcars-chrome-bg);
+        }
+
+        &::before { border-radius: var(--lcars-size) var(--lcars-size) 0 0; }
+        &::after { border-radius: 0 0 var(--lcars-size) var(--lcars-size); }
+
+        > .lcars-title { text-align: end; }
+    }
+
+    /* Fills the free length of a bar or column. */
+    .lcars-spacer {
+        flex: 1000 0 var(--lcars-size);
+        min-block-size: var(--lcars-size);
+        background-color: var(--lcars-chrome-bg);
+    }
+
+    .lcars-spacer--up { border-block-end: calc(var(--lcars-size) / 2) solid var(--lcars-screen-bg); }
+    .lcars-spacer--down { border-block-start: calc(var(--lcars-size) / 2) solid var(--lcars-screen-bg); }
+
+    /* A title in a bar is cut out of it: large type on black, exactly as high as the bar. */
+    .lcars-title {
+        flex: 0 1 auto;
+        min-inline-size: 0;
+        margin: 0;
+        padding-inline: 0.1em;
+        border: 0;
+        /* Cut off at the side only: the tail of a Q and the dots of an umlaut reach over the bar. */
+        overflow-x: clip;
+        overflow-y: visible;
+        color: var(--lcars-theme-title);
+        font-family: var(--lcars-title-font);
+        font-size: calc(1.25 * var(--lcars-size));
+        font-weight: normal;
+        block-size: var(--lcars-size);
+        line-height: calc(var(--lcars-size) + 0.07em); /* see .lcars-button__code */
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+}

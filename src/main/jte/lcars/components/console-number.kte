@@ -1,0 +1,6 @@
+@param text: String
+@param id: String? = null
+@param hxSwapOob: String? = null
+
+<%-- A large figure between the buttons of a console line. --%>
+<span id="${id}" class="lcars-console__number" hx-swap-oob="${hxSwapOob}">${text}</span>

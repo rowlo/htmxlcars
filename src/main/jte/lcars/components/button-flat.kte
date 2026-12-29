@@ -1,0 +1,36 @@
+@param label: String
+@param id: String? = null
+@param href: String? = null
+@param color: String? = null
+@param disabled: Boolean = false
+@param current: Boolean = false
+@param hxGet: String? = null
+@param hxPost: String? = null
+@param hxPut: String? = null
+@param hxPatch: String? = null
+@param hxDelete: String? = null
+@param hxTarget: String? = null
+@param hxSwap: String? = null
+@param hxTrigger: String? = null
+@param hxInclude: String? = null
+@param hxVals: String? = null
+@param hxConfirm: String? = null
+@param hxIndicator: String? = null
+@param hxSync: String? = null
+@param hxPushUrl: String? = null
+@param hxSwapOob: String? = null
+
+<%-- A line of a menu or an index: text on black, with a stripe before it and a round end that grows over the line on hover. Put several into a button-list. --%>
+@if(href != null)
+<a id="${id}" href="${href}" class="lcars-button-flat" data-lcars-color="${color}" aria-current="${if (current) "page" else null}"
+   hx-get="${hxGet}" hx-post="${hxPost}" hx-put="${hxPut}" hx-patch="${hxPatch}"
+   hx-delete="${hxDelete}" hx-target="${hxTarget}" hx-swap="${hxSwap}" hx-trigger="${hxTrigger}"
+   hx-include="${hxInclude}" hx-vals="${hxVals}" hx-confirm="${hxConfirm}" hx-indicator="${hxIndicator}"
+   hx-sync="${hxSync}" hx-push-url="${hxPushUrl}" hx-swap-oob="${hxSwapOob}"><span>${label}</span></a>
+@else
+<button id="${id}" type="button" class="lcars-button-flat" data-lcars-color="${color}" disabled="${disabled}" aria-current="${if (current) "page" else null}"
+        hx-get="${hxGet}" hx-post="${hxPost}" hx-put="${hxPut}" hx-patch="${hxPatch}"
+        hx-delete="${hxDelete}" hx-target="${hxTarget}" hx-swap="${hxSwap}" hx-trigger="${hxTrigger}"
+        hx-include="${hxInclude}" hx-vals="${hxVals}" hx-confirm="${hxConfirm}" hx-indicator="${hxIndicator}"
+        hx-sync="${hxSync}" hx-push-url="${hxPushUrl}" hx-swap-oob="${hxSwapOob}"><span>${label}</span></button>
+@endif

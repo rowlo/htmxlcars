@@ -1,0 +1,13 @@
+@import gg.jte.Content
+
+@param content: Content
+@param title: String
+@param variant: String = "info"
+@param id: String? = null
+@param hxSwapOob: String? = null
+
+<%-- [variant] is info, success, warning or error. A warning and an error interrupt a screen reader, the others wait for a pause. With hxSwapOob = "true" and an [id] any response can update it. --%>
+<div id="${id}" class="lcars-banner lcars-chrome lcars-banner--${variant}" role="${if (variant == "error" || variant == "warning") "alert" else "status"}" hx-swap-oob="${hxSwapOob}">
+    <div class="lcars-banner__title">${title}</div>
+    <div class="lcars-banner__content">${content}</div>
+</div>

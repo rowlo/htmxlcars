@@ -1,0 +1,31 @@
+@import gg.jte.Content
+
+@param overview: Content
+@param sections: Content
+@param content: Content
+@param topbar: Content = @``
+@param menu: Content? = null
+@param id: String = "lcars-guide"
+@param overviewLabel: String = "Overview"
+@param sectionsLabel: String = "Sections"
+@param color: String? = null
+
+<%--
+    An overview beside the details of what is chosen in it: a handbook, a list of devices. It is the content of a frame layout
+    and fills it. [overview] takes many buttons, [sections] the few that divide the details, [topbar] back and forward.
+    Overview and details scroll on their own. Below 40rem of width the overview stands above the details, a third to two.
+    Below 31rem of height, a phone in landscape, there is no room for a frame around it. With [menu] the frame then disappears,
+    and these buttons stand in the rail between overview and details. Repeat there what the frame offers for navigation.
+--%>
+<div id="${id}" class="lcars-guide" data-lcars-color="${color}">
+    <div class="lcars-guide__overview">
+        <nav class="lcars-guide__list lcars-button-grid" aria-label="${overviewLabel}">${overview}</nav>
+        <div class="lcars-guide__rail">@if(menu != null)<nav class="lcars-guide__menu" aria-label="Menu">${menu}</nav>@endif</div>
+        <div class="lcars-bar lcars-bar--start-square lcars-bar--end-none" data-lcars-size="small" aria-hidden="true"><div class="lcars-spacer lcars-spacer--plain"></div></div>
+    </div>
+    <div class="lcars-guide__details">
+        <nav class="lcars-guide__rail" aria-label="${sectionsLabel}">${sections}</nav>
+        <div class="lcars-bar lcars-bar--end-square" data-lcars-size="smaller">${topbar}</div>
+        <div class="lcars-guide__content" tabindex="0" role="region" aria-label="Details">${content}</div>
+    </div>
+</div>

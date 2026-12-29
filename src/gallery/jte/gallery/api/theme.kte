@@ -1,0 +1,15 @@
+@import gallery.Theme
+
+@param query: Map<String, List<String>>
+
+!{val theme = Theme.choose(query["name"]?.first())}
+<%--
+    Everything on a page that depends on the theme, and nothing else: scroll position and focus stay. Of the element around
+    the page only the attributes change: hx-morph-skip-children keeps its content. It has to be here, too, because htmx takes
+    over the attributes first. A page without the cards ignores theirs.
+--%>
+<div id="theme" data-lcars-theme="${theme}" hx-morph-skip-children hx-swap-oob="outerMorph"></div>
+@template.gallery.fragments.theme-switcher(theme = theme, hxSwapOob = "outerMorph")
+@for(name in Theme.NAMES)
+    @template.gallery.fragments.theme-select(name = name, theme = theme, hxSwapOob = "outerMorph")
+@endfor

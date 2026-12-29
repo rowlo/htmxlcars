@@ -1,0 +1,48 @@
+@import java.util.Locale
+
+@param id: String
+@param name: String
+@param label: String
+@param options: Map<String, String>
+@param selected: List<String> = listOf()
+@param unavailable: List<String> = listOf()
+@param descriptions: Map<String, String> = mapOf()
+@param innerRadius: Double = 60.0
+@param outerRadius: Double = 100.0
+@param startAngle: Double = 0.0
+@param single: Boolean = false
+@param disabled: Boolean = false
+@param color: String? = null
+
+<%--
+    One ring of a dial. [options] maps each value to the short text in its slice, clockwise from [startAngle] (0 is the top).
+    [descriptions] maps a value to what a screen reader says where the short text is not enough. [unavailable] values are
+    shown but cannot be chosen. With [single] at most one is chosen. The radii go up to 100.
+    A slice ends 1 short of its edges. The joints are gaps, so no slice covers the focus border of its neighbor.
+    The slices get ids from [id], so htmx gives the focus back after a swap.
+--%>
+!{val sweep = 360.0 / options.size}
+!{val point = { radius: Double, degrees: Double -> String.format(Locale.ROOT, "%.2f %.2f", radius * kotlin.math.sin(Math.toRadians(degrees)), -radius * kotlin.math.cos(Math.toRadians(degrees))) }}
+!{val outer = outerRadius - 1}
+!{val inner = maxOf(innerRadius + 1, 1 / kotlin.math.sin(Math.toRadians(minOf(sweep, 180.0) / 2)))}
+!{val outerInset = Math.toDegrees(kotlin.math.asin(1 / outer))}
+!{val innerInset = Math.toDegrees(kotlin.math.asin(minOf(1 / inner, 1.0)))}
+<div id="${id}" class="lcars-dial__ring${if (disabled) " lcars-dial__ring--disabled" else ""}" data-lcars-dial-ring="${if (single) "single" else "multiple"}" data-lcars-color="${color}">
+    <svg viewBox="-100 -100 200 200" role="group" aria-label="${label}">
+        @for((index, option) in options.entries.withIndex())
+            !{val start = startAngle + index * sweep}
+            !{val end = start + sweep}
+            !{val arc = if (sweep > 180) 1 else 0}
+            !{val center = point((innerRadius + outerRadius) / 2, start + sweep / 2).split(" ")}
+            !{val available = option.key !in unavailable}
+            <path id="${id}-${option.key}" class="lcars-dial__slice" data-lcars-value="${option.key}"
+                  d="M ${point(outer, start + outerInset)} A ${outer} ${outer} 0 ${arc} 1 ${point(outer, end - outerInset)} L ${point(inner, end - innerInset)} A ${inner} ${inner} 0 ${arc} 0 ${point(inner, start + innerInset)} Z"
+                  role="checkbox" aria-checked="${(option.key in selected).toString()}" aria-label="${descriptions[option.key] ?: option.value}"
+                  aria-disabled="${if (disabled || !available) "true" else null}" tabindex="${if (disabled || !available) null else "0"}"/>
+            <text class="lcars-dial__label" x="${center[0]}" y="${center[1]}" text-anchor="middle" dominant-baseline="central" aria-hidden="true">${option.value}</text>
+        @endfor
+    </svg>
+    @for(value in options.keys)
+        <input type="checkbox" name="${name}" value="${value}" checked="${value in selected}" disabled="${disabled || value in unavailable}" autocomplete="off" hidden>
+    @endfor
+</div>

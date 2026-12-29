@@ -1,0 +1,21 @@
+@import gg.jte.Content
+
+@param id: String
+@param text: String = ""
+@param content: Content? = null
+@param label: String? = null
+@param position: String = "top"
+@param color: String? = null
+
+<%--
+    A tooltip for the trigger that names its [id]: a button with tooltip = "<id>", or anything inside a tooltip-trigger. It may
+    stand anywhere on the page, as it is hidden until then. [position] is top, bottom, left or right of the trigger; it
+    flips to the other side where there is no room.
+    With [content] it is a small panel that may hold links and buttons, and [label] names it.
+    Needs a script, see lcars.layouts.scripts.
+--%>
+@if(content == null)
+<div id="${id}" class="lcars-tooltip lcars-tooltip--${position}" popover="hint" role="tooltip" data-lcars-color="${color}">${text}</div>
+@else
+<div id="${id}" class="lcars-tooltip lcars-tooltip--${position}" popover="manual" role="dialog" aria-label="${label}" data-lcars-color="${color}">${content}</div>
+@endif

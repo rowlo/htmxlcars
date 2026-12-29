@@ -1,0 +1,7 @@
+@param text: String
+@param level: Int = 0
+@param id: String? = null
+@param hxSwapOob: String? = null
+
+<%-- A title cut out of a bar, a column or the menu. [level] 1 to 3 makes it a heading for assistive technology, 0 plain text. --%>
+<div id="${id}" class="lcars-title" role="${if (level > 0) "heading" else null}" aria-level="${if (level > 0) level.toString() else null}" hx-swap-oob="${hxSwapOob}">${text}</div>

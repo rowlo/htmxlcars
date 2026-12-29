@@ -1,0 +1,6 @@
+@param id: String? = null
+@param label: String? = null
+@param indicator: Boolean = false
+
+<%-- "Working": three blocks that light up in turn. As an [indicator] it is invisible until a request runs that names it in hxIndicator. [label] says it aloud where no text beside it does. --%>
+<span id="${id}" class="lcars-spinner${if (indicator) " htmx-indicator" else ""}" role="${if (label != null) "img" else null}" aria-label="${label}" aria-hidden="${if (label == null) "true" else null}"><span></span><span></span><span></span></span>

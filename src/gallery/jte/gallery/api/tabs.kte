@@ -1,0 +1,9 @@
+@param query: Map<String, List<String>>
+
+@template.lcars.components.tabs(id = "decks", label = "Decks", tabs = @`
+    @for(key in listOf("bridge", "engineering", "holodeck"))
+        @template.lcars.components.tab(tabsId = "decks", key = key, label = key.replaceFirstChar { it.uppercase() }, selected = key == (query["deck"]?.first() ?: "bridge"), hxGet = "/api/tabs?deck=" + key)
+    @endfor
+`, content = @`
+    <p>The server rendered the ${query["deck"]?.first() ?: "bridge"}.</p>
+`)

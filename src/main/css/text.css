@@ -1,0 +1,148 @@
+/*
+ * Running text inside .lcars (the body of the document layout, or any element of an existing page). Each selector is
+ * wrapped in :where(), so it weighs nothing and any rule of the app or of a component wins.
+ */
+@layer lcars {
+    .lcars {
+        margin: 0;
+        background-color: var(--lcars-screen-bg);
+        color: var(--lcars-screen-fg);
+        font-family: var(--lcars-text-font);
+        line-height: 1.4;
+        color-scheme: dark;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    :where(.lcars, .lcars *, .lcars *::before, .lcars *::after) { box-sizing: border-box; }
+
+    :where(.lcars) :where(h1, h2, h3, h4, h5, h6) {
+        margin: 0 0 0.6em;
+        border-block-end: 1px dotted var(--lcars-color-very-light-gray);
+        font-family: var(--lcars-title-font);
+        font-weight: normal;
+        line-height: 1.1;
+        overflow-wrap: anywhere;
+    }
+
+    /* Space above a heading or a paragraph that follows a component. */
+    :where(.lcars) :where(* + :is(h1, h2, h3, h4, h5, h6)) { margin-block-start: 1.5rem; }
+    :where(.lcars) :where([class^="lcars-"] + :is(p, ul, ol, dl)) { margin-block-start: 1rem; }
+
+    :where(.lcars) :where(h1) { font-size: 2rem; }
+    :where(.lcars) :where(h2) { font-size: 1.5rem; }
+    :where(.lcars) :where(h3) { font-size: 1.25rem; }
+    :where(.lcars) :where(h4) { font-size: 1.125rem; }
+    :where(.lcars) :where(h5) { font-size: 1rem; }
+    :where(.lcars) :where(h6) { font-size: 0.875rem; }
+
+    :where(.lcars) :where(p, ul, ol, dl) { margin: 0 0 1rem; }
+
+    :where(.lcars) :where(p, li, dd, td) :where(a:not([class]), a.lcars-link-alt) {
+        color: var(--lcars-theme-link);
+        font-weight: bold;
+        text-decoration: none;
+
+        &::before { content: "["; }
+        &::after { content: "]"; }
+        &:hover { text-decoration: underline; }
+    }
+
+    :where(.lcars) :where(dt) { font-family: var(--lcars-title-font); font-size: 1.333rem; }
+    :where(.lcars) :where(code) { color: var(--lcars-theme-secondary-alt-1); }
+
+    :where(.lcars) :where(pre) {
+        margin: 1rem 0;
+        padding: 1rem;
+        overflow-x: auto;
+        background-color: var(--lcars-raised-bg);
+    }
+
+    :where(.lcars) :where(img, svg, video) { max-inline-size: 100%; }
+
+    :where(.lcars) :focus-visible {
+        outline: 2px solid var(--lcars-screen-fg);
+        outline-offset: 2px;
+    }
+
+    /* Justified text needs a long line; on a phone it tears holes. */
+    @media (width >= 40rem) {
+        :where(.lcars) :where(p) { text-align: justify; }
+    }
+
+    /* The readouts of clock and stardate, and any other figure in the title font. */
+    .lcars-readout {
+        color: var(--lcars-theme-title);
+        font-family: var(--lcars-title-font);
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    .lcars-readout--large { font-size: clamp(2.5rem, 12vw, 5rem); }
+
+    .lcars-rule {
+        --lcars-chrome-bg: var(--lcars-screen-fg);
+        block-size: 0.2rem;
+        margin: 1rem 0;
+        border: 0;
+        background-color: var(--lcars-chrome-bg);
+    }
+
+    .lcars-quote {
+        --lcars-chrome-bg: var(--lcars-screen-fg);
+        margin: 1rem 0;
+        padding: 0.3rem 0.5rem;
+        border: 0 solid var(--lcars-chrome-bg);
+        font-family: var(--lcars-title-font);
+        font-size: 1.667rem;
+        line-height: 1.1;
+    }
+
+    .lcars-quote--box { border-width: 0.2rem; }
+    .lcars-quote--leftline { border-inline-start-width: 0.5rem; }
+    .lcars-quote--underline { padding-inline: 0; border-block-end-width: 0.2rem; }
+
+    /* System message: a page of its own in very large type, not a toast. The type follows the width of the place it is in. */
+    .lcars-message {
+        container-type: inline-size;
+        text-align: center;
+
+        > :where(h1, h2, h3, h4, h5, h6) {
+            margin: 0;
+            border: 0;
+            line-height: 0.95;
+        }
+
+        > h1 { font-size: clamp(3rem, 22cqi, 15rem); }
+        > h2 { font-size: clamp(2.5rem, 14cqi, 10rem); }
+        > h3 { font-size: clamp(2.25rem, 10cqi, 7.5rem); }
+        > h4 { font-size: clamp(2rem, 7cqi, 5rem); }
+        > h5 { font-size: clamp(1.75rem, 5cqi, 4rem); }
+        > h6 { font-size: clamp(1.25rem, 3.5cqi, 2.5rem); }
+    }
+
+    /* htmLCARS colour cycles: data-lcars-blink holds the seconds of one cycle. */
+    [data-lcars-blink] { animation: lcars-blink 4s infinite step-end; }
+    [data-lcars-blink="3"] { animation-duration: 3s; }
+    [data-lcars-blink="5"] { animation-duration: 5s; }
+    [data-lcars-blink="6"] { animation-duration: 6s; }
+    [data-lcars-blink="7"] { animation-duration: 7s; }
+
+    @keyframes lcars-blink {
+        0% { background-color: var(--lcars-theme-secondary-alt-2); }
+        25% { background-color: var(--lcars-theme-primary-alt-1); }
+        50% { background-color: var(--lcars-theme-secondary); }
+        75% { background-color: var(--lcars-theme-secondary-alt-1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .lcars, .lcars *, .lcars *::before, .lcars *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+
+    /* A second kind of link beside the first, such as a term that opens its definition. */
+    .lcars a.lcars-link-alt { color: var(--lcars-theme-link-alt); }
+}

@@ -1,0 +1,59 @@
+@param query: Map<String, List<String>>
+
+@template.gallery.fragments.page(title = "Buttons", current = "buttons", content = @`
+    <h2>Shapes and states</h2>
+    @template.lcars.components.button-grid(content = @`
+        @template.lcars.components.button(label = "Plain")
+        @template.lcars.components.button(label = "Round", shape = "round")
+        @template.lcars.components.button(label = "Start", shape = "round-start")
+        @template.lcars.components.button(label = "End", shape = "round-end")
+        @template.lcars.components.button(label = "Left label", alignStart = true)
+        @template.lcars.components.button(label = "Disabled", disabled = true)
+        @template.lcars.components.button(label = "Pressed", pressed = true)
+        @template.lcars.components.button(label = "Link", href = "#")
+        @template.lcars.components.button(label = "Blink", blink = 5)
+    `)
+    <h2>With a code</h2>
+    @template.lcars.components.button-grid(content = @`
+        @template.lcars.components.button(label = "Sensors", code = "47")
+        @template.lcars.components.button(label = "Shields", code = "12", shape = "round", color = "secondary-alt-1")
+        @template.lcars.components.button(label = "Comm", code = "03", shape = "round-end", color = "secondary-alt-2")
+    `)
+    <h2>Colors of the theme</h2>
+    @template.lcars.components.button-grid(content = @`
+        @for(color in listOf("primary", "primary-alt-1", "primary-alt-2", "primary-alt-3", "secondary", "secondary-alt-1", "secondary-alt-2", "secondary-alt-3", "blue-4", "eggplant", "crimson-red"))
+            @template.lcars.components.button(label = color, color = color)
+        @endfor
+    `)
+    <h2>Panel, list and console</h2>
+    @template.lcars.components.cards(content = @`
+        @template.lcars.components.button-panel(label = "Panel", content = @`
+            @for(number in 1..7)
+                @template.lcars.components.button(label = "" + number * 111, color = if (number % 3 == 0) "secondary-alt-1" else "primary-alt-3")
+            @endfor
+        `)
+        @template.lcars.components.button-list(label = "Databases", content = @`
+            @template.lcars.components.button-flat(label = "Alien Database", href = "#")
+            @template.lcars.components.button-flat(label = "Klingon Database", href = "#", color = "secondary-alt-3")
+            @template.lcars.components.button-flat(label = "Starship Database", href = "#", color = "secondary", current = true)
+            @template.lcars.components.button-flat(label = "Stellar Cartography", color = "primary-alt-3")
+        `)
+    `)
+    <br>
+    @template.lcars.components.console(label = "Console", content = @`
+        @template.lcars.components.console-line(content = @`
+            @template.lcars.components.button(label = "2BC", color = "secondary-alt-2")
+            @template.lcars.components.console-number(text = "5")
+            @template.lcars.components.button(label = "Navigation", color = "secondary-alt-1")
+            @template.lcars.components.button(label = "5YZ")
+            @template.lcars.components.console-number(text = "1701")
+            @template.lcars.components.button(label = "6YZ", color = "primary-alt-3")
+        `)
+        @template.lcars.components.console-line(content = @`
+            @template.lcars.components.button(label = "Helm")
+            @template.lcars.components.button(label = "Conn", color = "primary-alt-2")
+            @template.lcars.components.console-number(text = "47")
+            @template.lcars.components.button(label = "Ops", color = "secondary")
+        `)
+    `)
+`)

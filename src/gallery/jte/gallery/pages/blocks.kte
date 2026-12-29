@@ -1,0 +1,64 @@
+@param query: Map<String, List<String>>
+
+@template.gallery.fragments.page(title = "Blocks", current = "blocks", content = @`
+    @template.lcars.components.cards(content = @`
+        @template.lcars.components.container(title = "Photovoltaics", content = @`
+            @template.lcars.components.meter(label = "Output", value = 5.4, maximum = 9.0, text = "5.4 kW")
+            <br>
+            @template.lcars.components.meter(label = "Battery", value = 82.0, color = "carribean-green")
+        `, actions = @`
+            @template.lcars.components.button(label = "Details", shape = "round")
+        `)
+        @template.lcars.components.container(title = "Wallbox", color = "primary-alt-2", content = @`
+            <p>Charging with surplus only. The vehicle takes 6 to 16 ampere, whatever the sun leaves over.</p>
+        `)
+        @template.lcars.components.container(content = @`<p>A container without a title.</p>`)
+    `)
+    <br>
+    @template.lcars.components.table(caption = "Phases", content = @`
+        <thead><tr><th scope="col">Source</th><th scope="col" data-lcars-numeric>L1</th><th scope="col" data-lcars-numeric>L2</th><th scope="col" data-lcars-numeric>L3</th><th scope="col">Measured at</th><th scope="col">Device</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Surplus</th><td data-lcars-numeric>4.1 A</td><td data-lcars-numeric>3.9 A</td><td data-lcars-numeric>−0.4 A</td><td>14:02:11</td><td>Inverter</td></tr>
+            <tr><th scope="row">Wallbox</th><td data-lcars-numeric>6.0 A</td><td data-lcars-numeric>6.0 A</td><td data-lcars-numeric>6.0 A</td><td>14:02:09</td><td>Charging station</td></tr>
+        </tbody>
+    `)
+    @template.lcars.components.badge(key = "123", title = "Engineering access only", content = @`Three hundred thousand kilometers per second: it is not just a good idea, it is the law.`)
+    @template.lcars.components.badge(key = "47", title = "Website under construction", color = "chelsea-gem", content = @`Mind the plasma conduits.`)
+    @template.lcars.components.badge(key = "8", title = "Fragile", color = "azure-blue")
+    <h2>Timeline</h2>
+    @template.lcars.components.timeline(label = "Mission", elapsed = 45, content = @`
+        @template.lcars.components.timeline-point(label = "Departure", text = "48307.5", percent = 0, state = "passed")
+        @template.lcars.components.timeline-point(label = "Refit", text = "48500.1", percent = 28, state = "passed")
+        @template.lcars.components.timeline-point(label = "Today", text = "48642.0", percent = 45, state = "now")
+        @template.lcars.components.timeline-point(label = "Shore leave", text = "48711.3", percent = 62, state = "skipped")
+        @template.lcars.components.timeline-point(label = "Arrival", text = "48975.9", percent = 100)
+    `)
+    <h2>Timeline: time as code</h2>
+    @template.lcars.components.timeline(label = "Charging", elapsed = 48, timeAsCode = true, content = @`
+        @template.lcars.components.timeline-point(label = "Plugged in", text = "18:00", percent = 0, state = "passed")
+        @template.lcars.components.timeline-point(label = "Charging", text = "22:30", percent = 33, state = "passed")
+        @template.lcars.components.timeline-point(label = "Now", text = "00:40", percent = 48, state = "now")
+        @template.lcars.components.timeline-point(label = "Pause", text = "03:15", percent = 66, state = "skipped")
+        @template.lcars.components.timeline-point(label = "Full", text = "08:00", percent = 100)
+    `)
+    <h2>Timeline: label outside</h2>
+    @template.lcars.components.timeline(label = "Mission, label outside", elapsed = 45, labelInside = false, content = @`
+        @template.lcars.components.timeline-point(label = "Departure", text = "48307.5", percent = 0, state = "passed")
+        @template.lcars.components.timeline-point(label = "Refit", text = "48500.1", percent = 28, state = "passed")
+        @template.lcars.components.timeline-point(label = "Today", text = "48642.0", percent = 45, state = "now")
+        @template.lcars.components.timeline-point(label = "Shore leave", text = "48711.3", percent = 62, state = "skipped")
+        @template.lcars.components.timeline-point(label = "Arrival", text = "48975.9", percent = 100)
+    `)
+    <h2>Timeline: label outside, time as code</h2>
+    @template.lcars.components.timeline(label = "Charging, label outside", elapsed = 48, labelInside = false, timeAsCode = true, content = @`
+        @template.lcars.components.timeline-point(label = "Plugged in", text = "18:00", percent = 0, state = "passed")
+        @template.lcars.components.timeline-point(label = "Charging", text = "22:30", percent = 33, state = "passed")
+        @template.lcars.components.timeline-point(label = "Now", text = "00:40", percent = 48, state = "now")
+        @template.lcars.components.timeline-point(label = "Pause", text = "03:15", percent = 66, state = "skipped")
+        @template.lcars.components.timeline-point(label = "Full", text = "08:00", percent = 100)
+    `)
+    <h2>Timeline: a single point</h2>
+    @template.lcars.components.timeline(label = "First contact", elapsed = 50, content = @`
+        @template.lcars.components.timeline-point(label = "First contact", text = "2063-04-05", percent = 50, state = "passed")
+    `)
+`)

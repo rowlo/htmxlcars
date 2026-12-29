@@ -1,0 +1,12 @@
+@param tabsId: String
+@param key: String
+@param label: String
+@param hxGet: String
+@param selected: Boolean = false
+@param color: String? = null
+@param hxPushUrl: String? = null
+@param hxReplaceUrl: String? = null
+
+<%-- One tab of the tabs with the id [tabsId]. [hxGet] answers with the whole group. --%>
+<button id="${tabsId}-${key}" type="button" class="lcars-button lcars-chrome" role="tab" aria-selected="${selected.toString()}" aria-controls="${tabsId}-panel" data-lcars-color="${color}"
+        hx-get="${hxGet}" hx-target="#${tabsId}" hx-swap="outerHTML" hx-push-url="${hxPushUrl}" hx-replace-url="${hxReplaceUrl}">${label}</button>

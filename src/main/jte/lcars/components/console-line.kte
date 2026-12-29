@@ -1,0 +1,8 @@
+@import gg.jte.Content
+
+@param content: Content
+@param id: String? = null
+@param hxSwapOob: String? = null
+
+<%-- One line of a console: buttons and console-numbers that share the width. The first and the last button are rounded by themselves. --%>
+<div id="${id}" class="lcars-console__line" hx-swap-oob="${hxSwapOob}">${content}</div>

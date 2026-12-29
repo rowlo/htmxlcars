@@ -1,0 +1,8 @@
+@import gg.jte.Content
+
+@param content: Content
+@param id: String? = null
+@param label: String? = null
+
+<%-- A menu of flat buttons, one per line. [label] names the group for assistive technology. --%>
+<div id="${id}" class="lcars-button-list" role="${if (label != null) "group" else null}" aria-label="${label}">${content}</div>

@@ -1,0 +1,8 @@
+@import gg.jte.Content
+
+@param content: Content
+@param id: String? = null
+@param label: String? = null
+
+<%-- Buttons of equal size in as many columns as fit. [label] names the group for assistive technology. --%>
+<div id="${id}" class="lcars-button-grid" role="${if (label != null) "group" else null}" aria-label="${label}">${content}</div>

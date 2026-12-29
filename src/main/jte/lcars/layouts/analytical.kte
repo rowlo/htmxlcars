@@ -1,0 +1,29 @@
+@import gg.jte.Content
+
+@param content: Content
+@param status: Content
+@param sidebar: Content
+@param alternate: Content = @``
+@param topbar: Content = @``
+@param bottombar: Content = @``
+@param id: String = "lcars-analytical"
+@param menuLabel: String = "Menu"
+@param barSize: String = "small"
+@param color: String? = null
+
+<%--
+    The bridge console: a status window above, the content below, two elbows back to back between them. [alternate] holds the
+    buttons beside the status window, [sidebar] those beside the content. The bars are usually only spacers in several colors.
+    Below 40rem of width the parts stack, [alternate] becomes a row and the sidebar a menu, as in the frame layout.
+--%>
+<div id="${id}" class="lcars-analytical" data-lcars-color="${color}">
+    <div class="lcars-analytical__alternate">${alternate}</div>
+    <section class="lcars-analytical__status">${status}</section>
+    <div class="lcars-bar lcars-analytical__top" data-lcars-size="${barSize}">${topbar}</div>
+    <div class="lcars-bar lcars-analytical__bottom" data-lcars-size="${barSize}">${bottombar}</div>
+    <nav id="${id}-menu" class="lcars-menu" popover="auto" aria-label="${menuLabel}">${sidebar}</nav>
+    <main class="lcars-layout__content">
+        <button type="button" class="lcars-button lcars-button--block lcars-chrome lcars-menu-button" popovertarget="${id}-menu">${menuLabel}</button>
+        ${content}
+    </main>
+</div>

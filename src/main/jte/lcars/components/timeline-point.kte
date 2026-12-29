@@ -1,0 +1,13 @@
+@param label: String
+@param percent: Int
+@param text: String = ""
+@param state: String = "pending"
+
+<%-- A point of a timeline at [percent] of its length, with a date or the like in [text]. [state] is passed, pending (dimmed), skipped (another color) or now (the color of titles, above the line). --%>
+<li class="lcars-timeline__point lcars-timeline__point--${state}" data-lcars-percent="${percent.coerceIn(0, 100).toString()}" aria-current="${if (state == "now") "step" else null}">
+    <span class="lcars-timeline__marker" aria-hidden="true"></span>
+    <div class="lcars-timeline__caption">
+        <div class="lcars-timeline__label">${label}</div>
+        @if(state == "skipped")<s class="lcars-timeline__time">${text}</s>@else<span class="lcars-timeline__time">${text}</span>@endif
+    </div>
+</li>

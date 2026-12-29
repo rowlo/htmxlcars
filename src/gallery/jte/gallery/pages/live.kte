@@ -1,0 +1,26 @@
+@import java.time.LocalTime
+@import java.time.ZonedDateTime
+
+@param query: Map<String, List<String>>
+
+@template.gallery.fragments.page(title = "Live", current = "live", content = @`
+    <p>Every control on this page makes an htmx round trip. It needs the running gallery: <code>./gradlew serveGallery</code>.</p>
+    @template.lcars.components.cards(content = @`
+        @template.lcars.components.container(title = "Time", content = @`
+            @template.lcars.widgets.clock(time = LocalTime.now(), pattern = "HH:mm:ss", large = true, hxGet = "/api/clock", every = "1s")
+        `)
+        @template.lcars.components.container(title = "Stardate", color = "primary-alt-2", content = @`
+            @template.lcars.widgets.stardate(at = ZonedDateTime.now(), large = true, hxGet = "/api/stardate")
+        `)
+    `)
+    <h2>Charge control</h2>
+    @template.gallery.api.control(query = query)
+    <h2>Charging hours</h2>
+    @template.gallery.api.dial(query = query)
+    <h2>Search</h2>
+    @template.lcars.components.input(name = "search", label = "Crew", placeholder = "Type a name", type = "search", hxGet = "/api/crew", hxTrigger = "input changed delay:200ms", hxTarget = "#crew")
+    <br>
+    <div id="crew">@template.gallery.api.crew(query = query)</div>
+    <h2>Calculator</h2>
+    @template.gallery.api.calculator(query = query)
+`)

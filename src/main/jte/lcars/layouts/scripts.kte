@@ -1,0 +1,9 @@
+@param nonce: String? = null
+
+<%--
+    The scripts of the few components that need one: tooltip and dial. The document layout includes them. An app with a
+    document template of its own calls this template in its head, and gets the right versions with every update of the JAR.
+    The version is in the file name, so a browser may cache a script forever. [nonce] is for a Content-Security-Policy.
+--%>
+<script src="/lcars/js/tooltip-1.0.0.js" defer nonce="${nonce}"></script>
+<script src="/lcars/js/dial-1.0.0.js" defer nonce="${nonce}"></script>

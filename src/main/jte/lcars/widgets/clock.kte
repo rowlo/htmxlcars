@@ -1,0 +1,12 @@
+@import java.time.LocalTime
+@import java.time.format.DateTimeFormatter
+
+@param time: LocalTime
+@param id: String = "lcars-clock"
+@param pattern: String = "HH:mm"
+@param large: Boolean = false
+@param hxGet: String? = null
+@param every: String = "10s"
+
+<%-- The time of the server in 24 hours. With [hxGet], an endpoint that renders this template again, it refreshes itself [every] few seconds. --%>
+<time id="${id}" class="lcars-readout${if (large) " lcars-readout--large" else ""}" hx-get="${hxGet}" hx-trigger="${if (hxGet != null) "every " + every else null}" hx-swap="${if (hxGet != null) "outerHTML" else null}">${time.format(DateTimeFormatter.ofPattern(pattern))}</time>

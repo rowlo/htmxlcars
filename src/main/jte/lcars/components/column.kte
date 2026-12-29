@@ -1,0 +1,10 @@
+@import gg.jte.Content
+
+@param content: Content
+@param id: String? = null
+@param size: String? = null
+@param color: String? = null
+@param hxSwapOob: String? = null
+
+<%-- The bar's vertical sibling. A spacer inside it takes the free height, when the column has a height to fill. --%>
+<div id="${id}" class="lcars-column" data-lcars-size="${size}" data-lcars-color="${color}" hx-swap-oob="${hxSwapOob}">${content}</div>

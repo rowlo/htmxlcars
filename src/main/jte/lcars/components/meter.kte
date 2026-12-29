@@ -1,0 +1,23 @@
+@param label: String
+@param value: Double
+@param maximum: Double = 100.0
+@param text: String? = null
+@param id: String? = null
+@param color: String? = null
+@param hxSwapOob: String? = null
+
+<%--
+    A horizontal gauge with a scale in tenths. [text] is what a person reads ("3.4 kW"); without it the percentage is shown.
+    The length is an attribute of an SVG shape, so the component needs no style attribute and passes a strict
+    Content-Security-Policy.
+--%>
+<div id="${id}" class="lcars-meter" data-lcars-color="${color}" role="meter" aria-label="${label}" aria-valuemin="0" aria-valuemax="${maximum.toString()}" aria-valuenow="${value.toString()}" aria-valuetext="${text}" hx-swap-oob="${hxSwapOob}">
+    <span>${label}</span>
+    <span>${text ?: Math.round(value * 100 / maximum).toString() + " %"}</span>
+    <svg aria-hidden="true">
+        <rect height="100%" width="${(value * 100 / maximum).coerceIn(0.0, 100.0).toString() + "%"}"></rect>
+        @for(tenth in 1..9)
+            <line x1="${tenth}0%" x2="${tenth}0%" y1="0" y2="100%"></line>
+        @endfor
+    </svg>
+</div>

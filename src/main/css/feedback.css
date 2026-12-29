@@ -1,0 +1,137 @@
+/*
+ * What the interface says back: banner, dialog, tabs, spinner.
+ */
+@layer lcars {
+    /* An elbow around a message. The variant sets the color, the title says it in words. */
+    .lcars-banner {
+        --lcars-chrome-bg: var(--lcars-theme-primary-alt-1);
+
+        margin-block-end: 1rem;
+        padding: var(--lcars-gap) 0 0 1rem;
+        border-radius: var(--lcars-elbow) 0 0 0;
+    }
+
+    .lcars-banner--success { --lcars-chrome-bg: var(--lcars-color-carribean-green); }
+    .lcars-banner--warning { --lcars-chrome-bg: var(--lcars-color-atomic-tangerine); }
+    .lcars-banner--error { --lcars-chrome-bg: var(--lcars-color-rangoon-red); }
+
+    .lcars-banner__title {
+        padding: 0 1rem 0.2rem;
+        font-family: var(--lcars-title-font);
+        font-size: 1.333rem;
+        line-height: 1;
+        text-align: end;
+    }
+
+    .lcars-banner__content {
+        padding: 0.8rem 0 0.2rem 1rem;
+        border-start-start-radius: var(--lcars-curve);
+        background-color: var(--lcars-screen-bg);
+        color: var(--lcars-screen-fg);
+
+        > :last-child { margin-block-end: 0; }
+    }
+
+    .lcars-dialog {
+        inline-size: min(32rem, calc(100vw - 2rem));
+        max-block-size: calc(100dvh - 2rem);
+        margin: auto;
+        padding: 0;
+        border: 0;
+        background-color: var(--lcars-screen-bg);
+        color: var(--lcars-screen-fg);
+        /* A black joint separates the dialog from the chrome of the page behind it. */
+        box-shadow: 0 0 0 1rem var(--lcars-screen-bg);
+
+        &::backdrop { background-color: var(--lcars-backdrop); }
+
+        /* On a phone it rests on the lower edge, where the thumb is. */
+        @media (width < 40rem) { margin-block-end: 1rem; }
+    }
+
+    .lcars-dialog__content { padding: 1rem; }
+
+    .lcars-tabs { margin-block-end: 1rem; }
+
+    .lcars-tabs__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--lcars-gap);
+
+        > .lcars-button { flex: 1 1 auto; }
+        > .lcars-button[aria-selected="true"] { --lcars-chrome-bg: var(--lcars-theme-title); }
+    }
+
+    .lcars-tabs__panel {
+        margin-block-start: var(--lcars-gap);
+        padding: 1rem 0;
+        border-block-start: 0.4rem solid var(--lcars-theme-primary-alt-1);
+    }
+
+    /* Three blocks that light up in turn. With the class htmx-indicator it shows only while a request runs. */
+    .lcars-spinner {
+        display: inline-flex;
+        gap: 0.2rem;
+        vertical-align: middle;
+
+        > span {
+            inline-size: 0.8rem;
+            block-size: 1rem;
+            background-color: var(--lcars-theme-secondary-alt-1);
+            animation: lcars-spinner 1.2s infinite step-end;
+
+            &:nth-child(2) { animation-delay: 0.2s; }
+            &:nth-child(3) { animation-delay: 0.4s; }
+        }
+    }
+
+    @keyframes lcars-spinner {
+        0% { opacity: 1; }
+        33% { opacity: 0.25; }
+    }
+
+    /*
+     * A popover beside its trigger. showPopover({source}) makes the trigger its anchor.
+     * It starts or ends at an edge of the trigger and is never centered on it: a browser does not count what a centered box
+     * loses at the edge of the screen as overflow, so it would not try the fallbacks. The last two always fit.
+     */
+    @position-try --lcars-tooltip-above { position-area: top; justify-self: center; }
+    @position-try --lcars-tooltip-below { position-area: bottom; justify-self: center; }
+
+    .lcars-tooltip {
+        --lcars-chrome-bg: var(--lcars-theme-secondary-alt-1);
+
+        position: fixed;
+        inset: auto;
+        position-area: top span-right;
+        position-try-fallbacks: flip-inline, flip-block, flip-inline flip-block, --lcars-tooltip-above, --lcars-tooltip-below;
+        inline-size: max-content;
+        max-inline-size: min(20rem, 100vw - 2rem);
+        margin: 0.4rem;
+        padding: 0.4rem 1rem 0.4rem 0.7rem;
+        border: 2px solid var(--lcars-chrome-bg);
+        border-inline-start-width: 0.6rem;
+        border-radius: 0 var(--lcars-radius) var(--lcars-radius) 0;
+        background-color: var(--lcars-screen-bg);
+        color: var(--lcars-screen-fg);
+        font-family: var(--lcars-text-font);
+        font-size: 0.95rem;
+        line-height: 1.35;
+        text-align: start;
+
+        > :first-child { margin-block-start: 0; }
+        > :last-child { margin-block-end: 0; }
+    }
+
+    .lcars-tooltip--bottom { position-area: bottom span-right; }
+    .lcars-tooltip--left { position-area: left span-bottom; }
+    .lcars-tooltip--right { position-area: right span-bottom; }
+
+    .lcars-tooltip-trigger {
+        display: inline-block;
+        cursor: help;
+
+        &:focus-visible { outline: 2px solid var(--lcars-screen-fg); outline-offset: 2px; }
+        > :disabled { pointer-events: none; }
+    }
+}

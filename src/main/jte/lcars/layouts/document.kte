@@ -1,0 +1,36 @@
+@import gg.jte.Content
+
+@param title: String
+@param content: Content
+@param head: Content? = null
+@param language: String = "en"
+@param theme: String = "voyager"
+@param alert: Boolean = false
+@param alertLevel: String = "red"
+@param nonce: String? = null
+@param stylesheet: String = "/lcars/lcars.css?v=@stylesheetHash@"
+
+<%--
+    A whole HTML page in the LCARS look. [head] takes everything the app adds: htmx itself, its configuration, a CSRF token.
+    [theme] is one of default, voyager, uss-na, year-2357, year-2369, year-2375, year-2379, crt-green, crt-amber,
+    nx01, vulcan, andorian, klingon, romulan, cardassian, ferengi. [alert] puts the page on alert whatever its theme is;
+    [alertLevel] is red, yellow or blue. An app with a document template of its own needs only the
+    stylesheet link, lcars.layouts.scripts, class="lcars" on the body and data-lcars-theme on the html element.
+    [nonce] is for the scripts under a Content-Security-Policy.
+    The build replaces the token in [stylesheet] with a hash of the CSS, so a new version is never served from a stale cache.
+--%>
+<!DOCTYPE html>
+<html lang="${language}" data-lcars-theme="${theme}" data-lcars-alert="${if (alert) alertLevel else "false"}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <title>${title}</title>
+    <link rel="stylesheet" href="${stylesheet}">
+    @template.lcars.layouts.scripts(nonce = nonce)
+    ${head}
+</head>
+<body class="lcars">
+${content}
+</body>
+</html>

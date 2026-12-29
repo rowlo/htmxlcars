@@ -1,0 +1,57 @@
+@param name: String
+@param label: String
+@param id: String? = null
+@param type: String = "text"
+@param value: String? = null
+@param placeholder: String? = null
+@param hint: String? = null
+@param error: String? = null
+@param required: Boolean = false
+@param disabled: Boolean = false
+@param readonly: Boolean = false
+@param autocomplete: String? = null
+@param inputmode: String? = null
+@param min: String? = null
+@param max: String? = null
+@param step: String? = null
+@param pattern: String? = null
+@param rows: Int? = null
+@param color: String? = null
+@param hxGet: String? = null
+@param hxPost: String? = null
+@param hxPut: String? = null
+@param hxPatch: String? = null
+@param hxTarget: String? = null
+@param hxSwap: String? = null
+@param hxTrigger: String? = null
+@param hxInclude: String? = null
+@param hxVals: String? = null
+@param hxIndicator: String? = null
+@param hxSync: String? = null
+
+<%--
+    A labelled text field; with [rows] it is a textarea. [error] marks the field as invalid and says why, the way a server
+    answers a rejected form. An active search is hxGet with hxTrigger = "input changed delay:300ms" and a hxTarget.
+--%>
+<div class="lcars-control">
+    <label class="lcars-control__label" for="${id ?: name}">${label}</label>
+    @if(rows != null)
+        <textarea id="${id ?: name}" name="${name}" class="lcars-input" rows="${rows.toString()}" placeholder="${placeholder}" required="${required}" disabled="${disabled}" readonly="${readonly}"
+                  data-lcars-color="${color}" aria-invalid="${if (error != null) "true" else null}" aria-describedby="${if (error != null || hint != null) (id ?: name) + "-description" else null}"
+                  hx-get="${hxGet}" hx-post="${hxPost}" hx-put="${hxPut}" hx-patch="${hxPatch}"
+                  hx-target="${hxTarget}" hx-swap="${hxSwap}" hx-trigger="${hxTrigger}" hx-include="${hxInclude}"
+                  hx-vals="${hxVals}" hx-indicator="${hxIndicator}" hx-sync="${hxSync}">${value}</textarea>
+    @else
+        <input id="${id ?: name}" name="${name}" type="${type}" class="lcars-input" value="${value}" placeholder="${placeholder}" required="${required}" disabled="${disabled}" readonly="${readonly}"
+               autocomplete="${autocomplete}" inputmode="${inputmode}" min="${min}" max="${max}" step="${step}" pattern="${pattern}"
+               data-lcars-color="${color}" aria-invalid="${if (error != null) "true" else null}" aria-describedby="${if (error != null || hint != null) (id ?: name) + "-description" else null}"
+               hx-get="${hxGet}" hx-post="${hxPost}" hx-put="${hxPut}" hx-patch="${hxPatch}"
+               hx-target="${hxTarget}" hx-swap="${hxSwap}" hx-trigger="${hxTrigger}" hx-include="${hxInclude}"
+               hx-vals="${hxVals}" hx-indicator="${hxIndicator}" hx-sync="${hxSync}">
+    @endif
+    @if(error != null)
+        <p id="${id ?: name}-description" class="lcars-control__error" role="alert">${error}</p>
+    @elseif(hint != null)
+        <p id="${id ?: name}-description" class="lcars-control__hint">${hint}</p>
+    @endif
+</div>

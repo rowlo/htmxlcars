@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- LCARS prototype: throwaway, never committed. Theme, alert and width switches stay in every prototype. -->
+<html lang="en" data-lcars-theme="voyager">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FILL: component, round 1</title>
+<link rel="stylesheet" href="/lcars/lcars.css">
+<style>
+    /* ---------- prototype frame, not part of any design ---------- */
+    #wrap { max-inline-size: 60rem; margin: 0 auto; padding: 1rem 1rem 22rem; }
+    #wrap.phone { max-inline-size: 390px; outline: 1px dashed #666; }
+    #picker { position: fixed; inset: auto 1rem 1rem auto; z-index: 10; inline-size: 18rem; display: grid; gap: .4rem; padding: .8rem; background: #000; border: 2px solid #999; font-size: .85rem; }
+    #picker .row { display: grid; grid-template-columns: auto 1fr auto; gap: .5rem; align-items: center; text-align: center; }
+
+    /* ---------- FILL: one block per style. It targets the classes that all layouts share, and takes its colors from custom properties. ---------- */
+    [data-style="a"] .example { background-color: var(--lcars-theme-primary-alt-1); color: #000; padding: .5rem; }
+    [data-style="b"] .example { border-inline-start: .5rem solid var(--lcars-theme-primary-alt-1); padding: .5rem; }
+
+    /* ---------- FILL: the structure of each layout ---------- */
+    .example-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: .5rem; }
+    .example-list { display: grid; gap: .3rem; }
+</style>
+</head>
+<body class="lcars">
+<main id="wrap">
+    <h2>FILL: what is being decided</h2>
+    <!-- FILL: the nearest existing component, as markup copied from build/gallery/*.html and never from the .kte -->
+    <div id="stage"></div>
+</main>
+<div id="picker">
+    <div class="row"><button type="button" data-step="layout" data-by="-1">←</button><strong id="layout-name"></strong><button type="button" data-step="layout" data-by="1">→</button></div>
+    <div class="row"><button type="button" data-step="style" data-by="-1">←</button><strong id="style-name"></strong><button type="button" data-step="style" data-by="1">→</button></div>
+    <label>Theme <select id="theme"></select></label>
+    <label><input type="checkbox" id="alert"> Red alert</label>
+    <label><input type="checkbox" id="phone"> Phone, 390 px</label>
+    <label><input type="checkbox" id="empty"> Empty</label>
+</div>
+<script>
+const LAYOUTS = [{ key: "1", name: "1 · grid" }, { key: "2", name: "2 · list" }]   // FILL
+const STYLES = [{ key: "a", name: "A · block" }, { key: "b", name: "B · stripe" }]  // FILL
+const DATA = ["Warp core", "Impulse drive", "A long name that has to wrap at some point on a phone"] // FILL: realistic, one long
+const THEMES = ["voyager", "uss-na", "year-2357", "year-2369", "year-2375", "year-2379", "crt-green", "crt-amber", "nx01", "vulcan", "andorian", "klingon", "romulan", "cardassian", "ferengi", "default"]
+
+const BUILD = { // FILL: one function per layout, all with the same component classes
+    1: (items) => container("example-grid", items),
+    2: (items) => container("example-list", items),
+}
+function container(className, items) {
+    const element = document.createElement("div")
+    element.className = className
+    element.append(...items.map((text) => Object.assign(document.createElement("div"), { className: "example", textContent: text })))
+    return element
+}
+
+const byId = (id) => document.getElementById(id)
+const state = { layout: 0, style: 0 }
+byId("theme").append(...THEMES.map((theme) => new Option(theme)))
+
+function render() {
+    document.body.dataset.style = STYLES[state.style].key
+    byId("layout-name").textContent = LAYOUTS[state.layout].name
+    byId("style-name").textContent = STYLES[state.style].name
+    document.documentElement.dataset.lcarsTheme = byId("theme").value
+    document.documentElement.dataset.lcarsAlert = byId("alert").checked
+    byId("wrap").classList.toggle("phone", byId("phone").checked)
+    byId("stage").replaceChildren(BUILD[LAYOUTS[state.layout].key](byId("empty").checked ? [] : DATA))
+}
+function step(axis, by) {
+    const length = (axis === "layout" ? LAYOUTS : STYLES).length
+    state[axis] = (state[axis] + by + length) % length
+    render()
+}
+byId("picker").addEventListener("change", render)
+byId("picker").addEventListener("click", (event) => event.target.dataset.step && step(event.target.dataset.step, Number(event.target.dataset.by)))
+// Arrow keys change the style, with Alt the layout.
+addEventListener("keydown", (event) => {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key]
+    if (!by || event.target.closest?.("select, input")) return
+    event.preventDefault()
+    step(event.altKey ? "layout" : "style", by)
+})
+render()
+</script>
+</body>
+</html>

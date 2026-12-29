@@ -1,0 +1,15 @@
+@import gg.jte.Content
+
+@param id: String
+@param tabs: Content
+@param content: Content
+@param label: String? = null
+
+<%--
+    A group of tabs. [tabs] is a list of tab templates, [content] the content of the selected one. A tab asks the server for
+    the whole group again (hxTarget = "#<id>"), so the server alone decides which tab is selected and what it shows.
+--%>
+<div id="${id}" class="lcars-tabs">
+    <div class="lcars-tabs__list" role="tablist" aria-label="${label}">${tabs}</div>
+    <div id="${id}-panel" class="lcars-tabs__panel" role="tabpanel">${content}</div>
+</div>

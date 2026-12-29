@@ -1,0 +1,15 @@
+@param query: Map<String, List<String>>
+
+@template.gallery.fragments.document(title = "Slide", theme = "year-2369", content = @`
+    @template.lcars.layouts.slide(
+        side = @`
+            @template.lcars.components.button(label = "Gallery", href = "/index.html")
+            @for(deck in 1..9)
+                @template.lcars.components.button(label = "Deck " + deck, color = if (deck % 2 == 0) "primary-alt-2" else "secondary-alt-1")
+            @endfor
+        `,
+        content = @`
+            <h1>Slide</h1>
+            <p>Buttons beside a line and the content. On a narrow screen the buttons sit above the content.</p>
+        `)
+`)

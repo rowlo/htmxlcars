@@ -1,0 +1,40 @@
+@import gallery.Theme
+@import gg.jte.Content
+
+@param title: String
+@param current: String
+@param content: Content
+@param theme: String = "voyager"
+@param full: Boolean = false
+
+@template.gallery.fragments.document(title = title, theme = theme, content = @`
+    <%-- The theme is on the html element, too, but no swap reaches that one. --%>
+    <div id="theme" data-lcars-theme="${Theme.current(theme)}" hx-morph-skip-children>
+    @template.lcars.layouts.frame(
+        topbar = @`
+            @template.lcars.components.title(text = title, level = 1)
+            @template.lcars.components.spacer()
+            @template.lcars.components.button(label = "Analytical", href = "/analytical.html", color = "primary-alt-2")
+            @template.lcars.components.button(label = "Guide", href = "/guide.html", current = current == "guide")
+            @template.lcars.components.button(label = "Slide", href = "/slide.html", color = "primary-alt-3")
+            @template.lcars.components.button(label = "Message", href = "/message.html", color = "secondary")
+        `,
+        sidebar = @`
+            @template.lcars.components.button(label = "Chrome", href = "/index.html", current = current == "index")
+            @template.lcars.components.button(label = "Buttons", href = "/buttons.html", color = "secondary-alt-2", current = current == "buttons")
+            @template.lcars.components.button(label = "Blocks", href = "/blocks.html", color = "secondary-alt-3", current = current == "blocks")
+            @template.lcars.components.button(label = "Forms", href = "/forms.html", color = "primary-alt-2", current = current == "forms")
+            @template.lcars.components.button(label = "Feedback", href = "/feedback.html", color = "primary-alt-3", current = current == "feedback")
+            @template.lcars.components.button(label = "Text", href = "/text.html", color = "secondary-alt-1", current = current == "text")
+            @template.lcars.components.spacer(color = "secondary")
+            @template.lcars.components.button(label = "Live", href = "/live.html", color = "secondary-alt-2", current = current == "live")
+            @template.lcars.components.button(label = "Themes", href = "/themes.html", current = current == "themes")
+        `,
+        bottombar = @`
+            @template.lcars.components.spacer()
+            @template.gallery.fragments.theme-switcher(theme = Theme.current(theme))
+            @template.lcars.components.title(text = "htmxlcars")
+        `,
+        content = if (full) content else @`<div class="lcars-layout__center">${content}</div>`)
+    </div>
+`)

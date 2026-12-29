@@ -1,0 +1,126 @@
+import java.security.MessageDigest
+
+plugins {
+    `java-library`
+    `maven-publish`
+}
+
+group = "de.rowlo"
+version = "0.1.0-SNAPSHOT"
+
+// ---------------------------------------------------------------- the JAR
+//
+//   jte/lcars/**                    the templates, as source: jte compiles them together with the templates of the app
+//   META-INF/resources/lcars/**     stylesheet, font, scripts, which Spring Boot and every servlet container serve at /lcars/
+//
+// It holds no class and has no dependency.
+
+val stylesheets: File = file("src/main/css")
+
+// lcars.css with its imports inlined: one request instead of eleven.
+val stylesheet: String = File(stylesheets, "lcars.css").readText()
+    .replace(Regex("""@import "(.+?)";""")) { File(stylesheets, it.groupValues[1]).readText().trimEnd() }
+
+// Entries of a reproducible JAR all carry the same timestamp, so a browser that revalidates by date would keep an old
+// stylesheet forever. The document layout therefore links it with this hash.
+val stylesheetHash: String = MessageDigest.getInstance("SHA-256").digest(stylesheet.toByteArray())
+    .take(6).joinToString("") { "%02x".format(it) }
+
+val bundleStylesheet = tasks.register<WriteText>("bundleStylesheet") {
+    description = "Inlines the imports of lcars.css into one file."
+    text = stylesheet
+    file = layout.buildDirectory.file("stylesheet/lcars.css")
+}
+
+tasks.processResources {
+    val hash = stylesheetHash
+    inputs.property("stylesheetHash", hash)
+    from("src/main/jte") {
+        into("jte")
+        filter { line -> line.replace("@stylesheetHash@", hash) }
+    }
+    into("META-INF/resources/lcars") { from(bundleStylesheet, "src/main/font") }
+    into("META-INF/resources/lcars/js") { from("src/main/js") }
+    into("META-INF") { from("LICENSE", "NOTICE.md") }
+}
+
+publishing {
+    publications.create<MavenPublication>("maven") {
+        from(components["java"])
+        pom.licenses {
+            license {
+                name = "MPL-2.0"
+                url = "https://www.mozilla.org/MPL/2.0/"
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- the gallery
+//
+// Every component on real pages. It takes the templates out of the finished JAR, the way an app does, so it proves the
+// JAR and not the source folder. `check` renders it: a template that does not compile or render fails the build.
+
+val gallery: SourceSet = sourceSets.create("gallery")
+
+dependencies {
+    "galleryImplementation"(libs.jte.kotlin)
+    "galleryRuntimeOnly"(files(tasks.jar))
+}
+
+val galleryTemplates = tasks.register<Sync>("galleryTemplates") {
+    description = "Unpacks the templates of the JAR next to those of the gallery."
+    from(tasks.jar.map { zipTree(it.archiveFile) }) {
+        include("jte/**")
+        eachFile { path = path.removePrefix("jte/") }
+        includeEmptyDirs = false
+    }
+    from("src/gallery/jte")
+    into(layout.buildDirectory.dir("gallery-templates"))
+}
+
+val renderGallery = tasks.register<JavaExec>("renderGallery") {
+    group = LifecycleBasePlugin.VERIFICATION_GROUP
+    description = "Compiles every template and renders the gallery to build/gallery as a static site."
+    classpath = gallery.runtimeClasspath
+    mainClass = "gallery.Gallery"
+    val output = layout.buildDirectory.dir("gallery")
+    inputs.files(galleryTemplates).withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(output)
+    outputs.cacheIf { true }
+    args("render", galleryTemplates.get().destinationDir, output.get().asFile)
+}
+
+tasks.register<JavaExec>("serveGallery") {
+    group = "application"
+    description = "Serves the gallery with live htmx round trips at http://localhost:8080 (-Pport=<port>)."
+    classpath = gallery.runtimeClasspath
+    mainClass = "gallery.Gallery"
+    dependsOn(galleryTemplates)
+    args("serve", galleryTemplates.get().destinationDir, providers.gradleProperty("port").getOrElse("8080"))
+}
+
+tasks.named<ProcessResources>(gallery.processResourcesTaskName) {
+    into("META-INF/resources") { from("src/gallery/static") }
+}
+
+tasks.check {
+    dependsOn(renderGallery)
+}
+
+// Templates and gallery run on every Java from 17 on, the minimum of jte.
+tasks.withType<JavaCompile>().configureEach {
+    options.release = 17
+}
+
+@CacheableTask
+abstract class WriteText : DefaultTask() {
+    @get:Input
+    abstract val text: Property<String>
+
+    @get:OutputFile
+    abstract val file: RegularFileProperty
+
+    @TaskAction
+    fun write() = file.get().asFile.writeText(text.get())
+}

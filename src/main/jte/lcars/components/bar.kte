@@ -1,0 +1,15 @@
+@import gg.jte.Content
+
+@param content: Content
+@param id: String? = null
+@param size: String? = null
+@param start: String = "round"
+@param end: String = "round"
+@param color: String? = null
+@param hxSwapOob: String? = null
+
+<%--
+    A horizontal bar of titles, buttons and spacers. [size] is small, smaller, normal, larger or large and applies to all of
+    them. [start] and [end] shape the caps: round, square (in a second color) or none. A bar wraps when it runs out of room.
+--%>
+<div id="${id}" class="lcars-bar lcars-bar--start-${start} lcars-bar--end-${end}" data-lcars-size="${size}" data-lcars-color="${color}" hx-swap-oob="${hxSwapOob}">${content}</div>

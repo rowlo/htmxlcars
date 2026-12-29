@@ -1,0 +1,6 @@
+@param name: String
+@param theme: String
+@param hxSwapOob: String? = null
+
+<%-- The button in the card of the theme [name]. It has no request of its own: its click bubbles up to the one of the card. --%>
+@template.lcars.components.button(id = "select-" + name, label = "Select", accessibleLabel = "Select " + name, pressed = name == theme, hxSwapOob = hxSwapOob)

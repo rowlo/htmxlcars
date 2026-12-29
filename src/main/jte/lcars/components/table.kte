@@ -1,0 +1,19 @@
+@import gg.jte.Content
+
+@param content: Content
+@param id: String? = null
+@param caption: String? = null
+@param hxSwapOob: String? = null
+
+<%--
+    [content] is the plain thead and tbody. Mark a cell of figures with data-lcars-numeric to align it at the end.
+    A table wider than its place scrolls inside its own frame, by touch and, as the frame takes the focus, by keyboard.
+--%>
+<div id="${id}" class="lcars-table" tabindex="0" role="region" aria-label="${caption ?: "Table"}" hx-swap-oob="${hxSwapOob}">
+    <table>
+        @if(caption != null)
+            <caption>${caption}</caption>
+        @endif
+        ${content}
+    </table>
+</div>

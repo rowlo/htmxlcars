@@ -1,0 +1,7 @@
+@import gg.jte.Content
+
+@param tooltip: String
+@param content: Content
+
+<%-- Gives text, a figure or a disabled button a tooltip: [tooltip] is its id. The keyboard reaches it with Tab. A button that is enabled takes the tooltip parameter instead. --%>
+<span class="lcars-tooltip-trigger" tabindex="0" data-lcars-tooltip="${tooltip}" aria-describedby="${tooltip}">${content}</span>

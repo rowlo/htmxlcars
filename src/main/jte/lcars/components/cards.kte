@@ -1,0 +1,7 @@
+@import gg.jte.Content
+
+@param content: Content
+@param id: String? = null
+
+<%-- Containers side by side, as many as fit, at least 18rem wide each. --%>
+<div id="${id}" class="lcars-cards">${content}</div>

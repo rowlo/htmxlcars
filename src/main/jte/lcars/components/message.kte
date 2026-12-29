@@ -1,0 +1,8 @@
+@import gg.jte.Content
+
+@param content: Content
+@param id: String? = null
+@param role: String? = null
+
+<%-- A system message in very large type that follows the width of its place. [content] is h1 to h6, from the largest to the smallest. role = "alert" announces it when it is swapped in. --%>
+<div id="${id}" class="lcars-message" role="${role}">${content}</div>

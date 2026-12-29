@@ -1,0 +1,285 @@
+/*
+ * The ten themes of htmLCARS, seven more for other powers, and three alerts. data-lcars-theme works on <html> and on any
+ * element inside the page, so one panel can carry its own theme. The alerts come last: data-lcars-alert="red", "yellow" or
+ * "blue" switches one on over any theme ("true" is red).
+ */
+@layer lcars {
+    :root,
+    [data-lcars-theme="default"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #999999;
+        --lcars-theme-link-alt: #757575; /* #666666, lightened to a contrast of 4.5:1 */
+        --lcars-theme-primary: #999999;
+        --lcars-theme-primary-alt-1: #aaaaaa;
+        --lcars-theme-primary-alt-2: #bbbbbb;
+        --lcars-theme-primary-alt-3: #cccccc;
+        --lcars-theme-secondary: #555555;
+        --lcars-theme-secondary-alt-1: #666666;
+        --lcars-theme-secondary-alt-2: #767676; /* #777 in htmLCARS: one step darker reaches a contrast of 4.5:1 */
+        --lcars-theme-secondary-alt-3: #888888;
+    }
+
+    [data-lcars-theme="voyager"] {
+        --lcars-theme-title: var(--lcars-color-atomic-tangerine);
+        --lcars-theme-link: #f96;
+        --lcars-theme-link-alt: #f9c;
+        --lcars-theme-primary: var(--lcars-color-light-orange);
+        --lcars-theme-primary-alt-1: var(--lcars-color-melrose);
+        --lcars-theme-primary-alt-2: var(--lcars-color-blue-bell);
+        --lcars-theme-primary-alt-3: var(--lcars-color-lilac);
+        --lcars-theme-secondary: var(--lcars-color-chestnut-rose);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-orange-peel);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-hopbush);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-peach-orange);
+    }
+
+    [data-lcars-theme="uss-na"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #cdb;
+        --lcars-theme-link-alt: #0c9;
+        --lcars-theme-primary: var(--lcars-color-dark-midnight-blue);
+        --lcars-theme-primary-alt-1: var(--lcars-color-anakiwa);
+        --lcars-theme-primary-alt-2: var(--lcars-color-bavaria-blue);
+        --lcars-theme-primary-alt-3: var(--lcars-color-baltic-blue);
+        --lcars-theme-secondary: var(--lcars-color-very-dark-cyan);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-grayish-green);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-carribean-green);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-dark-cyan);
+    }
+
+    [data-lcars-theme="year-2357"] {
+        --lcars-theme-title: #fff;
+        --lcars-theme-link: #9cf;
+        --lcars-theme-link-alt: #c9c;
+        --lcars-theme-primary: var(--lcars-color-pale-canary);
+        --lcars-theme-primary-alt-1: var(--lcars-color-golden-tanoi);
+        --lcars-theme-primary-alt-2: var(--lcars-color-neon-carrot);
+        --lcars-theme-primary-alt-3: var(--lcars-color-lilac);
+        --lcars-theme-secondary: var(--lcars-color-eggplant);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-anakiwa);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-mariner);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-baltic-blue);
+    }
+
+    [data-lcars-theme="year-2369"] {
+        --lcars-theme-title: #fff;
+        --lcars-theme-link: #99f;
+        --lcars-theme-link-alt: #c9c;
+        --lcars-theme-primary: var(--lcars-color-golden-tanoi);
+        --lcars-theme-primary-alt-1: var(--lcars-color-orange-peel);
+        --lcars-theme-primary-alt-2: var(--lcars-color-atomic-tangerine);
+        --lcars-theme-primary-alt-3: var(--lcars-color-chestnut-rose);
+        --lcars-theme-secondary: var(--lcars-color-blue-bell);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-melrose);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-lilac);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-hopbush);
+    }
+
+    [data-lcars-theme="year-2375"] {
+        --lcars-theme-title: #fff;
+        --lcars-theme-link: #e95;
+        --lcars-theme-link-alt: #d64;
+        --lcars-theme-primary: var(--lcars-color-danub);
+        --lcars-theme-primary-alt-1: var(--lcars-color-indigo);
+        --lcars-theme-primary-alt-2: var(--lcars-color-lavender-purple);
+        --lcars-theme-primary-alt-3: var(--lcars-color-cosmic);
+        --lcars-theme-secondary: var(--lcars-color-red-damask);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-medium-carmine);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-bourbon);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-sandy-brown);
+    }
+
+    [data-lcars-theme="year-2379"] {
+        --lcars-theme-title: #fff;
+        --lcars-theme-link: #ba5;
+        --lcars-theme-link-alt: #59f;
+        --lcars-theme-primary: var(--lcars-color-periwinkle);
+        --lcars-theme-primary-alt-1: var(--lcars-color-dodger-blue);
+        --lcars-theme-primary-alt-2: var(--lcars-color-dodger-blue-alt);
+        --lcars-theme-primary-alt-3: var(--lcars-color-blue);
+        --lcars-theme-secondary: var(--lcars-color-navy-blue);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-husk);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-rust);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-tamarillo);
+    }
+
+    [data-lcars-theme="crt-green"] {
+        --lcars-theme-title: var(--lcars-color-monochrome-green-1);
+        --lcars-theme-link: #3f0;
+        --lcars-theme-link-alt: #3f0;
+        --lcars-theme-primary: var(--lcars-color-monochrome-green-1);
+        --lcars-theme-primary-alt-1: var(--lcars-color-monochrome-green-1);
+        --lcars-theme-primary-alt-2: var(--lcars-color-monochrome-green-1);
+        --lcars-theme-primary-alt-3: var(--lcars-color-monochrome-green-1);
+        --lcars-theme-secondary: var(--lcars-color-monochrome-green-1);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-monochrome-green-1);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-monochrome-green-1);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-monochrome-green-1);
+    }
+
+    [data-lcars-theme="crt-amber"] {
+        --lcars-theme-title: var(--lcars-color-amber);
+        --lcars-theme-link: #ffb000;
+        --lcars-theme-link-alt: #ffb000;
+        --lcars-theme-primary: var(--lcars-color-amber);
+        --lcars-theme-primary-alt-1: var(--lcars-color-amber);
+        --lcars-theme-primary-alt-2: var(--lcars-color-amber);
+        --lcars-theme-primary-alt-3: var(--lcars-color-amber);
+        --lcars-theme-secondary: var(--lcars-color-amber);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-amber);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-amber);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-amber);
+    }
+
+    /* The powers beside the Federation, and the first Enterprise. Colors: trekcolors, and color-hex.com for Vulcan. */
+    [data-lcars-theme="nx01"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #009cce;
+        --lcars-theme-link-alt: #d8cb99;
+        --lcars-theme-primary: #bdefff;
+        --lcars-theme-primary-alt-1: #009cce;
+        --lcars-theme-primary-alt-2: #deffb5;
+        --lcars-theme-primary-alt-3: #cd6363;
+        --lcars-theme-secondary: #4d6184;
+        --lcars-theme-secondary-alt-1: #93debd;
+        --lcars-theme-secondary-alt-2: #d8cb99;
+        --lcars-theme-secondary-alt-3: #e7ffff;
+    }
+
+    [data-lcars-theme="vulcan"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #dfaf19;
+        --lcars-theme-link-alt: #b45a5a; /* #a13131, lightened to a contrast of 4.5:1 */
+        --lcars-theme-primary: #ab3d00;
+        --lcars-theme-primary-alt-1: #dfaf19;
+        --lcars-theme-primary-alt-2: #b08961;
+        --lcars-theme-primary-alt-3: #925a65;
+        --lcars-theme-secondary: #c3953e;
+        --lcars-theme-secondary-alt-1: #ae6a03;
+        --lcars-theme-secondary-alt-2: #a13131;
+        --lcars-theme-secondary-alt-3: #6f6f6f;
+    }
+
+    [data-lcars-theme="andorian"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #83bdd7;
+        --lcars-theme-link-alt: #6f95be;
+        --lcars-theme-primary: #699dbe;
+        --lcars-theme-primary-alt-1: #767676; /* #777777, one step darker for a contrast of 4.5:1 */
+        --lcars-theme-primary-alt-2: #567597;
+        --lcars-theme-primary-alt-3: #bdd4de;
+        --lcars-theme-secondary: #c4c4c4;
+        --lcars-theme-secondary-alt-1: #83bdd7;
+        --lcars-theme-secondary-alt-2: #6f95be;
+        --lcars-theme-secondary-alt-3: #596e86;
+    }
+
+    [data-lcars-theme="klingon"] {
+        --lcars-theme-title: #ffffff; /* chIS */
+        --lcars-theme-link: #DF3A01; /* Doq */
+        --lcars-theme-link-alt: #FF8000; /* Doq 'ej wov */
+        --lcars-theme-primary: #B40404; /* Doqqu' */
+        --lcars-theme-primary-alt-1: #61210B; /* Doq 'ej wovbe' */
+        --lcars-theme-primary-alt-2: #610B0B; /* Doq 'ej Hurgh */
+        --lcars-theme-primary-alt-3: #c1e54f; /* SuDqu' 'ej wov */
+        --lcars-theme-secondary: #8A0808; /* Doqqu' 'ej Hurgh */
+        --lcars-theme-secondary-alt-1: #2ECCFA; /* SuD */
+        --lcars-theme-secondary-alt-2: #04B486; /* SuDqu' 'ej Hurgh */
+        --lcars-theme-secondary-alt-3: #A9E2F3; /* SuD 'ej wov */
+    }
+
+    [data-lcars-theme="romulan"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #30be5d;
+        --lcars-theme-link-alt: #3a77bc; /* #3070b8, lightened to a contrast of 4.5:1 */
+        --lcars-theme-primary: #1df964;
+        --lcars-theme-primary-alt-1: #30be5d;
+        --lcars-theme-primary-alt-2: #1e4775;
+        --lcars-theme-primary-alt-3: #429afc;
+        --lcars-theme-secondary: #0c3a1c;
+        --lcars-theme-secondary-alt-1: #153353;
+        --lcars-theme-secondary-alt-2: #3070b8;
+        --lcars-theme-secondary-alt-3: #2a663e;
+    }
+
+    [data-lcars-theme="cardassian"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #cb4a0f; /* #ca480d, lightened to a contrast of 4.5:1 */
+        --lcars-theme-link-alt: #f9ab3c;
+        --lcars-theme-primary: #944d40;
+        --lcars-theme-primary-alt-1: #cb4a0f; /* #ca480d, brightened to a contrast of 4.5:1 */
+        --lcars-theme-primary-alt-2: #c86c18;
+        --lcars-theme-primary-alt-3: #d78017;
+        --lcars-theme-secondary: #fff7a3;
+        --lcars-theme-secondary-alt-1: #f9ab3c;
+        --lcars-theme-secondary-alt-2: #7a4b42;
+        --lcars-theme-secondary-alt-3: #9b5928;
+    }
+
+    [data-lcars-theme="ferengi"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #a2c3a6;
+        --lcars-theme-link-alt: #d8b097;
+        --lcars-theme-primary: #cc7c4b;
+        --lcars-theme-primary-alt-1: #e0d2ca;
+        --lcars-theme-primary-alt-2: #82b388;
+        --lcars-theme-primary-alt-3: #00740e;
+        --lcars-theme-secondary: #41934b;
+        --lcars-theme-secondary-alt-1: #a2c3a6;
+        --lcars-theme-secondary-alt-2: #d8b097;
+        --lcars-theme-secondary-alt-3: #c86b32;
+    }
+
+    /* The alerts outrank every theme, so they come last. */
+    [data-lcars-theme="blue-alert"],
+    [data-lcars-alert="blue"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #4c63ff; /* #4159ff, lightened to a contrast of 4.5:1 */
+        --lcars-theme-link-alt: #8d9bff;
+        --lcars-theme-primary: #03f;
+        --lcars-theme-primary-alt-1: #ccc;
+        --lcars-theme-primary-alt-2: #999;
+        --lcars-theme-primary-alt-3: #06f;
+        --lcars-theme-secondary: #008;
+        --lcars-theme-secondary-alt-1: #8d9bff;
+        --lcars-theme-secondary-alt-2: #4159ff;
+        --lcars-theme-secondary-alt-3: #00c;
+    }
+
+    [data-lcars-theme="yellow-alert"],
+    [data-lcars-alert="yellow"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #ffa90f;
+        --lcars-theme-link-alt: #ffd966;
+        --lcars-theme-primary: #996509;
+        --lcars-theme-primary-alt-1: #ccc;
+        --lcars-theme-primary-alt-2: #999;
+        --lcars-theme-primary-alt-3: #cc870c;
+        --lcars-theme-secondary: #664406;
+        --lcars-theme-secondary-alt-1: #ffd966;
+        --lcars-theme-secondary-alt-2: #ffa90f;
+        --lcars-theme-secondary-alt-3: #b62;
+    }
+
+    [data-lcars-theme="red-alert"],
+    [data-lcars-alert="red"],
+    [data-lcars-alert="true"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #ff6;
+        --lcars-theme-link-alt: #f00;
+        --lcars-theme-primary: var(--lcars-color-blood-red);
+        --lcars-theme-primary-alt-1: var(--lcars-color-chinese-silver);
+        --lcars-theme-primary-alt-2: var(--lcars-color-cold-gray);
+        --lcars-theme-primary-alt-3: var(--lcars-color-rangoon-red);
+        --lcars-theme-secondary: var(--lcars-color-very-dark-red);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-laser-lemon);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-pure-red);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-crimson-red);
+    }
+
+    /* The current chrome color. Declared again on every themed element: a custom property is resolved where it is
+       declared, and only its result is inherited. */
+    :root,
+    [data-lcars-theme],
+    [data-lcars-alert] { --lcars-chrome-bg: var(--lcars-theme-primary); }
+}

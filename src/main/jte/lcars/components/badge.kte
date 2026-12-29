@@ -1,0 +1,17 @@
+@import gg.jte.Content
+
+@param key: String
+@param title: String
+@param content: Content = @``
+@param id: String? = null
+@param color: String? = null
+@param hxSwapOob: String? = null
+
+<%-- A panel identification label, as on the back of a PADD or on a storage crate. Red by default; chelsea-gem and azure-blue are the other two original colors. --%>
+<div id="${id}" class="lcars-badge lcars-chrome" data-lcars-color="${color}" hx-swap-oob="${hxSwapOob}">
+    <span class="lcars-badge__key">${key}</span>
+    <div>
+        <div class="lcars-badge__title">${title}</div>
+        ${content}
+    </div>
+</div>

@@ -1,0 +1,39 @@
+@param name: String
+@param label: String
+@param options: Map<String, String>
+@param selected: String? = null
+@param id: String? = null
+@param disabled: Boolean = false
+@param color: String? = null
+@param hxGet: String? = null
+@param hxPost: String? = null
+@param hxPut: String? = null
+@param hxPatch: String? = null
+@param hxTarget: String? = null
+@param hxSwap: String? = null
+@param hxTrigger: String? = null
+@param hxInclude: String? = null
+@param hxVals: String? = null
+@param hxIndicator: String? = null
+@param hxSync: String? = null
+
+<%--
+    One of several, as a row of switches: a radio group. [options] maps each value to its label. The htmx attributes are on
+    every radio button, so a choice sends its own value at once, without a form around it.
+    With an [id], the radio buttons get ids too, and htmx gives the focus back after a swap.
+--%>
+<fieldset id="${id}" class="lcars-control" disabled="${disabled}">
+    <legend class="lcars-control__label">${label}</legend>
+    <div class="lcars-choice">
+        @for((value, text) in options)
+            <label class="lcars-toggle" data-lcars-color="${color}">
+                <input id="${if (id != null) id + "-" + value else null}" name="${name}" type="radio" value="${value}" checked="${value == selected}"
+                       hx-get="${hxGet}" hx-post="${hxPost}" hx-put="${hxPut}" hx-patch="${hxPatch}"
+                       hx-target="${hxTarget}" hx-swap="${hxSwap}" hx-trigger="${hxTrigger}" hx-include="${hxInclude}"
+                       hx-vals="${hxVals}" hx-indicator="${hxIndicator}" hx-sync="${hxSync}">
+                <span class="lcars-toggle__indicator" aria-hidden="true"></span>
+                <span class="lcars-toggle__label lcars-chrome">${text}</span>
+            </label>
+        @endfor
+    </div>
+</fieldset>

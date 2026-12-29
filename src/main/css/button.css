@@ -1,0 +1,162 @@
+/*
+ * Buttons: flat blocks of chrome with the label in the lower right corner. The same markup serves <button> and <a>.
+ */
+@layer lcars {
+    .lcars-button {
+        --lcars-chrome-bg: var(--lcars-theme-primary-alt-1);
+
+        display: inline-flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        min-block-size: var(--lcars-size);
+        min-inline-size: 4em;
+        margin: 0;
+        padding: 0.15em 0.5em 0.1em;
+        border: 0;
+        border-radius: 0;
+        font-family: var(--lcars-title-font);
+        font-size: clamp(0.9rem, 0.667 * var(--lcars-size), 1.333rem);
+        line-height: 1;
+        text-align: end;
+        text-decoration: none;
+        cursor: pointer;
+        user-select: none;
+        touch-action: manipulation;
+
+        &:active { --lcars-chrome-bg: var(--lcars-theme-title); }
+
+        &:disabled,
+        &[aria-disabled="true"] {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Current page, or a pressed switch: a slot cut near the end of the block. */
+        &:is([aria-current="page"], [aria-pressed="true"], [aria-selected="true"]) {
+            padding-inline-end: 1rem;
+            background-image: linear-gradient(to left,
+                transparent 0.3rem, var(--lcars-screen-bg) 0.3rem 0.6rem, transparent 0.6rem);
+        }
+
+        /* htmx puts this class on the element while its request runs. */
+        &.htmx-request { animation: lcars-pending 0.8s infinite alternate; }
+    }
+
+    @media (hover: hover) {
+        .lcars-button:hover:not(:active, :disabled, [aria-disabled="true"]) {
+            background-color: color-mix(in oklab, var(--lcars-chrome-bg), var(--lcars-color-white) 25%);
+        }
+    }
+
+    @keyframes lcars-pending { to { opacity: 0.5; } }
+
+    .lcars-button--round { border-radius: calc(var(--lcars-size) / 2); padding-inline: 0.8em; }
+    .lcars-button--round-start { border-radius: calc(var(--lcars-size) / 2) 0 0 calc(var(--lcars-size) / 2); }
+    .lcars-button--round-end { border-radius: 0 calc(var(--lcars-size) / 2) calc(var(--lcars-size) / 2) 0; padding-inline-end: 0.8em; }
+
+    .lcars-button--start { justify-content: flex-start; text-align: start; }
+    .lcars-button--block { display: flex; inline-size: 100%; }
+
+    /* A number in front of the label, cut out of the block like the title of a bar. */
+    .lcars-button:has(> .lcars-button__code) {
+        justify-content: flex-start;
+        padding-block: 0;
+
+        > :last-child { padding: 0.15em 0 0.1em 0.5em; }
+    }
+
+    .lcars-button__code {
+        margin-inline: 0.3rem auto;
+        padding-inline: 0.15em;
+        background-color: var(--lcars-screen-bg);
+        color: var(--lcars-theme-title);
+        /* Figures almost as high as the block, but never higher. The font sets them above the middle of their line. */
+        font-size: calc(1.25 * var(--lcars-size));
+        block-size: var(--lcars-size);
+        line-height: calc(var(--lcars-size) + 0.07em);
+    }
+
+    /* A line of a menu: text on black between a stripe and a round end, which grows over the line on hover. */
+    .lcars-button-flat {
+        --lcars-chrome-bg: var(--lcars-theme-primary-alt-1);
+
+        display: flex;
+        align-items: stretch;
+        inline-size: 100%;
+        min-block-size: 1.5rem;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--lcars-theme-title);
+        font-family: var(--lcars-title-font);
+        font-size: 1.2rem;
+        line-height: 1;
+        text-align: start;
+        text-decoration: none;
+        cursor: pointer;
+
+        &::before,
+        &::after {
+            content: "";
+            flex: 0 0 0.5em;
+            background-color: var(--lcars-chrome-bg);
+        }
+
+        &::after {
+            flex-basis: 0.8em;
+            border-radius: 0 1em 1em 0;
+        }
+
+        > span {
+            flex: 1 1 auto;
+            align-self: center;
+            padding-inline: 0.3em;
+        }
+
+        &:is(:hover, :focus-visible, [aria-current="page"]) {
+            > span { flex-grow: 0; }
+            &::after { flex-grow: 1; }
+        }
+
+        &:disabled { opacity: 0.45; cursor: not-allowed; }
+        &.htmx-request { animation: lcars-pending 0.8s infinite alternate; }
+    }
+
+    @media (pointer: coarse) {
+        .lcars-button-flat { min-block-size: 2.75rem; }
+    }
+
+    .lcars-button-list {
+        display: grid;
+        gap: 0.6rem;
+    }
+
+    /* Equal buttons in as many columns as fit. */
+    .lcars-button-grid {
+        display: grid;
+        --lcars-button-width: 6.5rem;
+        grid-template-columns: repeat(auto-fill, minmax(min(var(--lcars-button-width), 100%), 1fr));
+        gap: 0.5rem;
+
+        > .lcars-button { min-inline-size: 0; }
+        &:has(.lcars-button__code) { --lcars-button-width: 9rem; }
+    }
+
+    /* Pairs of buttons that form one pill together. */
+    .lcars-button-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+
+        > .lcars-button {
+            min-inline-size: 0;
+            border-radius: 0 calc(var(--lcars-size) / 2) calc(var(--lcars-size) / 2) 0;
+
+            &:nth-child(odd) { border-radius: calc(var(--lcars-size) / 2) 0 0 calc(var(--lcars-size) / 2); }
+
+            /* An odd one at the end has no partner and closes the panel over the full width. */
+            &:nth-child(odd):last-child { grid-column: 1 / -1; border-radius: calc(var(--lcars-size) / 2); }
+        }
+    }
+}

@@ -1,0 +1,32 @@
+@param name: String
+@param label: String
+@param options: Map<String, String>
+@param selected: String? = null
+@param id: String? = null
+@param required: Boolean = false
+@param disabled: Boolean = false
+@param color: String? = null
+@param hxGet: String? = null
+@param hxPost: String? = null
+@param hxPut: String? = null
+@param hxPatch: String? = null
+@param hxTarget: String? = null
+@param hxSwap: String? = null
+@param hxTrigger: String? = null
+@param hxInclude: String? = null
+@param hxVals: String? = null
+@param hxIndicator: String? = null
+@param hxSync: String? = null
+
+<%-- A native select. [options] maps each value to its label, in the order of the map. --%>
+<div class="lcars-control">
+    <label class="lcars-control__label" for="${id ?: name}">${label}</label>
+    <select id="${id ?: name}" name="${name}" class="lcars-input" required="${required}" disabled="${disabled}" data-lcars-color="${color}"
+            hx-get="${hxGet}" hx-post="${hxPost}" hx-put="${hxPut}" hx-patch="${hxPatch}"
+            hx-target="${hxTarget}" hx-swap="${hxSwap}" hx-trigger="${hxTrigger}" hx-include="${hxInclude}"
+            hx-vals="${hxVals}" hx-indicator="${hxIndicator}" hx-sync="${hxSync}">
+        @for((value, text) in options)
+            <option value="${value}" selected="${value == selected}">${text}</option>
+        @endfor
+    </select>
+</div>

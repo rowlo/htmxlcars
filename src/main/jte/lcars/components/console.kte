@@ -1,0 +1,8 @@
+@import gg.jte.Content
+
+@param content: Content
+@param id: String? = null
+@param label: String? = null
+
+<%-- Console lines, one below the other. [label] names the group for assistive technology. --%>
+<div id="${id}" class="lcars-console" role="${if (label != null) "group" else null}" aria-label="${label}">${content}</div>

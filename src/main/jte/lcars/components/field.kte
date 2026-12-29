@@ -1,0 +1,13 @@
+@import gg.jte.Content
+
+@param content: Content = @``
+@param id: String? = null
+@param align: String = "bottom-end"
+@param round: Boolean = false
+@param size: String? = null
+@param color: String? = null
+@param blink: Int? = null
+@param hxSwapOob: String? = null
+
+<%-- A block of color with a short text in a corner: [align] is bottom-end, bottom-start, top-start, top-end or center. [blink] 3 to 7 cycles its colors in that many seconds. --%>
+<div id="${id}" class="lcars-field lcars-chrome lcars-field--${align}${if (round) " lcars-field--round" else ""}" data-lcars-color="${color}" data-lcars-size="${size}" data-lcars-blink="${blink?.toString()}" hx-swap-oob="${hxSwapOob}"><span>${content}</span></div>

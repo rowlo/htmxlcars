@@ -1,0 +1,8 @@
+@import gallery.Theme
+
+@param theme: String
+@param hxSwapOob: String? = null
+
+<%-- The button in the bottom bar: it shows the theme of the page and asks for the next one. --%>
+@template.lcars.components.button(id = "theme-switcher", label = theme, accessibleLabel = "Theme: " + theme, color = "secondary-alt-3",
+    hxPost = "/api/theme?name=" + Theme.next(theme), hxSwap = "none", hxSwapOob = hxSwapOob)

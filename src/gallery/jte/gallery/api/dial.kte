@@ -1,0 +1,17 @@
+@import gallery.Schedule
+
+@param query: Map<String, List<String>>
+
+!{val hours = query["hours"] ?: if (query.isEmpty()) listOf("9", "10", "11") else listOf()}
+!{val days = query["days"] ?: if (query.isEmpty()) listOf("MO", "WE") else listOf()}
+<form id="schedule" class="lcars-form" hx-post="/api/dial" hx-trigger="lcars-dial-change" hx-swap="outerHTML">
+    <input type="hidden" name="posted" value="true">
+    @template.lcars.components.dial(label = "Charging hours", content = @`
+        @template.lcars.components.dial-ring(id = "hours", name = "hours", label = "Hours", selected = hours,
+            options = (0..23).associate { it.toString() to it.toString() }, descriptions = (0..23).associate { it.toString() to "$it:00 to ${it + 1}:00" })
+        @template.lcars.components.dial-ring(id = "days", name = "days", label = "Days", selected = days, innerRadius = 22.0, outerRadius = 56.0, color = "secondary-alt-1",
+            options = Schedule.DAYS.mapValues { it.value.take(2) }, descriptions = Schedule.DAYS)
+    `)
+    <p>Outer ring: hours · inner ring: days. Press and sweep to choose several at once.</p>
+    <p id="schedule-text">${Schedule.summary(days, hours)}</p>
+</form>

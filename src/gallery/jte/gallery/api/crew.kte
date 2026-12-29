@@ -1,0 +1,7 @@
+@param query: Map<String, List<String>>
+
+@template.lcars.components.button-list(label = "Crew", content = @`
+    @for(name in listOf("Chakotay", "Harry Kim", "Kathryn Janeway", "Neelix", "Seven of Nine", "The Doctor", "Tom Paris", "Tuvok").filter { it.contains(query["search"]?.first() ?: "", ignoreCase = true) })
+        @template.lcars.components.button-flat(label = name)
+    @endfor
+`)

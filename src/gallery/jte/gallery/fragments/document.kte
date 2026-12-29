@@ -1,0 +1,13 @@
+@import gallery.Theme
+@import gg.jte.Content
+
+@param title: String
+@param content: Content
+@param theme: String = "voyager"
+@param alert: Boolean = false
+
+@template.lcars.layouts.document(title = title + " · htmxlcars", theme = Theme.current(theme), alert = alert, content = content, head = @`
+    <meta name="htmx-config" content='{"noSwap":[204,304,"4xx","5xx"]}'>
+    <link rel="stylesheet" href="/css/gallery.css">
+    <script src="/js/htmx.min-4.0.2.js" defer></script>
+`)

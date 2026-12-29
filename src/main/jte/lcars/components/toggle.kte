@@ -1,0 +1,29 @@
+@param name: String
+@param label: String
+@param checked: Boolean = false
+@param value: String = "true"
+@param id: String? = null
+@param disabled: Boolean = false
+@param color: String? = null
+@param hxGet: String? = null
+@param hxPost: String? = null
+@param hxPut: String? = null
+@param hxPatch: String? = null
+@param hxTarget: String? = null
+@param hxSwap: String? = null
+@param hxTrigger: String? = null
+@param hxInclude: String? = null
+@param hxVals: String? = null
+@param hxIndicator: String? = null
+@param hxSync: String? = null
+
+<%-- An on-off switch: a checkbox that shows 01 or 00 and an indicator. As with every checkbox, an unchecked one sends no value at all. --%>
+<label class="lcars-toggle" data-lcars-color="${color}">
+    <input id="${id}" name="${name}" type="checkbox" value="${value}" checked="${checked}" disabled="${disabled}"
+           hx-get="${hxGet}" hx-post="${hxPost}" hx-put="${hxPut}" hx-patch="${hxPatch}"
+           hx-target="${hxTarget}" hx-swap="${hxSwap}" hx-trigger="${hxTrigger}" hx-include="${hxInclude}"
+           hx-vals="${hxVals}" hx-indicator="${hxIndicator}" hx-sync="${hxSync}">
+    <span class="lcars-toggle__code" aria-hidden="true"></span>
+    <span class="lcars-toggle__indicator" aria-hidden="true"></span>
+    <span class="lcars-toggle__label lcars-chrome">${label}</span>
+</label>

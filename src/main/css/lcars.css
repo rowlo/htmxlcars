@@ -1,0 +1,20 @@
+/*!
+ * htmxlcars: the htmLCARS interface as plain CSS. MPL-2.0, derived from https://github.com/Xiphoseer/htmlcars
+ *
+ * The build inlines these imports into one file, so an app loads a single stylesheet. Opened directly, for a
+ * prototype, the browser resolves them itself.
+ *
+ * Everything sits in the cascade layer "lcars": an app's own rules win when they are in a later layer or in none.
+ * Every rule is bound to a lcars- class or to a descendant of .lcars, so nothing leaks into the rest of a page.
+ */
+@import "tokens.css";
+@import "themes.css";
+@import "text.css";
+@import "bar.css";
+@import "button.css";
+@import "form.css";
+@import "block.css";
+@import "feedback.css";
+@import "layout.css";
+@import "percent.css";
+@import "color.css";

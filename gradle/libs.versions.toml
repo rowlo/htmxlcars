@@ -1,0 +1,6 @@
+# Used by the gallery only. The published JAR has no dependency at all.
+[versions]
+jte = "3.2.4"
+
+[libraries]
+jte-kotlin = { group = "gg.jte", name = "jte-kotlin", version.ref = "jte" }

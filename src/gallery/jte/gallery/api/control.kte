@@ -1,0 +1,10 @@
+@param query: Map<String, List<String>>
+
+<div id="control">
+    @template.lcars.components.container(title = "Mode: " + (query["mode"]?.first() ?: "OFF"), content = @`
+        <form class="lcars-form" hx-post="/api/control" hx-trigger="change" hx-target="#control" hx-swap="outerHTML">
+            @template.lcars.components.choice(name = "mode", id = "mode", label = "Mode", options = mapOf("OFF" to "Off", "SURPLUS" to "Surplus", "ON" to "On"), selected = query["mode"]?.first() ?: "OFF")
+            @template.lcars.components.slider(name = "amperes", label = "Current", min = "6", max = "16", value = query["amperes"]?.first() ?: "10", text = (query["amperes"]?.first() ?: "10") + " A")
+        </form>
+    `)
+</div>

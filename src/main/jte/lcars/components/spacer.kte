@@ -1,0 +1,5 @@
+@param inlay: String? = null
+@param color: String? = null
+
+<%-- Fills the free length of a bar or a column. [inlay] up or down leaves only that half of a bar. Use several, in different colors, for decoration. --%>
+<div class="lcars-spacer lcars-spacer--${inlay ?: "plain"}" data-lcars-color="${color}" aria-hidden="true"></div>

@@ -1,0 +1,27 @@
+@import gg.jte.Content
+
+@param content: Content
+@param topbar: Content
+@param sidebar: Content
+@param bottombar: Content = @``
+@param id: String = "lcars-frame"
+@param menuLabel: String = "Menu"
+@param fixed: Boolean = true
+@param color: String? = null
+
+<%--
+    The standard LCARS page: a bar above, a sidebar, a bar below, joined by two elbows. The slots take buttons, titles and
+    spacers directly, without a bar or column around them.
+    Below 40rem of width the sidebar turns into a menu that [menuLabel] opens from the bottom bar. A menu button that swaps
+    content instead of loading a page closes the menu with popoverTarget = "<id>-menu", popoverTargetAction = "hide".
+    [fixed] keeps the frame in place and scrolls the content; without it, the whole page scrolls.
+--%>
+<div id="${id}" class="lcars-frame${if (fixed) " lcars-layout--fixed" else ""}" data-lcars-color="${color}">
+    <header class="lcars-bar lcars-frame__top">${topbar}</header>
+    <nav id="${id}-menu" class="lcars-menu" popover="auto" aria-label="${menuLabel}">${sidebar}</nav>
+    <main class="lcars-layout__content">${content}</main>
+    <footer class="lcars-bar lcars-frame__bottom">
+        <button type="button" class="lcars-button lcars-chrome lcars-menu-button" popovertarget="${id}-menu">${menuLabel}</button>
+        ${bottombar}
+    </footer>
+</div>

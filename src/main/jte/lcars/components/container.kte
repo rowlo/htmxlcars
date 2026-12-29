@@ -1,0 +1,27 @@
+@import gg.jte.Content
+
+@param content: Content
+@param title: String? = null
+@param actions: Content? = null
+@param id: String? = null
+@param color: String? = null
+@param hxGet: String? = null
+@param hxTrigger: String? = null
+@param hxSwap: String? = null
+@param hxTarget: String? = null
+@param hxSwapOob: String? = null
+
+<%--
+    A card: content on black inside a colored frame. [actions] holds buttons below the content. With [hxGet] the container
+    loads or refreshes itself, for example hxTrigger = "every 10s", hxSwap = "outerHTML".
+--%>
+<section id="${id}" class="lcars-container lcars-chrome" data-lcars-color="${color}" aria-label="${title}"
+         hx-get="${hxGet}" hx-trigger="${hxTrigger}" hx-swap="${hxSwap}" hx-target="${hxTarget}" hx-swap-oob="${hxSwapOob}">
+    @if(title != null)
+        <h2 class="lcars-container__title">${title}</h2>
+    @endif
+    <div class="lcars-container__inlay">${content}</div>
+    @if(actions != null)
+        <div class="lcars-container__actions">${actions}</div>
+    @endif
+</section>

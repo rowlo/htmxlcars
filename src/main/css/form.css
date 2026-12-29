@@ -1,0 +1,196 @@
+/*
+ * Form controls. All of them are native elements: the browser brings the keyboard, the focus and the validation.
+ */
+@layer lcars {
+    .lcars-form {
+        display: grid;
+        gap: 1rem;
+        margin: 0;
+    }
+
+    .lcars-control {
+        display: grid;
+        gap: 0.2rem;
+        min-inline-size: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .lcars-control__label {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0;
+        color: var(--lcars-theme-title);
+        font-family: var(--lcars-title-font);
+        font-size: 1.2rem;
+        line-height: 1.1;
+    }
+
+    .lcars-control__hint { margin: 0; font-size: 0.85rem; color: var(--lcars-color-chinese-silver); text-align: start; }
+    .lcars-control__error { margin: 0; font-size: 0.9rem; font-weight: bold; color: var(--lcars-color-bittersweet); text-align: start; }
+
+    /* input, select and textarea: a stripe of chrome, then the value on a dark field, then a round end */
+    .lcars-input {
+        --lcars-chrome-bg: var(--lcars-theme-primary-alt-1);
+
+        inline-size: 100%;
+        min-block-size: max(2.25rem, var(--lcars-size));
+        padding: 0.4rem 0.8rem;
+        border: 0 solid var(--lcars-chrome-bg);
+        border-inline-width: 0.5rem 1rem;
+        border-radius: 0 1.125rem 1.125rem 0;
+        background-color: var(--lcars-raised-bg);
+        color: var(--lcars-screen-fg);
+        /* 1rem or more: below that, iOS zooms into a focused field. */
+        font: 1rem/1.3 var(--lcars-text-font);
+
+        &::placeholder { color: var(--lcars-color-cold-gray); opacity: 1; }
+        &:disabled { opacity: 0.45; }
+        &:is(:user-invalid, [aria-invalid="true"]) { --lcars-chrome-bg: var(--lcars-color-bittersweet); }
+    }
+
+    textarea.lcars-input { min-block-size: 6rem; resize: vertical; }
+    select.lcars-input { cursor: pointer; }
+
+    .lcars-slider {
+        --lcars-chrome-bg: var(--lcars-theme-primary-alt-1);
+
+        appearance: none;
+        inline-size: 100%;
+        block-size: max(2rem, var(--lcars-size));
+        margin: 0;
+        background: linear-gradient(var(--lcars-chrome-bg), var(--lcars-chrome-bg)) center / 100% 0.6rem no-repeat;
+        cursor: pointer;
+
+        &::-webkit-slider-thumb {
+            appearance: none;
+            inline-size: 1.6rem;
+            block-size: max(2rem, var(--lcars-size));
+            border: solid var(--lcars-screen-bg);
+            border-width: 0 var(--lcars-gap);
+            background-color: var(--lcars-theme-title);
+        }
+
+        &::-moz-range-thumb {
+            box-sizing: border-box;
+            inline-size: 1.6rem;
+            block-size: max(2rem, var(--lcars-size));
+            border: solid var(--lcars-screen-bg);
+            border-width: 0 var(--lcars-gap);
+            border-radius: 0;
+            background-color: var(--lcars-theme-title);
+        }
+    }
+
+    /* The switches of htmLCARS: number, indicator, label. The input covers the whole block and is transparent, so the
+       hit area, the focus and a validation message are the native ones. */
+    .lcars-toggle {
+        --lcars-chrome-bg: var(--lcars-theme-primary-alt-1);
+
+        position: relative;
+        display: flex;
+        gap: var(--lcars-gap);
+        min-block-size: var(--lcars-size);
+        color: var(--lcars-theme-title);
+        font-family: var(--lcars-title-font);
+
+        > input {
+            position: absolute;
+            inset: 0;
+            inline-size: 100%;
+            block-size: 100%;
+            margin: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        &:has(> input:focus-visible) { outline: 2px solid var(--lcars-screen-fg); outline-offset: 2px; }
+        &:has(> input:disabled) { opacity: 0.45; }
+        &:has(> input.htmx-request) { animation: lcars-pending 0.8s infinite alternate; }
+    }
+
+    .lcars-toggle__code {
+        font-size: calc(1.25 * var(--lcars-size));
+        block-size: var(--lcars-size);
+        line-height: calc(var(--lcars-size) + 0.07em); /* see .lcars-button__code */
+
+        &::before { content: "00"; }
+        :checked ~ &::before { content: "01"; }
+    }
+
+    .lcars-toggle__indicator {
+        flex: 0 0 calc(var(--lcars-size) / 2);
+        background-color: var(--lcars-raised-bg);
+
+        :checked ~ & { background-color: var(--lcars-theme-secondary-alt-1); }
+    }
+
+    .lcars-toggle__label {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        padding: 0.15em 0.8em 0.1em 0.5em;
+        border-radius: 0 calc(var(--lcars-size) / 2) calc(var(--lcars-size) / 2) 0;
+        font-size: clamp(0.9rem, 0.667 * var(--lcars-size), 1.333rem);
+        line-height: 1;
+        text-align: end;
+    }
+
+    /* One of several: a row of switches that breaks into columns, then into a single column. */
+    .lcars-choice {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+        gap: 0.5rem;
+    }
+
+    /* The rings lie on top of each other. Each covers the whole square, so only its slices take the pointer. */
+    .lcars-dial {
+        display: grid;
+        inline-size: min(18rem, 100%);
+        aspect-ratio: 1;
+        touch-action: none;
+        user-select: none;
+    }
+
+    .lcars-dial__ring {
+        --lcars-chrome-bg: var(--lcars-theme-primary-alt-1);
+
+        grid-area: 1 / 1;
+        pointer-events: none;
+
+        > svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+    }
+
+    .lcars-dial__ring--disabled { opacity: 0.45; }
+
+    .lcars-dial__slice {
+        fill: var(--lcars-raised-bg);
+        /* Unseen, but it takes the pointer, so that the joint between two slices is no dead spot. */
+        stroke: transparent;
+        stroke-width: 2;
+        pointer-events: auto;
+        cursor: pointer;
+
+        &[aria-checked="true"] { fill: var(--lcars-chrome-bg); }
+        &:hover { filter: brightness(1.25); }
+        &:focus { outline: none; }
+        &:focus-visible { stroke: var(--lcars-screen-fg); }
+        &[aria-disabled="true"] { cursor: not-allowed; filter: none; }
+        /* Not to be chosen: dimmed. A disabled ring is dimmed as a whole. */
+        .lcars-dial__ring:not(.lcars-dial__ring--disabled) &[aria-disabled="true"] { opacity: 0.45; }
+    }
+
+    .lcars-dial__label {
+        fill: var(--lcars-theme-title);
+        color: var(--lcars-theme-title);
+        font-family: var(--lcars-title-font);
+        font-size: 13px;
+        pointer-events: none;
+
+        [aria-checked="true"] + & { fill: oklch(from var(--lcars-chrome-bg) clamp(0, (0.575 - l) * 100000, 1) 0 0); }
+        .lcars-dial__ring:not(.lcars-dial__ring--disabled) [aria-disabled="true"] + & { opacity: 0.45; }
+    }
+}

@@ -1,0 +1,12 @@
+@import gg.jte.Content
+
+@param label: String
+@param content: Content
+@param id: String? = null
+
+<%--
+    A choice in a circle, for hours, weekdays or directions. [content] is one or more dial-ring templates with radii that do
+    not overlap. Put it in a form: it posts the chosen values, with hxTrigger = "lcars-dial-change" after each gesture.
+    Needs a script, see lcars.layouts.scripts.
+--%>
+<div id="${id}" class="lcars-dial" role="group" aria-label="${label}">${content}</div>

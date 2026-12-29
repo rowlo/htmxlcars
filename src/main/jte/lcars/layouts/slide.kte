@@ -1,0 +1,14 @@
+@import gg.jte.Content
+
+@param content: Content
+@param side: Content
+@param id: String = "lcars-slide"
+@param fixed: Boolean = true
+@param color: String? = null
+
+<%-- Buttons in a grid on the left, a line, the content on the right. On a narrow screen the grid sits above the content. --%>
+<div id="${id}" class="lcars-slide${if (fixed) " lcars-layout--fixed" else ""}" data-lcars-color="${color}">
+    <nav class="lcars-slide__side lcars-button-grid">${side}</nav>
+    <div class="lcars-slide__line lcars-chrome" aria-hidden="true"></div>
+    <main class="lcars-layout__content">${content}</main>
+</div>
