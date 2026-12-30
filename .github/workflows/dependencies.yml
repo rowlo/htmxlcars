@@ -1,0 +1,51 @@
+# Tells GitHub which dependencies the Gradle build resolves, as GitHub cannot read them from the files of Gradle. The
+# dependency graph and the Dependabot alerts of the repository build on it. A pull request that adds a dependency with a known
+# vulnerability fails. Apart from the build, because submitting needs write access.
+name: dependencies
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: dependencies-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  submit:
+    # The token of a pull request from a fork cannot write.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/dependency-submission@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          cache-disabled: true
+
+  review:
+    # Also without a submission, for a fork: then it covers the actions only.
+    if: ${{ !cancelled() && github.event_name == 'pull_request' && needs.submit.result != 'failure' }}
+    needs: submit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          # All dependencies are of the gallery and the build, so the default, runtime only, could miss them.
+          fail-on-scopes: runtime, development, unknown
+          # GitHub takes a moment to process a submission.
+          retry-on-snapshot-warnings: true

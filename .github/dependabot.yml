@@ -1,0 +1,23 @@
+# Pull requests for newer versions, one a month for each ecosystem. Alerts on known vulnerabilities are a setting of the
+# repository and need nothing here.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      gradle:
+        patterns: ["*"]
+    ignore:
+      # Has to be the version that jte-kotlin brings along, so it changes together with jte, by hand.
+      - dependency-name: "org.jetbrains.kotlin:*"
+
+  # The actions are pinned to a commit, for which GitHub sends no alert: only these pull requests keep them current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
