@@ -6,7 +6,8 @@ plugins {
 }
 
 group = "de.rowlo"
-version = "0.1.0-SNAPSHOT"
+// A release takes its version from the git tag, see .github/workflows/build.yml.
+version = providers.gradleProperty("releaseVersion").getOrElse("0.1.0-SNAPSHOT")
 
 // ---------------------------------------------------------------- the JAR
 //
@@ -52,6 +53,11 @@ tasks.processResources {
 }
 
 publishing {
+    // The credentials are the Gradle properties githubUsername and githubPassword.
+    repositories.maven("https://maven.pkg.github.com/rowlo/htmxlcars") {
+        name = "github"
+        credentials(PasswordCredentials::class)
+    }
     publications.create<MavenPublication>("maven") {
         from(components["java"])
         pom.licenses {
