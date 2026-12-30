@@ -1,0 +1,2195 @@
+/*!
+ * htmxlcars: the htmLCARS interface as plain CSS. MPL-2.0, derived from https://github.com/Xiphoseer/htmlcars
+ *
+ * The build inlines these imports into one file, so an app loads a single stylesheet. Opened directly, for a
+ * prototype, the browser resolves them itself.
+ *
+ * Everything sits in the cascade layer "lcars": an app's own rules win when they are in a later layer or in none.
+ * Every rule is bound to a lcars- class or to a descendant of .lcars, so nothing leaks into the rest of a page.
+ */
+/*
+ * Design tokens. An app adjusts the look by overriding these, never by overriding component rules.
+ * The palette keeps the names of htmLCARS. Only this file and themes.css hold literal colors.
+ */
+@font-face {
+    font-family: LCARSGTJ3;
+    src: url("LCARSGTJ3.ttf") format("truetype");
+    font-display: swap;
+}
+
+@layer lcars {
+    :root {
+        --lcars-screen-bg: #000;
+        --lcars-screen-fg: #fff;
+        --lcars-raised-bg: #222;
+        --lcars-backdrop: rgb(0 0 0 / 0.7);
+
+        --lcars-title-font: LCARSGTJ3, "Arial Narrow", Helvetica, sans-serif;
+        --lcars-text-font: Helvetica, Arial, sans-serif;
+
+        /* The black joint between two blocks, the outer radius of an elbow and the radius of its inner curve. */
+        --lcars-gap: 0.3rem;
+        --lcars-elbow: 3rem;
+        --lcars-curve: 1rem;
+        --lcars-radius: 1rem;
+        --lcars-padding: 1rem;
+
+        /* The thickness of a bar and the height of a button; every other chrome measure derives from it. */
+        --lcars-size: 2rem;
+
+        /* palette */
+        --lcars-color-black: #000;
+        --lcars-color-navy-blue: #008;
+        --lcars-color-strong-blue: #00c;
+        --lcars-color-pure-blue: #00f;
+        --lcars-color-blue: #01e;
+        --lcars-color-dark-midnight-blue: #036;
+        --lcars-color-nearly-pure-blue: #03f;
+        --lcars-color-very-dark-cyan: #066;
+        --lcars-color-baltic-blue: #069;
+        --lcars-color-mostly-pure-blue: #06f;
+        --lcars-color-dark-cyan: #099;
+        --lcars-color-carribean-green: #0c9;
+        --lcars-color-pure-green: #0f0;
+        --lcars-color-monochrome-green-2: #0f3;
+        --lcars-color-monochrome-green-3: #0f6;
+        --lcars-color-cyan-blue: #133d87;
+        --lcars-color-gray: rgba(34,51,85,0.467);
+        --lcars-color-main-blue: #2350b5;
+        --lcars-color-monochrome-black: #282828;
+        --lcars-color-very-dark-red: #300;
+        --lcars-color-dark-moderate-blue: #335da7;
+        --lcars-color-azure-blue: #369;
+        --lcars-color-mariner: #36c;
+        --lcars-color-dodger-blue-alt: #36f;
+        --lcars-color-bavaria-blue: #39c;
+        --lcars-color-monochrome-green-1: #3f0;
+        --lcars-color-monochrome-apple: #3f3;
+        --lcars-color-saturated-blue: #4159ff;
+        --lcars-color-indigo: #45b;
+        --lcars-color-moderate-blue: #4a72ca;
+        --lcars-color-black-swan: #4d4d4d;
+        --lcars-color-dodger-blue: #59f;
+        --lcars-color-blood-red: #600;
+        --lcars-color-dark-brown: #664406;
+        --lcars-color-eggplant: #646;
+        --lcars-color-lead-gray: #666;
+        --lcars-color-danub: #68c;
+        --lcars-color-monochrome-apple-c: #6f6;
+        --lcars-color-cosmic: #746;
+        --lcars-color-steel-gray: #808080;
+        --lcars-color-tamarillo: #821;
+        --lcars-color-very-light-blue: #8d9bff;
+        --lcars-color-chelsea-gem: #965032;
+        --lcars-color-very-soft-blue: #97c3e1;
+        --lcars-color-crimson-red: #900;
+        --lcars-color-orange-brown: #996509;
+        --lcars-color-lavender-purple: #97a;
+        --lcars-color-cold-gray: #999;
+        --lcars-color-anakiwa: #9cf;
+        --lcars-color-blue-bell: #99c;
+        --lcars-color-melrose: #99f;
+        --lcars-color-medium-carmine: #a53;
+        --lcars-color-rust: #b41;
+        --lcars-color-bourbon: #b62;
+        --lcars-color-husk: #ba5;
+        --lcars-color-free-speech-red: #c80000;
+        --lcars-color-rangoon-red: #c00;
+        --lcars-color-chestnut-rose: #c66;
+        --lcars-color-hopbush: #c69;
+        --lcars-color-strong-orange: #cc870c;
+        --lcars-color-desaturated-red: #c99;
+        --lcars-color-lilac: #c9c;
+        --lcars-color-chinese-silver: #ccc;
+        --lcars-color-grayish-green: #cdb;
+        --lcars-color-periwinkle: #cdf;
+        --lcars-color-red-damask: #d64;
+        --lcars-color-very-light-gray: #eee;
+        --lcars-color-sandy-brown: #e95;
+        --lcars-color-sunset-orange: #f55;
+        --lcars-color-pure-red: #f00;
+        --lcars-color-bittersweet: #f66;
+        --lcars-color-bright-coral: #f77;
+        --lcars-color-light-orange: #f7c64a;
+        --lcars-color-very-light-red: #f88;
+        --lcars-color-atomic-tangerine: #f90;
+        --lcars-color-neon-carrot: #f93;
+        --lcars-color-orange-peel: #f96;
+        --lcars-color-pale-magenta: #f9c;
+        --lcars-color-very-light-pink: #ff9191;
+        --lcars-color-light-salmon-pink: #f99;
+        --lcars-color-all-gold: #ffa90f;
+        --lcars-color-patient-pink: #faa;
+        --lcars-color-amber: #ffb000;
+        --lcars-color-pale-red: #fbb;
+        --lcars-color-light-amber: #fc0;
+        --lcars-color-golden-tanoi: #fc6;
+        --lcars-color-peach-orange: #fc9;
+        --lcars-color-light-red: #fcc;
+        --lcars-color-medium-yellow: #ffd966;
+        --lcars-color-very-pale-red: #fdd;
+        --lcars-color-laser-lemon: #ff6;
+        --lcars-color-pale-canary: #ff9;
+        --lcars-color-white: #fff;
+    }
+
+    [data-lcars-size="small"] { --lcars-size: 1rem; }
+    [data-lcars-size="smaller"] { --lcars-size: 1.5rem; }
+    [data-lcars-size="normal"] { --lcars-size: 2rem; }
+    [data-lcars-size="larger"] { --lcars-size: 2.5rem; }
+    [data-lcars-size="large"] { --lcars-size: 3rem; }
+
+    /* A finger needs 44 px. Bars given an explicit size keep it: small ones are decoration. */
+    @media (pointer: coarse) {
+        :root,
+        [data-lcars-size="normal"],
+        [data-lcars-size="larger"] { --lcars-size: 2.75rem; }
+    }
+
+    /* A phone in landscape has width to spare and no height. */
+    @media (height < 31rem) {
+        :root {
+            --lcars-size: 2.25rem;
+            --lcars-elbow: 2rem;
+            --lcars-curve: 0.6rem;
+            --lcars-padding: 0.5rem;
+        }
+    }
+}
+/*
+ * The ten themes of htmLCARS, seven more for other powers, and three alerts. data-lcars-theme works on <html> and on any
+ * element inside the page, so one panel can carry its own theme. The alerts come last: data-lcars-alert="red", "yellow" or
+ * "blue" switches one on over any theme ("true" is red).
+ */
+@layer lcars {
+    :root,
+    [data-lcars-theme="default"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #999999;
+        --lcars-theme-link-alt: #757575; /* #666666, lightened to a contrast of 4.5:1 */
+        --lcars-theme-primary: #999999;
+        --lcars-theme-primary-alt-1: #aaaaaa;
+        --lcars-theme-primary-alt-2: #bbbbbb;
+        --lcars-theme-primary-alt-3: #cccccc;
+        --lcars-theme-secondary: #555555;
+        --lcars-theme-secondary-alt-1: #666666;
+        --lcars-theme-secondary-alt-2: #767676; /* #777 in htmLCARS: one step darker reaches a contrast of 4.5:1 */
+        --lcars-theme-secondary-alt-3: #888888;
+    }
+
+    [data-lcars-theme="voyager"] {
+        --lcars-theme-title: var(--lcars-color-atomic-tangerine);
+        --lcars-theme-link: #f96;
+        --lcars-theme-link-alt: #f9c;
+        --lcars-theme-primary: var(--lcars-color-light-orange);
+        --lcars-theme-primary-alt-1: var(--lcars-color-melrose);
+        --lcars-theme-primary-alt-2: var(--lcars-color-blue-bell);
+        --lcars-theme-primary-alt-3: var(--lcars-color-lilac);
+        --lcars-theme-secondary: var(--lcars-color-chestnut-rose);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-orange-peel);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-hopbush);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-peach-orange);
+    }
+
+    [data-lcars-theme="uss-na"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #cdb;
+        --lcars-theme-link-alt: #0c9;
+        --lcars-theme-primary: var(--lcars-color-dark-midnight-blue);
+        --lcars-theme-primary-alt-1: var(--lcars-color-anakiwa);
+        --lcars-theme-primary-alt-2: var(--lcars-color-bavaria-blue);
+        --lcars-theme-primary-alt-3: var(--lcars-color-baltic-blue);
+        --lcars-theme-secondary: var(--lcars-color-very-dark-cyan);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-grayish-green);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-carribean-green);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-dark-cyan);
+    }
+
+    [data-lcars-theme="year-2357"] {
+        --lcars-theme-title: #fff;
+        --lcars-theme-link: #9cf;
+        --lcars-theme-link-alt: #c9c;
+        --lcars-theme-primary: var(--lcars-color-pale-canary);
+        --lcars-theme-primary-alt-1: var(--lcars-color-golden-tanoi);
+        --lcars-theme-primary-alt-2: var(--lcars-color-neon-carrot);
+        --lcars-theme-primary-alt-3: var(--lcars-color-lilac);
+        --lcars-theme-secondary: var(--lcars-color-eggplant);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-anakiwa);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-mariner);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-baltic-blue);
+    }
+
+    [data-lcars-theme="year-2369"] {
+        --lcars-theme-title: #fff;
+        --lcars-theme-link: #99f;
+        --lcars-theme-link-alt: #c9c;
+        --lcars-theme-primary: var(--lcars-color-golden-tanoi);
+        --lcars-theme-primary-alt-1: var(--lcars-color-orange-peel);
+        --lcars-theme-primary-alt-2: var(--lcars-color-atomic-tangerine);
+        --lcars-theme-primary-alt-3: var(--lcars-color-chestnut-rose);
+        --lcars-theme-secondary: var(--lcars-color-blue-bell);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-melrose);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-lilac);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-hopbush);
+    }
+
+    [data-lcars-theme="year-2375"] {
+        --lcars-theme-title: #fff;
+        --lcars-theme-link: #e95;
+        --lcars-theme-link-alt: #d64;
+        --lcars-theme-primary: var(--lcars-color-danub);
+        --lcars-theme-primary-alt-1: var(--lcars-color-indigo);
+        --lcars-theme-primary-alt-2: var(--lcars-color-lavender-purple);
+        --lcars-theme-primary-alt-3: var(--lcars-color-cosmic);
+        --lcars-theme-secondary: var(--lcars-color-red-damask);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-medium-carmine);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-bourbon);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-sandy-brown);
+    }
+
+    [data-lcars-theme="year-2379"] {
+        --lcars-theme-title: #fff;
+        --lcars-theme-link: #ba5;
+        --lcars-theme-link-alt: #59f;
+        --lcars-theme-primary: var(--lcars-color-periwinkle);
+        --lcars-theme-primary-alt-1: var(--lcars-color-dodger-blue);
+        --lcars-theme-primary-alt-2: var(--lcars-color-dodger-blue-alt);
+        --lcars-theme-primary-alt-3: var(--lcars-color-blue);
+        --lcars-theme-secondary: var(--lcars-color-navy-blue);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-husk);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-rust);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-tamarillo);
+    }
+
+    [data-lcars-theme="crt-green"] {
+        --lcars-theme-title: var(--lcars-color-monochrome-green-1);
+        --lcars-theme-link: #3f0;
+        --lcars-theme-link-alt: #3f0;
+        --lcars-theme-primary: var(--lcars-color-monochrome-green-1);
+        --lcars-theme-primary-alt-1: var(--lcars-color-monochrome-green-1);
+        --lcars-theme-primary-alt-2: var(--lcars-color-monochrome-green-1);
+        --lcars-theme-primary-alt-3: var(--lcars-color-monochrome-green-1);
+        --lcars-theme-secondary: var(--lcars-color-monochrome-green-1);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-monochrome-green-1);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-monochrome-green-1);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-monochrome-green-1);
+    }
+
+    [data-lcars-theme="crt-amber"] {
+        --lcars-theme-title: var(--lcars-color-amber);
+        --lcars-theme-link: #ffb000;
+        --lcars-theme-link-alt: #ffb000;
+        --lcars-theme-primary: var(--lcars-color-amber);
+        --lcars-theme-primary-alt-1: var(--lcars-color-amber);
+        --lcars-theme-primary-alt-2: var(--lcars-color-amber);
+        --lcars-theme-primary-alt-3: var(--lcars-color-amber);
+        --lcars-theme-secondary: var(--lcars-color-amber);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-amber);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-amber);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-amber);
+    }
+
+    /* The powers beside the Federation, and the first Enterprise. Colors: trekcolors, and color-hex.com for Vulcan. */
+    [data-lcars-theme="nx01"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #009cce;
+        --lcars-theme-link-alt: #d8cb99;
+        --lcars-theme-primary: #bdefff;
+        --lcars-theme-primary-alt-1: #009cce;
+        --lcars-theme-primary-alt-2: #deffb5;
+        --lcars-theme-primary-alt-3: #cd6363;
+        --lcars-theme-secondary: #4d6184;
+        --lcars-theme-secondary-alt-1: #93debd;
+        --lcars-theme-secondary-alt-2: #d8cb99;
+        --lcars-theme-secondary-alt-3: #e7ffff;
+    }
+
+    [data-lcars-theme="vulcan"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #dfaf19;
+        --lcars-theme-link-alt: #b45a5a; /* #a13131, lightened to a contrast of 4.5:1 */
+        --lcars-theme-primary: #ab3d00;
+        --lcars-theme-primary-alt-1: #dfaf19;
+        --lcars-theme-primary-alt-2: #b08961;
+        --lcars-theme-primary-alt-3: #925a65;
+        --lcars-theme-secondary: #c3953e;
+        --lcars-theme-secondary-alt-1: #ae6a03;
+        --lcars-theme-secondary-alt-2: #a13131;
+        --lcars-theme-secondary-alt-3: #6f6f6f;
+    }
+
+    [data-lcars-theme="andorian"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #83bdd7;
+        --lcars-theme-link-alt: #6f95be;
+        --lcars-theme-primary: #699dbe;
+        --lcars-theme-primary-alt-1: #767676; /* #777777, one step darker for a contrast of 4.5:1 */
+        --lcars-theme-primary-alt-2: #567597;
+        --lcars-theme-primary-alt-3: #bdd4de;
+        --lcars-theme-secondary: #c4c4c4;
+        --lcars-theme-secondary-alt-1: #83bdd7;
+        --lcars-theme-secondary-alt-2: #6f95be;
+        --lcars-theme-secondary-alt-3: #596e86;
+    }
+
+    [data-lcars-theme="klingon"] {
+        --lcars-theme-title: #ffffff; /* chIS */
+        --lcars-theme-link: #DF3A01; /* Doq */
+        --lcars-theme-link-alt: #FF8000; /* Doq 'ej wov */
+        --lcars-theme-primary: #B40404; /* Doqqu' */
+        --lcars-theme-primary-alt-1: #61210B; /* Doq 'ej wovbe' */
+        --lcars-theme-primary-alt-2: #610B0B; /* Doq 'ej Hurgh */
+        --lcars-theme-primary-alt-3: #c1e54f; /* SuDqu' 'ej wov */
+        --lcars-theme-secondary: #8A0808; /* Doqqu' 'ej Hurgh */
+        --lcars-theme-secondary-alt-1: #2ECCFA; /* SuD */
+        --lcars-theme-secondary-alt-2: #04B486; /* SuDqu' 'ej Hurgh */
+        --lcars-theme-secondary-alt-3: #A9E2F3; /* SuD 'ej wov */
+    }
+
+    [data-lcars-theme="romulan"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #30be5d;
+        --lcars-theme-link-alt: #3a77bc; /* #3070b8, lightened to a contrast of 4.5:1 */
+        --lcars-theme-primary: #1df964;
+        --lcars-theme-primary-alt-1: #30be5d;
+        --lcars-theme-primary-alt-2: #1e4775;
+        --lcars-theme-primary-alt-3: #429afc;
+        --lcars-theme-secondary: #0c3a1c;
+        --lcars-theme-secondary-alt-1: #153353;
+        --lcars-theme-secondary-alt-2: #3070b8;
+        --lcars-theme-secondary-alt-3: #2a663e;
+    }
+
+    [data-lcars-theme="cardassian"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #cb4a0f; /* #ca480d, lightened to a contrast of 4.5:1 */
+        --lcars-theme-link-alt: #f9ab3c;
+        --lcars-theme-primary: #944d40;
+        --lcars-theme-primary-alt-1: #cb4a0f; /* #ca480d, brightened to a contrast of 4.5:1 */
+        --lcars-theme-primary-alt-2: #c86c18;
+        --lcars-theme-primary-alt-3: #d78017;
+        --lcars-theme-secondary: #fff7a3;
+        --lcars-theme-secondary-alt-1: #f9ab3c;
+        --lcars-theme-secondary-alt-2: #7a4b42;
+        --lcars-theme-secondary-alt-3: #9b5928;
+    }
+
+    [data-lcars-theme="ferengi"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #a2c3a6;
+        --lcars-theme-link-alt: #d8b097;
+        --lcars-theme-primary: #cc7c4b;
+        --lcars-theme-primary-alt-1: #e0d2ca;
+        --lcars-theme-primary-alt-2: #82b388;
+        --lcars-theme-primary-alt-3: #00740e;
+        --lcars-theme-secondary: #41934b;
+        --lcars-theme-secondary-alt-1: #a2c3a6;
+        --lcars-theme-secondary-alt-2: #d8b097;
+        --lcars-theme-secondary-alt-3: #c86b32;
+    }
+
+    /* The alerts outrank every theme, so they come last. */
+    [data-lcars-theme="blue-alert"],
+    [data-lcars-alert="blue"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #4c63ff; /* #4159ff, lightened to a contrast of 4.5:1 */
+        --lcars-theme-link-alt: #8d9bff;
+        --lcars-theme-primary: #03f;
+        --lcars-theme-primary-alt-1: #ccc;
+        --lcars-theme-primary-alt-2: #999;
+        --lcars-theme-primary-alt-3: #06f;
+        --lcars-theme-secondary: #008;
+        --lcars-theme-secondary-alt-1: #8d9bff;
+        --lcars-theme-secondary-alt-2: #4159ff;
+        --lcars-theme-secondary-alt-3: #00c;
+    }
+
+    [data-lcars-theme="yellow-alert"],
+    [data-lcars-alert="yellow"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #ffa90f;
+        --lcars-theme-link-alt: #ffd966;
+        --lcars-theme-primary: #996509;
+        --lcars-theme-primary-alt-1: #ccc;
+        --lcars-theme-primary-alt-2: #999;
+        --lcars-theme-primary-alt-3: #cc870c;
+        --lcars-theme-secondary: #664406;
+        --lcars-theme-secondary-alt-1: #ffd966;
+        --lcars-theme-secondary-alt-2: #ffa90f;
+        --lcars-theme-secondary-alt-3: #b62;
+    }
+
+    [data-lcars-theme="red-alert"],
+    [data-lcars-alert="red"],
+    [data-lcars-alert="true"] {
+        --lcars-theme-title: #ffffff;
+        --lcars-theme-link: #ff6;
+        --lcars-theme-link-alt: #f00;
+        --lcars-theme-primary: var(--lcars-color-blood-red);
+        --lcars-theme-primary-alt-1: var(--lcars-color-chinese-silver);
+        --lcars-theme-primary-alt-2: var(--lcars-color-cold-gray);
+        --lcars-theme-primary-alt-3: var(--lcars-color-rangoon-red);
+        --lcars-theme-secondary: var(--lcars-color-very-dark-red);
+        --lcars-theme-secondary-alt-1: var(--lcars-color-laser-lemon);
+        --lcars-theme-secondary-alt-2: var(--lcars-color-pure-red);
+        --lcars-theme-secondary-alt-3: var(--lcars-color-crimson-red);
+    }
+
+    /* The current chrome color. Declared again on every themed element: a custom property is resolved where it is
+       declared, and only its result is inherited. */
+    :root,
+    [data-lcars-theme],
+    [data-lcars-alert] { --lcars-chrome-bg: var(--lcars-theme-primary); }
+}
+/*
+ * Running text inside .lcars (the body of the document layout, or any element of an existing page). Each selector is
+ * wrapped in :where(), so it weighs nothing and any rule of the app or of a component wins.
+ */
+@layer lcars {
+    .lcars {
+        margin: 0;
+        background-color: var(--lcars-screen-bg);
+        color: var(--lcars-screen-fg);
+        font-family: var(--lcars-text-font);
+        line-height: 1.4;
+        color-scheme: dark;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    :where(.lcars, .lcars *, .lcars *::before, .lcars *::after) { box-sizing: border-box; }
+
+    :where(.lcars) :where(h1, h2, h3, h4, h5, h6) {
+        margin: 0 0 0.6em;
+        border-block-end: 1px dotted var(--lcars-color-very-light-gray);
+        font-family: var(--lcars-title-font);
+        font-weight: normal;
+        line-height: 1.1;
+        overflow-wrap: anywhere;
+    }
+
+    /* Space above a heading or a paragraph that follows a component. */
+    :where(.lcars) :where(* + :is(h1, h2, h3, h4, h5, h6)) { margin-block-start: 1.5rem; }
+    :where(.lcars) :where([class^="lcars-"] + :is(p, ul, ol, dl)) { margin-block-start: 1rem; }
+
+    :where(.lcars) :where(h1) { font-size: 2rem; }
+    :where(.lcars) :where(h2) { font-size: 1.5rem; }
+    :where(.lcars) :where(h3) { font-size: 1.25rem; }
+    :where(.lcars) :where(h4) { font-size: 1.125rem; }
+    :where(.lcars) :where(h5) { font-size: 1rem; }
+    :where(.lcars) :where(h6) { font-size: 0.875rem; }
+
+    :where(.lcars) :where(p, ul, ol, dl) { margin: 0 0 1rem; }
+
+    :where(.lcars) :where(p, li, dd, td) :where(a:not([class]), a.lcars-link-alt) {
+        color: var(--lcars-theme-link);
+        font-weight: bold;
+        text-decoration: none;
+
+        &::before { content: "["; }
+        &::after { content: "]"; }
+        &:hover { text-decoration: underline; }
+    }
+
+    :where(.lcars) :where(dt) { font-family: var(--lcars-title-font); font-size: 1.333rem; }
+    :where(.lcars) :where(code) { color: var(--lcars-theme-secondary-alt-1); }
+
+    :where(.lcars) :where(pre) {
+        margin: 1rem 0;
+        padding: 1rem;
+        overflow-x: auto;
+        background-color: var(--lcars-raised-bg);
+    }
+
+    :where(.lcars) :where(img, svg, video) { max-inline-size: 100%; }
+
+    :where(.lcars) :focus-visible {
+        outline: 2px solid var(--lcars-screen-fg);
+        outline-offset: 2px;
+    }
+
+    /* Justified text needs a long line; on a phone it tears holes. */
+    @media (width >= 40rem) {
+        :where(.lcars) :where(p) { text-align: justify; }
+    }
+
+    /* The readouts of clock and stardate, and any other figure in the title font. */
+    .lcars-readout {
+        color: var(--lcars-theme-title);
+        font-family: var(--lcars-title-font);
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    .lcars-readout--large { font-size: clamp(2.5rem, 12vw, 5rem); }
+
+    .lcars-rule {
+        --lcars-chrome-bg: var(--lcars-screen-fg);
+        block-size: 0.2rem;
+        margin: 1rem 0;
+        border: 0;
+        background-color: var(--lcars-chrome-bg);
+    }
+
+    .lcars-quote {
+        --lcars-chrome-bg: var(--lcars-screen-fg);
+        margin: 1rem 0;
+        padding: 0.3rem 0.5rem;
+        border: 0 solid var(--lcars-chrome-bg);
+        font-family: var(--lcars-title-font);
+        font-size: 1.667rem;
+        line-height: 1.1;
+    }
+
+    .lcars-quote--box { border-width: 0.2rem; }
+    .lcars-quote--leftline { border-inline-start-width: 0.5rem; }
+    .lcars-quote--underline { padding-inline: 0; border-block-end-width: 0.2rem; }
+
+    /* System message: a page of its own in very large type, not a toast. The type follows the width of the place it is in. */
+    .lcars-message {
+        container-type: inline-size;
+        text-align: center;
+
+        > :where(h1, h2, h3, h4, h5, h6) {
+            margin: 0;
+            border: 0;
+            line-height: 0.95;
+        }
+
+        > h1 { font-size: clamp(3rem, 22cqi, 15rem); }
+        > h2 { font-size: clamp(2.5rem, 14cqi, 10rem); }
+        > h3 { font-size: clamp(2.25rem, 10cqi, 7.5rem); }
+        > h4 { font-size: clamp(2rem, 7cqi, 5rem); }
+        > h5 { font-size: clamp(1.75rem, 5cqi, 4rem); }
+        > h6 { font-size: clamp(1.25rem, 3.5cqi, 2.5rem); }
+    }
+
+    /* htmLCARS colour cycles: data-lcars-blink holds the seconds of one cycle. */
+    [data-lcars-blink] { animation: lcars-blink 4s infinite step-end; }
+    [data-lcars-blink="3"] { animation-duration: 3s; }
+    [data-lcars-blink="5"] { animation-duration: 5s; }
+    [data-lcars-blink="6"] { animation-duration: 6s; }
+    [data-lcars-blink="7"] { animation-duration: 7s; }
+
+    @keyframes lcars-blink {
+        0% { background-color: var(--lcars-theme-secondary-alt-2); }
+        25% { background-color: var(--lcars-theme-primary-alt-1); }
+        50% { background-color: var(--lcars-theme-secondary); }
+        75% { background-color: var(--lcars-theme-secondary-alt-1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .lcars, .lcars *, .lcars *::before, .lcars *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+    }
+
+    /* A second kind of link beside the first, such as a term that opens its definition. */
+    .lcars a.lcars-link-alt { color: var(--lcars-theme-link-alt); }
+}
+/*
+ * Chrome: the coloured frame around everything. A bar runs across, a column runs down; both are rows of blocks with a
+ * black joint in between, closed by a round cap at each end.
+ *
+ * A bar wraps when it runs out of room, so it needs no breakpoint: the blocks that do not fit form a second bar below.
+ */
+@layer lcars {
+    /* The one rule that paints chrome. The text turns black or white by the lightness of the block, so a dark theme
+       color (Starfleet blue, blood red) stays readable. */
+    .lcars-chrome {
+        background-color: var(--lcars-chrome-bg);
+        color: oklch(from var(--lcars-chrome-bg) clamp(0, (0.575 - l) * 100000, 1) 0 0);
+    }
+
+    .lcars-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: var(--lcars-gap);
+        min-inline-size: 0;
+
+        &::before,
+        &::after {
+            content: "";
+            min-block-size: var(--lcars-size);
+            background-color: var(--lcars-chrome-bg);
+        }
+
+        &::before {
+            flex: 0 0 var(--lcars-size);
+            border-radius: calc(var(--lcars-size) / 2) 0 0 calc(var(--lcars-size) / 2);
+        }
+
+        /* The end cap fills what is left of its row. A spacer in the same row outweighs it 1000 to 1. */
+        &::after {
+            flex: 1 0 var(--lcars-size);
+            border-radius: 0 calc(var(--lcars-size) / 2) calc(var(--lcars-size) / 2) 0;
+        }
+
+        > * { min-block-size: var(--lcars-size); }
+    }
+
+    /* A plain spacer at the end of a bar carries the cap itself, so no joint cuts the empty length in two. */
+    .lcars-bar:not(.lcars-bar--end-square, .lcars-bar--end-none):has(> .lcars-spacer--plain:last-child) {
+        &::after { display: none; }
+        > .lcars-spacer:last-child { border-radius: 0 calc(var(--lcars-size) / 2) calc(var(--lcars-size) / 2) 0; }
+    }
+
+    /* A square cap in a second color, or no cap. */
+    .lcars-bar--start-square::before,
+    .lcars-bar--end-square::after {
+        flex-basis: calc(1.25 * var(--lcars-size));
+        background-color: var(--lcars-theme-secondary-alt-1);
+        border-radius: 0;
+    }
+
+    .lcars-bar--end-square:has(> .lcars-spacer)::after { flex-grow: 0; }
+    .lcars-bar--start-none::before,
+    .lcars-bar--end-none::after { display: none; }
+
+    .lcars-column {
+        display: flex;
+        flex-direction: column;
+        gap: var(--lcars-gap);
+        min-inline-size: 6rem;
+
+        &::before,
+        &::after {
+            content: "";
+            flex: 0 0 var(--lcars-size);
+            background-color: var(--lcars-chrome-bg);
+        }
+
+        &::before { border-radius: var(--lcars-size) var(--lcars-size) 0 0; }
+        &::after { border-radius: 0 0 var(--lcars-size) var(--lcars-size); }
+
+        > .lcars-title { text-align: end; }
+    }
+
+    /* Fills the free length of a bar or column. */
+    .lcars-spacer {
+        flex: 1000 0 var(--lcars-size);
+        min-block-size: var(--lcars-size);
+        background-color: var(--lcars-chrome-bg);
+    }
+
+    .lcars-spacer--up { border-block-end: calc(var(--lcars-size) / 2) solid var(--lcars-screen-bg); }
+    .lcars-spacer--down { border-block-start: calc(var(--lcars-size) / 2) solid var(--lcars-screen-bg); }
+
+    /* A title in a bar is cut out of it: large type on black, exactly as high as the bar. */
+    .lcars-title {
+        flex: 0 1 auto;
+        min-inline-size: 0;
+        margin: 0;
+        padding-inline: 0.1em;
+        border: 0;
+        /* Cut off at the side only: the tail of a Q and the dots of an umlaut reach over the bar. */
+        overflow-x: clip;
+        overflow-y: visible;
+        color: var(--lcars-theme-title);
+        font-family: var(--lcars-title-font);
+        font-size: calc(1.25 * var(--lcars-size));
+        font-weight: normal;
+        block-size: var(--lcars-size);
+        line-height: calc(var(--lcars-size) + 0.07em); /* see .lcars-button__code */
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+}
+/*
+ * Buttons: flat blocks of chrome with the label in the lower right corner. The same markup serves <button> and <a>.
+ */
+@layer lcars {
+    .lcars-button {
+        --lcars-chrome-bg: var(--lcars-theme-primary-alt-1);
+
+        display: inline-flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        min-block-size: var(--lcars-size);
+        min-inline-size: 4em;
+        margin: 0;
+        padding: 0.15em 0.5em 0.1em;
+        border: 0;
+        border-radius: 0;
+        font-family: var(--lcars-title-font);
+        font-size: clamp(0.9rem, 0.667 * var(--lcars-size), 1.333rem);
+        line-height: 1;
+        text-align: end;
+        text-decoration: none;
+        cursor: pointer;
+        user-select: none;
+        touch-action: manipulation;
+
+        &:active { --lcars-chrome-bg: var(--lcars-theme-title); }
+
+        &:disabled,
+        &[aria-disabled="true"] {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Current page, or a pressed switch: a slot cut near the end of the block. */
+        &:is([aria-current="page"], [aria-pressed="true"], [aria-selected="true"]) {
+            padding-inline-end: 1rem;
+            background-image: linear-gradient(to left,
+                transparent 0.3rem, var(--lcars-screen-bg) 0.3rem 0.6rem, transparent 0.6rem);
+        }
+
+        /* htmx puts this class on the element while its request runs. */
+        &.htmx-request { animation: lcars-pending 0.8s infinite alternate; }
+    }
+
+    @media (hover: hover) {
+        .lcars-button:hover:not(:active, :disabled, [aria-disabled="true"]) {
+            background-color: color-mix(in oklab, var(--lcars-chrome-bg), var(--lcars-color-white) 25%);
+        }
+    }
+
+    @keyframes lcars-pending { to { opacity: 0.5; } }
+
+    .lcars-button--round { border-radius: calc(var(--lcars-size) / 2); padding-inline: 0.8em; }
+    .lcars-button--round-start { border-radius: calc(var(--lcars-size) / 2) 0 0 calc(var(--lcars-size) / 2); }
+    .lcars-button--round-end { border-radius: 0 calc(var(--lcars-size) / 2) calc(var(--lcars-size) / 2) 0; padding-inline-end: 0.8em; }
+
+    .lcars-button--start { justify-content: flex-start; text-align: start; }
+    .lcars-button--block { display: flex; inline-size: 100%; }
+
+    /* A number in front of the label, cut out of the block like the title of a bar. */
+    .lcars-button:has(> .lcars-button__code) {
+        justify-content: flex-start;
+        padding-block: 0;
+
+        > :last-child { padding: 0.15em 0 0.1em 0.5em; }
+    }
+
+    .lcars-button__code {
+        margin-inline: 0.3rem auto;
+        padding-inline: 0.15em;
+        background-color: var(--lcars-screen-bg);
+        color: var(--lcars-theme-title);
+        /* Figures almost as high as the block, but never higher. The font sets them above the middle of their line. */
+        font-size: calc(1.25 * var(--lcars-size));
+        block-size: var(--lcars-size);
+        line-height: calc(var(--lcars-size) + 0.07em);
+    }
+
+    /* A line of a menu: text on black between a stripe and a round end, which grows over the line on hover. */
+    .lcars-button-flat {
+        --lcars-chrome-bg: var(--lcars-theme-primary-alt-1);
+
+        display: flex;
+        align-items: stretch;
+        inline-size: 100%;
+        min-block-size: 1.5rem;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--lcars-theme-title);
+        font-family: var(--lcars-title-font);
+        font-size: 1.2rem;
+        line-height: 1;
+        text-align: start;
+        text-decoration: none;
+        cursor: pointer;
+
+        &::before,
+        &::after {
+            content: "";
+            flex: 0 0 0.5em;
+            background-color: var(--lcars-chrome-bg);
+        }
+
+        &::after {
+            flex-basis: 0.8em;
+            border-radius: 0 1em 1em 0;
+        }
+
+        > span {
+            flex: 1 1 auto;
+            align-self: center;
+            padding-inline: 0.3em;
+        }
+
+        &:is(:hover, :focus-visible, [aria-current="page"]) {
+            > span { flex-grow: 0; }
+            &::after { flex-grow: 1; }
+        }
+
+        &:disabled { opacity: 0.45; cursor: not-allowed; }
+        &.htmx-request { animation: lcars-pending 0.8s infinite alternate; }
+    }
+
+    @media (pointer: coarse) {
+        .lcars-button-flat { min-block-size: 2.75rem; }
+    }
+
+    .lcars-button-list {
+        display: grid;
+        gap: 0.6rem;
+    }
+
+    /* Equal buttons in as many columns as fit. */
+    .lcars-button-grid {
+        display: grid;
+        --lcars-button-width: 6.5rem;
+        grid-template-columns: repeat(auto-fill, minmax(min(var(--lcars-button-width), 100%), 1fr));
+        gap: 0.5rem;
+
+        > .lcars-button { min-inline-size: 0; }
+        &:has(.lcars-button__code) { --lcars-button-width: 9rem; }
+    }
+
+    /* Pairs of buttons that form one pill together. */
+    .lcars-button-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+
+        > .lcars-button {
+            min-inline-size: 0;
+            border-radius: 0 calc(var(--lcars-size) / 2) calc(var(--lcars-size) / 2) 0;
+
+            &:nth-child(odd) { border-radius: calc(var(--lcars-size) / 2) 0 0 calc(var(--lcars-size) / 2); }
+
+            /* An odd one at the end has no partner and closes the panel over the full width. */
+            &:nth-child(odd):last-child { grid-column: 1 / -1; border-radius: calc(var(--lcars-size) / 2); }
+        }
+    }
+}
+/*
+ * Form controls. All of them are native elements: the browser brings the keyboard, the focus and the validation.
+ */
+@layer lcars {
+    .lcars-form {
+        display: grid;
+        gap: 1rem;
+        margin: 0;
+    }
+
+    .lcars-control {
+        display: grid;
+        gap: 0.2rem;
+        min-inline-size: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .lcars-control__label {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0;
+        color: var(--lcars-theme-title);
+        font-family: var(--lcars-title-font);
+        font-size: 1.2rem;
+        line-height: 1.1;
+    }
+
+    .lcars-control__hint { margin: 0; font-size: 0.85rem; color: var(--lcars-color-chinese-silver); text-align: start; }
+    .lcars-control__error { margin: 0; font-size: 0.9rem; font-weight: bold; color: var(--lcars-color-bittersweet); text-align: start; }
+
+    /* input, select and textarea: a stripe of chrome, then the value on a dark field, then a round end */
+    .lcars-input {
+        --lcars-chrome-bg: var(--lcars-theme-primary-alt-1);
+
+        inline-size: 100%;
+        min-block-size: max(2.25rem, var(--lcars-size));
+        padding: 0.4rem 0.8rem;
+        border: 0 solid var(--lcars-chrome-bg);
+        border-inline-width: 0.5rem 1rem;
+        border-radius: 0 1.125rem 1.125rem 0;
+        background-color: var(--lcars-raised-bg);
+        color: var(--lcars-screen-fg);
+        /* 1rem or more: below that, iOS zooms into a focused field. */
+        font: 1rem/1.3 var(--lcars-text-font);
+
+        &::placeholder { color: var(--lcars-color-cold-gray); opacity: 1; }
+        &:disabled { opacity: 0.45; }
+        &:is(:user-invalid, [aria-invalid="true"]) { --lcars-chrome-bg: var(--lcars-color-bittersweet); }
+    }
+
+    textarea.lcars-input { min-block-size: 6rem; resize: vertical; }
+    select.lcars-input { cursor: pointer; }
+
+    .lcars-slider {
+        --lcars-chrome-bg: var(--lcars-theme-primary-alt-1);
+
+        appearance: none;
+        inline-size: 100%;
+        block-size: max(2rem, var(--lcars-size));
+        margin: 0;
+        background: linear-gradient(var(--lcars-chrome-bg), var(--lcars-chrome-bg)) center / 100% 0.6rem no-repeat;
+        cursor: pointer;
+
+        &::-webkit-slider-thumb {
+            appearance: none;
+            inline-size: 1.6rem;
+            block-size: max(2rem, var(--lcars-size));
+            border: solid var(--lcars-screen-bg);
+            border-width: 0 var(--lcars-gap);
+            background-color: var(--lcars-theme-title);
+        }
+
+        &::-moz-range-thumb {
+            box-sizing: border-box;
+            inline-size: 1.6rem;
+            block-size: max(2rem, var(--lcars-size));
+            border: solid var(--lcars-screen-bg);
+            border-width: 0 var(--lcars-gap);
+            border-radius: 0;
+            background-color: var(--lcars-theme-title);
+        }
+    }
+
+    /* The switches of htmLCARS: number, indicator, label. The input covers the whole block and is transparent, so the
+       hit area, the focus and a validation message are the native ones. */
+    .lcars-toggle {
+        --lcars-chrome-bg: var(--lcars-theme-primary-alt-1);
+
+        position: relative;
+        display: flex;
+        gap: var(--lcars-gap);
+        min-block-size: var(--lcars-size);
+        color: var(--lcars-theme-title);
+        font-family: var(--lcars-title-font);
+
+        > input {
+            position: absolute;
+            inset: 0;
+            inline-size: 100%;
+            block-size: 100%;
+            margin: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        &:has(> input:focus-visible) { outline: 2px solid var(--lcars-screen-fg); outline-offset: 2px; }
+        &:has(> input:disabled) { opacity: 0.45; }
+        &:has(> input.htmx-request) { animation: lcars-pending 0.8s infinite alternate; }
+    }
+
+    .lcars-toggle__code {
+        font-size: calc(1.25 * var(--lcars-size));
+        block-size: var(--lcars-size);
+        line-height: calc(var(--lcars-size) + 0.07em); /* see .lcars-button__code */
+
+        &::before { content: "00"; }
+        :checked ~ &::before { content: "01"; }
+    }
+
+    .lcars-toggle__indicator {
+        flex: 0 0 calc(var(--lcars-size) / 2);
+        background-color: var(--lcars-raised-bg);
+
+        :checked ~ & { background-color: var(--lcars-theme-secondary-alt-1); }
+    }
+
+    .lcars-toggle__label {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        padding: 0.15em 0.8em 0.1em 0.5em;
+        border-radius: 0 calc(var(--lcars-size) / 2) calc(var(--lcars-size) / 2) 0;
+        font-size: clamp(0.9rem, 0.667 * var(--lcars-size), 1.333rem);
+        line-height: 1;
+        text-align: end;
+    }
+
+    /* One of several: a row of switches that breaks into columns, then into a single column. */
+    .lcars-choice {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+        gap: 0.5rem;
+    }
+
+    /* The rings lie on top of each other. Each covers the whole square, so only its slices take the pointer. */
+    .lcars-dial {
+        display: grid;
+        inline-size: min(18rem, 100%);
+        aspect-ratio: 1;
+        touch-action: none;
+        user-select: none;
+    }
+
+    .lcars-dial__ring {
+        --lcars-chrome-bg: var(--lcars-theme-primary-alt-1);
+
+        grid-area: 1 / 1;
+        pointer-events: none;
+
+        > svg { display: block; inline-size: 100%; block-size: 100%; overflow: visible; }
+    }
+
+    .lcars-dial__ring--disabled { opacity: 0.45; }
+
+    .lcars-dial__slice {
+        fill: var(--lcars-raised-bg);
+        /* Unseen, but it takes the pointer, so that the joint between two slices is no dead spot. */
+        stroke: transparent;
+        stroke-width: 2;
+        pointer-events: auto;
+        cursor: pointer;
+
+        &[aria-checked="true"] { fill: var(--lcars-chrome-bg); }
+        &:hover { filter: brightness(1.25); }
+        &:focus { outline: none; }
+        &:focus-visible { stroke: var(--lcars-screen-fg); }
+        &[aria-disabled="true"] { cursor: not-allowed; filter: none; }
+        /* Not to be chosen: dimmed. A disabled ring is dimmed as a whole. */
+        .lcars-dial__ring:not(.lcars-dial__ring--disabled) &[aria-disabled="true"] { opacity: 0.45; }
+    }
+
+    .lcars-dial__label {
+        fill: var(--lcars-theme-title);
+        color: var(--lcars-theme-title);
+        font-family: var(--lcars-title-font);
+        font-size: 13px;
+        pointer-events: none;
+
+        [aria-checked="true"] + & { fill: oklch(from var(--lcars-chrome-bg) clamp(0, (0.575 - l) * 100000, 1) 0 0); }
+        .lcars-dial__ring:not(.lcars-dial__ring--disabled) [aria-disabled="true"] + & { opacity: 0.45; }
+    }
+}
+/*
+ * Blocks of content: container, field, table, console, badge, meter, calculator.
+ */
+@layer lcars {
+    .lcars-container {
+        --lcars-chrome-bg: var(--lcars-theme-secondary);
+
+        min-inline-size: 0;
+        margin-block-end: 0.7rem;
+        padding-block: 0.6rem;
+        border-radius: var(--lcars-radius);
+        container-type: inline-size;
+    }
+
+    .lcars-container__title {
+        margin: 0;
+        padding: 0 1rem 0.3rem;
+        border: 0;
+        font-family: var(--lcars-title-font);
+        font-size: 1.333rem;
+        font-weight: normal;
+        line-height: 1;
+        text-align: end;
+    }
+
+    .lcars-container__inlay {
+        /* The color of the frame ends here: a bar in the content has its own. */
+        --lcars-chrome-bg: var(--lcars-theme-primary);
+
+        padding: 0.8rem;
+        border: solid var(--lcars-theme-primary-alt-1);
+        border-width: 0 0.5rem;
+        border-radius: 0.5rem;
+        background-color: var(--lcars-screen-bg);
+        color: var(--lcars-screen-fg);
+
+        > p { text-align: start; }
+        > :last-child { margin-block-end: 0; }
+    }
+
+    .lcars-container__actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: var(--lcars-gap);
+        padding: 0.6rem 1rem 0;
+    }
+
+    /* Containers next to each other, as many as fit. */
+    .lcars-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+        gap: 0.7rem;
+        align-items: start;
+
+        > .lcars-container { margin: 0; }
+    }
+
+    /* A block of chrome with a short text in one of its corners. */
+    .lcars-field {
+        --lcars-chrome-bg: var(--lcars-theme-secondary-alt-3);
+
+        display: grid;
+        place-items: end;
+        min-block-size: var(--lcars-size);
+        padding: 0.2rem 0.5rem;
+        font-family: var(--lcars-title-font);
+        font-size: 1.1rem;
+        line-height: 1;
+    }
+
+    .lcars-field--bottom-start { place-items: end start; }
+    .lcars-field--top-start { place-items: start; }
+    .lcars-field--top-end { place-items: start end; }
+    .lcars-field--center { place-items: center; }
+    .lcars-field--round { border-radius: var(--lcars-radius); padding: 1rem; }
+
+    /* The scroll area is the wrapper: a wide table scrolls inside it and never widens the page. */
+    .lcars-table {
+        margin-block-end: 1rem;
+        overflow-x: auto;
+
+        > table {
+            inline-size: 100%;
+            border-collapse: separate;
+            border-spacing: 0.3rem;
+            font-variant-numeric: tabular-nums;
+
+            :where(caption) { padding: 0.3rem; font-family: var(--lcars-title-font); font-size: 1.333rem; color: var(--lcars-theme-title); text-align: start; }
+            :where(td, th) { padding: 0.15rem 0.4rem; text-align: start; }
+            :where(tbody tr:nth-child(odd)) { background-color: color-mix(in oklab, var(--lcars-theme-primary) 14%, transparent); }
+            :where([data-lcars-numeric]) { text-align: end; white-space: nowrap; }
+
+            :where(th) {
+                color: var(--lcars-theme-secondary-alt-1);
+                font-family: var(--lcars-title-font);
+                font-size: 1.2rem;
+                font-weight: normal;
+            }
+
+            :where(thead th) { border-block-end: 0.2rem solid var(--lcars-theme-secondary-alt-1); vertical-align: bottom; }
+        }
+    }
+
+    /* A console line is a pill of buttons and large numbers. A long line wraps between its blocks. */
+    .lcars-console { display: grid; gap: 0.4rem; }
+
+    .lcars-console__line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+
+        > .lcars-button { flex: 1 1 auto; }
+        > .lcars-button:first-child { border-radius: calc(var(--lcars-size) / 2) 0 0 calc(var(--lcars-size) / 2); }
+        > .lcars-button:last-child { border-radius: 0 calc(var(--lcars-size) / 2) calc(var(--lcars-size) / 2) 0; }
+    }
+
+    .lcars-console__number {
+        color: var(--lcars-theme-title);
+        font-family: var(--lcars-title-font);
+        font-size: calc(1.25 * var(--lcars-size));
+        block-size: var(--lcars-size);
+        line-height: calc(var(--lcars-size) + 0.07em); /* see .lcars-button__code */
+    }
+
+    /* The label of a storage crate: number, double line, text. */
+    .lcars-badge {
+        --lcars-chrome-bg: var(--lcars-color-free-speech-red);
+
+        display: inline-grid;
+        grid-template-columns: auto minmax(0, 20rem);
+        align-items: center;
+        max-inline-size: 100%;
+        margin: 0.3rem;
+        padding: 0.3rem 1rem;
+        border-radius: 1rem / 2rem;
+        font-family: var(--lcars-title-font);
+        line-height: 1.1;
+    }
+
+    .lcars-badge__key {
+        margin-inline-end: 1rem;
+        padding-inline-end: 1rem;
+        border-inline-end: 0.6rem double currentColor;
+        font-size: 4rem;
+        line-height: 1;
+    }
+
+    .lcars-badge__title { font-size: 1.5rem; }
+
+    @media (width < 40rem) {
+        .lcars-badge__key { margin-inline-end: 0.6rem; padding-inline-end: 0.6rem; font-size: 2.5rem; }
+    }
+
+    .lcars-meter {
+        --lcars-chrome-bg: var(--lcars-theme-primary-alt-1);
+
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.2rem 1rem;
+        font-family: var(--lcars-title-font);
+        font-size: 1.2rem;
+        line-height: 1;
+        color: var(--lcars-theme-title);
+
+        > svg {
+            grid-column: 1 / -1;
+            display: block;
+            inline-size: 100%;
+            block-size: calc(var(--lcars-size) / 2);
+            border-radius: calc(var(--lcars-size) / 4);
+            background-color: var(--lcars-raised-bg);
+        }
+
+        rect { fill: var(--lcars-chrome-bg); }
+
+        /* The scale: black joints every tenth of the length. */
+        line { stroke: var(--lcars-screen-bg); stroke-width: 3px; }
+    }
+
+    .lcars-calculator {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(3rem, 1fr)) 1.5rem minmax(0, 2fr);
+        gap: 0.3rem;
+        max-inline-size: 44rem;
+        margin: 0;
+
+        > .lcars-button { min-inline-size: 0; min-block-size: max(3rem, var(--lcars-size)); }
+
+        > .lcars-button:nth-of-type(1) { border-start-start-radius: var(--lcars-radius); }
+        > .lcars-button:nth-of-type(13) { border-end-start-radius: var(--lcars-radius); }
+        > .lcars-button:nth-of-type(16) { border-end-end-radius: var(--lcars-radius); }
+    }
+
+    .lcars-calculator__display {
+        grid-column: 1 / 5;
+        min-block-size: 4rem;
+        border-radius: var(--lcars-radius) var(--lcars-radius) 0 var(--lcars-radius);
+        font-size: 2.5rem;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+    }
+
+    .lcars-calculator__divider { grid-area: 1 / 5 / span 5; border-radius: var(--lcars-radius); }
+
+    .lcars-calculator__log {
+        grid-area: 1 / 6 / span 5;
+        display: grid;
+        align-content: start;
+        gap: 0.2rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        > li { margin: 0; }
+        .lcars-button { inline-size: 100%; overflow-wrap: anywhere; }
+    }
+
+    @media (width < 40rem) {
+        .lcars-calculator { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .lcars-calculator__divider { grid-area: auto / 1 / auto / -1; block-size: 1rem; }
+        .lcars-calculator__log { grid-area: auto / 1 / auto / -1; }
+    }
+
+    /*
+     * A timeline follows its own width, not that of the screen: horizontal with room, otherwise a list.
+     * On the line a point sits at --lcars-percent and is pulled back by the same share of its own width. So the first
+     * caption starts at the start of the line and the last one ends at its end, and none ever leaves it.
+     */
+    .lcars-timeline {
+        --lcars-chrome-bg: var(--lcars-theme-primary-alt-1);
+
+        container-type: inline-size;
+        margin-block-end: 1rem;
+
+        > ol {
+            position: relative;
+            display: grid;
+            gap: var(--lcars-gap);
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+    }
+
+    /* Every block is filled. What is to come is dimmed like a disabled button, but its text stays readable. */
+    .lcars-timeline__point {
+        --lcars-timeline-fill: var(--lcars-chrome-bg);
+
+        display: grid;
+        grid-template-columns: 1rem 1fr;
+        gap: 0.7rem;
+        min-block-size: 3rem;
+        margin: 0;
+        line-height: 1.2;
+    }
+
+    .lcars-timeline__point--pending { --lcars-timeline-fill: color-mix(in srgb, var(--lcars-chrome-bg) 45%, var(--lcars-screen-bg)); }
+    .lcars-timeline__point--now { --lcars-chrome-bg: var(--lcars-theme-title); }
+    .lcars-timeline__point--skipped { --lcars-chrome-bg: var(--lcars-theme-secondary-alt-2); }
+
+    .lcars-timeline__marker { background-color: var(--lcars-timeline-fill); }
+    .lcars-timeline__time { text-decoration: none; }
+
+    .lcars-timeline__label {
+        color: var(--lcars-theme-title);
+        font-family: var(--lcars-title-font);
+        font-size: 1.2rem;
+        line-height: 1.1;
+    }
+
+    /*
+     * On the line a point is a block in the shape of a button: the first one is round at its start, the last one at its end,
+     * a single one at both. The label is the block, or stands beside it with --labels-outside. The point "now" may be
+     * anywhere, also close to another one, so it stands above the line and points at it.
+     */
+    @container (width >= 36rem) {
+        .lcars-timeline > ol {
+            grid-template: auto minmax(var(--lcars-size), auto) / minmax(0, 1fr);
+            gap: 0;
+            isolation: isolate;
+
+            /* The line, up to [elapsed] in color. */
+            &::before {
+                content: "";
+                grid-area: 2 / 1;
+                z-index: -2;
+                block-size: 0.5rem;
+                margin-block-start: calc(var(--lcars-size) / 2 - 0.25rem);
+                background: linear-gradient(to right, var(--lcars-chrome-bg) var(--lcars-percent, 0%), var(--lcars-raised-bg) var(--lcars-percent, 0%));
+            }
+        }
+
+        .lcars-timeline__point {
+            --lcars-timeline-start: 0;
+            --lcars-timeline-end: 0;
+
+            grid-area: 2 / 1;
+            grid-template-columns: auto;
+            gap: 0;
+            place-self: start;
+            min-block-size: 0;
+            white-space: nowrap;
+
+            &:first-child { --lcars-timeline-start: calc(var(--lcars-size) / 2); }
+            &:last-child { --lcars-timeline-end: calc(var(--lcars-size) / 2); }
+        }
+
+        .lcars-timeline__caption { display: contents; }
+
+        .lcars-timeline__point,
+        .lcars-timeline__point--now::before,
+        .lcars-timeline__marker,
+        .lcars-timeline__label,
+        .lcars-timeline__time {
+            position: relative;
+            left: var(--lcars-percent);
+            justify-self: start;
+            translate: calc(-1 * var(--lcars-percent)) 0;
+        }
+
+        /* Between the ends of the line, and for a single point, block and texts share one middle. */
+        .lcars-timeline__point:is(:only-child, :not(:first-child, :last-child)) :is(.lcars-timeline__marker, .lcars-timeline__label, .lcars-timeline__time) {
+            left: 0;
+            justify-self: center;
+            translate: none;
+        }
+
+        .lcars-timeline__time { margin-block-start: 0.3rem; }
+
+        .lcars-timeline__marker,
+        .lcars-timeline:not(.lcars-timeline--labels-outside) .lcars-timeline__label {
+            box-sizing: border-box;
+            block-size: var(--lcars-size);
+            border-radius: var(--lcars-timeline-start) var(--lcars-timeline-end) var(--lcars-timeline-end) var(--lcars-timeline-start);
+            outline: var(--lcars-gap) solid var(--lcars-screen-bg);
+        }
+
+        .lcars-timeline__marker { inline-size: 2.5rem; }
+
+        .lcars-timeline--labels-outside .lcars-timeline__label { margin-block-start: 0.3rem; }
+
+        .lcars-timeline:not(.lcars-timeline--labels-outside) {
+            .lcars-timeline__marker { display: none; }
+
+            .lcars-timeline__label {
+                display: flex;
+                align-items: flex-end;
+                justify-content: flex-end;
+                min-inline-size: 5rem;
+                padding: 0 0.7em 0.1em;
+                background-color: var(--lcars-timeline-fill);
+                color: oklch(from var(--lcars-timeline-fill) clamp(0, (0.575 - l) * 100000, 1) 0 0);
+                font-size: clamp(0.9rem, 0.667 * var(--lcars-size), 1.333rem);
+                line-height: 1;
+            }
+        }
+
+        .lcars-timeline__point--now {
+            grid-area: 1 / 1;
+            align-self: end;
+            z-index: -1;
+            margin-block-end: calc(var(--lcars-size) / -2 - 0.25rem);
+
+            /* The stem, down to the line. It passes behind the other points. */
+            &::before {
+                content: "";
+                order: 3;
+                grid-column: 1 / -1;
+                inline-size: 0.5rem;
+                block-size: calc(var(--lcars-size) / 2 + 0.75rem);
+                background-color: var(--lcars-chrome-bg);
+            }
+
+            > .lcars-timeline__marker { order: 2; }
+            .lcars-timeline__time { order: 0; margin-block: 0 0.3rem; }
+            .lcars-timeline__label { order: 1; }
+        }
+
+        /* With the label outside the block is small enough to stand on the line itself. */
+        .lcars-timeline--labels-outside .lcars-timeline__point--now {
+            z-index: auto;
+            margin-block-end: calc(-1 * var(--lcars-size));
+
+            &::before { display: none; }
+            .lcars-timeline__label { order: 0; margin: 0; }
+            .lcars-timeline__time { order: 1; }
+        }
+    }
+
+    /* The time as the code of a button takes much width. With less the time stands below, as without --code. */
+    @container (width >= 56rem) {
+        .lcars-timeline--code {
+            .lcars-timeline__point { grid-template-columns: repeat(3, auto); column-gap: var(--lcars-gap); }
+
+            .lcars-timeline__point > .lcars-timeline__marker,
+            .lcars-timeline__point .lcars-timeline__time,
+            &.lcars-timeline--labels-outside .lcars-timeline__point::after,
+            &:not(.lcars-timeline--labels-outside) .lcars-timeline__point .lcars-timeline__label {
+                grid-row: 1;
+                left: 0;
+                translate: none;
+            }
+
+            .lcars-timeline__point > .lcars-timeline__marker {
+                display: block;
+                grid-column: 1;
+                inline-size: calc(0.6 * var(--lcars-size));
+                border-start-end-radius: 0;
+                border-end-end-radius: 0;
+            }
+
+            .lcars-timeline__point .lcars-timeline__time {
+                grid-column: 2;
+                z-index: -1;
+                margin: 0;
+                background-color: var(--lcars-screen-bg);
+                color: var(--lcars-theme-title);
+                font-family: var(--lcars-title-font);
+                font-size: calc(1.25 * var(--lcars-size));
+                block-size: var(--lcars-size);
+                line-height: calc(var(--lcars-size) + 0.08em); /* see .lcars-button__code */
+                /* Covers the line in the gaps beside the code. */
+                box-shadow: 0 0 0 var(--lcars-gap) var(--lcars-screen-bg);
+            }
+
+            &:not(.lcars-timeline--labels-outside) .lcars-timeline__label {
+                grid-column: 3;
+                border-start-start-radius: 0;
+                border-end-start-radius: 0;
+            }
+
+            &.lcars-timeline--labels-outside {
+                .lcars-timeline__label { grid-area: 2 / 1 / auto / -1; }
+
+                /* A label longer than the block leaves its room beside the block, not inside it. */
+                .lcars-timeline__point { grid-template-columns: 1fr auto 1fr; }
+                .lcars-timeline__point:first-child:not(:only-child) { grid-template-columns: auto auto 1fr; }
+                .lcars-timeline__point:last-child:not(:only-child) { grid-template-columns: 1fr auto auto; }
+                .lcars-timeline__point > .lcars-timeline__marker { justify-self: end; }
+                .lcars-timeline__point::after { justify-self: start; }
+
+                /* The second half of the block, behind the code. */
+                .lcars-timeline__point::after {
+                    content: "";
+                    grid-column: 3;
+                    box-sizing: border-box;
+                    inline-size: calc(0.6 * var(--lcars-size));
+                    block-size: var(--lcars-size);
+                    border-radius: 0 var(--lcars-timeline-end) var(--lcars-timeline-end) 0;
+                    background-color: var(--lcars-timeline-fill);
+                    outline: var(--lcars-gap) solid var(--lcars-screen-bg);
+                }
+
+                /* Too wide for the line: above it, with a stem, like the point with its label inside. */
+                .lcars-timeline__point--now {
+                    z-index: -1;
+                    margin-block-end: calc(var(--lcars-size) / -2 - 0.25rem);
+
+                    &::before { display: block; grid-row: 3; }
+                    &::after, > .lcars-timeline__marker, .lcars-timeline__time { grid-row: 2; }
+                    .lcars-timeline__label { grid-row: 1; margin-block-end: 0.3rem; }
+                }
+            }
+        }
+    }
+}
+/*
+ * What the interface says back: banner, dialog, tabs, spinner.
+ */
+@layer lcars {
+    /* An elbow around a message. The variant sets the color, the title says it in words. */
+    .lcars-banner {
+        --lcars-chrome-bg: var(--lcars-theme-primary-alt-1);
+
+        margin-block-end: 1rem;
+        padding: var(--lcars-gap) 0 0 1rem;
+        border-radius: var(--lcars-elbow) 0 0 0;
+    }
+
+    .lcars-banner--success { --lcars-chrome-bg: var(--lcars-color-carribean-green); }
+    .lcars-banner--warning { --lcars-chrome-bg: var(--lcars-color-atomic-tangerine); }
+    .lcars-banner--error { --lcars-chrome-bg: var(--lcars-color-rangoon-red); }
+
+    .lcars-banner__title {
+        padding: 0 1rem 0.2rem;
+        font-family: var(--lcars-title-font);
+        font-size: 1.333rem;
+        line-height: 1;
+        text-align: end;
+    }
+
+    .lcars-banner__content {
+        padding: 0.8rem 0 0.2rem 1rem;
+        border-start-start-radius: var(--lcars-curve);
+        background-color: var(--lcars-screen-bg);
+        color: var(--lcars-screen-fg);
+
+        > :last-child { margin-block-end: 0; }
+    }
+
+    .lcars-dialog {
+        inline-size: min(32rem, calc(100vw - 2rem));
+        max-block-size: calc(100dvh - 2rem);
+        margin: auto;
+        padding: 0;
+        border: 0;
+        background-color: var(--lcars-screen-bg);
+        color: var(--lcars-screen-fg);
+        /* A black joint separates the dialog from the chrome of the page behind it. */
+        box-shadow: 0 0 0 1rem var(--lcars-screen-bg);
+
+        &::backdrop { background-color: var(--lcars-backdrop); }
+
+        /* On a phone it rests on the lower edge, where the thumb is. */
+        @media (width < 40rem) { margin-block-end: 1rem; }
+    }
+
+    .lcars-dialog__content { padding: 1rem; }
+
+    .lcars-tabs { margin-block-end: 1rem; }
+
+    .lcars-tabs__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--lcars-gap);
+
+        > .lcars-button { flex: 1 1 auto; }
+        > .lcars-button[aria-selected="true"] { --lcars-chrome-bg: var(--lcars-theme-title); }
+    }
+
+    .lcars-tabs__panel {
+        margin-block-start: var(--lcars-gap);
+        padding: 1rem 0;
+        border-block-start: 0.4rem solid var(--lcars-theme-primary-alt-1);
+    }
+
+    /* Three blocks that light up in turn. With the class htmx-indicator it shows only while a request runs. */
+    .lcars-spinner {
+        display: inline-flex;
+        gap: 0.2rem;
+        vertical-align: middle;
+
+        > span {
+            inline-size: 0.8rem;
+            block-size: 1rem;
+            background-color: var(--lcars-theme-secondary-alt-1);
+            animation: lcars-spinner 1.2s infinite step-end;
+
+            &:nth-child(2) { animation-delay: 0.2s; }
+            &:nth-child(3) { animation-delay: 0.4s; }
+        }
+    }
+
+    @keyframes lcars-spinner {
+        0% { opacity: 1; }
+        33% { opacity: 0.25; }
+    }
+
+    /*
+     * A popover beside its trigger. showPopover({source}) makes the trigger its anchor.
+     * It starts or ends at an edge of the trigger and is never centered on it: a browser does not count what a centered box
+     * loses at the edge of the screen as overflow, so it would not try the fallbacks. The last two always fit.
+     */
+    @position-try --lcars-tooltip-above { position-area: top; justify-self: center; }
+    @position-try --lcars-tooltip-below { position-area: bottom; justify-self: center; }
+
+    .lcars-tooltip {
+        --lcars-chrome-bg: var(--lcars-theme-secondary-alt-1);
+
+        position: fixed;
+        inset: auto;
+        position-area: top span-right;
+        position-try-fallbacks: flip-inline, flip-block, flip-inline flip-block, --lcars-tooltip-above, --lcars-tooltip-below;
+        inline-size: max-content;
+        max-inline-size: min(20rem, 100vw - 2rem);
+        margin: 0.4rem;
+        padding: 0.4rem 1rem 0.4rem 0.7rem;
+        border: 2px solid var(--lcars-chrome-bg);
+        border-inline-start-width: 0.6rem;
+        border-radius: 0 var(--lcars-radius) var(--lcars-radius) 0;
+        background-color: var(--lcars-screen-bg);
+        color: var(--lcars-screen-fg);
+        font-family: var(--lcars-text-font);
+        font-size: 0.95rem;
+        line-height: 1.35;
+        text-align: start;
+
+        > :first-child { margin-block-start: 0; }
+        > :last-child { margin-block-end: 0; }
+    }
+
+    .lcars-tooltip--bottom { position-area: bottom span-right; }
+    .lcars-tooltip--left { position-area: left span-bottom; }
+    .lcars-tooltip--right { position-area: right span-bottom; }
+
+    .lcars-tooltip-trigger {
+        display: inline-block;
+        cursor: help;
+
+        &:focus-visible { outline: 2px solid var(--lcars-screen-fg); outline-offset: 2px; }
+        > :disabled { pointer-events: none; }
+    }
+}
+/*
+ * Page layouts. htmLCARS measured the window with JavaScript and swapped the markup below 700 px of width or 500 px of
+ * height. Here one markup serves every size and media queries arrange it:
+ *
+ *   40rem and wider   the full frame with its elbows; the sidebar stands beside the content
+ *   narrower          bar, content, bar; the sidebar is a menu that slides up from a button in the bottom bar,
+ *                     together with what the bars of a frame give away
+ *   lower than 31rem  a phone in landscape: the full frame with thinner chrome (tokens.css). Around a guide layout with a
+ *                     menu of its own the frame gives way altogether
+ *
+ * The menu is the native popover attribute. In the wide layout, the stylesheet simply shows the closed popover in place.
+ */
+@layer lcars {
+    .lcars-frame,
+    .lcars-page,
+    .lcars-analytical,
+    .lcars-slide {
+        display: grid;
+        padding: max(var(--lcars-padding), env(safe-area-inset-top)) max(var(--lcars-padding), env(safe-area-inset-right))
+            max(var(--lcars-padding), env(safe-area-inset-bottom)) max(var(--lcars-padding), env(safe-area-inset-left));
+        min-block-size: 100dvh;
+    }
+
+    /* Fixed: the chrome stays, only the content scrolls. */
+    .lcars-layout--fixed {
+        block-size: 100dvh;
+
+        > .lcars-layout__content { overflow-y: auto; overscroll-behavior: contain; }
+    }
+
+    .lcars-layout__content { min-inline-size: 0; }
+
+    .lcars-layout__center {
+        max-inline-size: 60rem;
+        margin-inline: auto;
+    }
+
+    /* ---- narrow: the layout everything starts from ---- */
+
+    .lcars-frame,
+    .lcars-page,
+    .lcars-analytical {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.7rem;
+    }
+
+    .lcars-frame { grid-template-rows: auto minmax(0, 1fr) auto; }
+    .lcars-page { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+    .lcars-page > .lcars-layout__content { grid-row: 3; }
+    .lcars-page > .lcars-bar:last-child { grid-row: 4; }
+    .lcars-analytical { grid-template-rows: repeat(4, auto) minmax(0, 1fr); }
+
+    .lcars-page__info { min-block-size: 1.1rem; font-size: 0.85rem; font-weight: bold; text-align: end; }
+
+    .lcars-menu {
+        inline-size: 100%;
+        max-inline-size: none;
+        max-block-size: 80dvh;
+        inset: auto 0 0;
+        margin: 0;
+        padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom));
+        border: 0;
+        border-block-start: 0.5rem solid var(--lcars-chrome-bg);
+        background-color: var(--lcars-screen-bg);
+        color: var(--lcars-screen-fg);
+        overflow-y: auto;
+
+        &:popover-open {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+            gap: 0.5rem;
+        }
+
+        &::backdrop { background-color: var(--lcars-backdrop); }
+
+        > .lcars-title { grid-column: 1 / -1; }
+        > .lcars-spacer { display: none; }
+    }
+
+    /* What a frame has in its bars or, on a narrow screen, in its menu. The box itself is none: bar and menu arrange the
+       buttons like their own. */
+    .lcars-frame__entries { display: contents; }
+
+    .lcars-menu__entries {
+        display: contents;
+
+        > :is(.lcars-title, .lcars-spacer) { display: none; }
+    }
+
+    .lcars-analytical__alternate { display: flex; flex-wrap: wrap; gap: var(--lcars-gap); > .lcars-button { flex: 1 1 auto; } }
+
+    .lcars-slide {
+        grid-template-rows: auto auto minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .lcars-slide__line { block-size: 1rem; border-radius: 0.5rem; }
+
+    /* The bars stay on screen here, so they give up their empty length before they wrap; the end cap fills the rest. */
+    @media (width < 40rem) {
+        :is(.lcars-frame, .lcars-page) > .lcars-bar > .lcars-spacer:not(:last-child) { display: none; }
+        .lcars-frame__entries { display: none; }
+    }
+
+    /* ---- wide: the frame closes ---- */
+
+    @media (width >= 40rem) {
+        :is(.lcars-menu-button, .lcars-menu__entries) { display: none; }
+
+        .lcars-menu,
+        .lcars-menu:popover-open {
+            position: static;
+            display: flex;
+            flex-direction: column;
+            gap: var(--lcars-gap);
+            inline-size: auto;
+            min-inline-size: 9rem;
+            max-block-size: none;
+            block-size: auto;
+            padding: 0;
+            border: 0;
+            scrollbar-width: none;
+
+            > .lcars-spacer { display: block; }
+            > .lcars-title { flex: 0 0 auto; text-align: end; }
+        }
+
+        .lcars-frame,
+        .lcars-analytical {
+            gap: 0;
+
+            /* An elbow is one box over the corner of two rails. The curve on its inside is a quarter of black circle. */
+            &::before,
+            &::after {
+                content: "";
+                background-color: var(--lcars-chrome-bg);
+            }
+
+            &::before {
+                grid-area: upper;
+                background-image: radial-gradient(circle at 100% 100%, var(--lcars-screen-bg) var(--lcars-curve), transparent calc(var(--lcars-curve) + 0.5px));
+                border-start-start-radius: var(--lcars-elbow);
+            }
+
+            &::after {
+                grid-area: lower;
+                background-image: radial-gradient(circle at 100% 0, var(--lcars-screen-bg) var(--lcars-curve), transparent calc(var(--lcars-curve) + 0.5px));
+                border-end-start-radius: var(--lcars-elbow);
+            }
+
+            > .lcars-bar {
+                margin-inline-start: var(--lcars-gap);
+
+                &::before { display: none; }
+            }
+
+            > .lcars-menu { grid-area: side; margin-block: var(--lcars-gap); }
+            > .lcars-layout__content { grid-area: content; }
+        }
+
+        .lcars-frame {
+            grid-template:
+                "upper upper top" auto
+                "upper upper ." var(--lcars-curve)
+                "side . content" minmax(0, 1fr)
+                "lower lower ." var(--lcars-curve)
+                "lower lower bottom" auto
+                / auto var(--lcars-curve) minmax(0, 1fr);
+
+            > .lcars-frame__top { grid-area: top; }
+            > .lcars-frame__bottom { grid-area: bottom; }
+        }
+
+        /* Two elbows back to back: the upper one closes the status window, the lower one opens the content. */
+        .lcars-analytical {
+            grid-template:
+                "alternate . status" minmax(7rem, auto)
+                "lower lower ." var(--lcars-curve)
+                "lower lower top" auto
+                ". . ." var(--lcars-gap)
+                "upper upper bottom" auto
+                "upper upper ." var(--lcars-curve)
+                "side . content" minmax(0, 1fr)
+                / auto var(--lcars-curve) minmax(0, 1fr);
+
+            > .lcars-analytical__alternate { grid-area: alternate; flex-flow: column; margin-block-end: var(--lcars-gap); }
+            > .lcars-analytical__status { grid-area: status; }
+            > .lcars-analytical__top { grid-area: top; }
+            > .lcars-analytical__bottom { grid-area: bottom; }
+            > .lcars-menu { margin-block-end: 0; }
+        }
+
+        .lcars-slide {
+            grid-template: minmax(0, 1fr) / minmax(10rem, 16rem) 1rem minmax(0, 1fr);
+
+            > .lcars-slide__side { overflow-y: auto; align-content: start; }
+            > .lcars-slide__line { block-size: auto; }
+        }
+    }
+
+    /* ---- guide: an overview and the details of what is chosen in it, inside a frame ---- */
+
+    /* The frame does not scroll here: the overview and the details do, each for itself. */
+    .lcars-layout__content:has(> .lcars-guide) { display: grid; overflow: hidden; }
+
+    /* Two halves of one S: the rail and the lower bar of the overview, the upper bar and the rail of the details. */
+    .lcars-guide {
+        display: grid;
+        grid-template: minmax(0, 1fr) minmax(0, 2fr) / minmax(0, 1fr);
+        gap: var(--lcars-gap);
+        min-block-size: 0;
+    }
+
+    .lcars-guide__overview {
+        display: grid;
+        grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto;
+        min-block-size: 0;
+
+        > .lcars-guide__rail { grid-area: 1 / 2 / span 2; min-inline-size: 2rem; &::before { display: none; } }
+        > .lcars-bar { flex-wrap: nowrap; }
+    }
+
+    .lcars-guide__list {
+        align-content: start;
+        margin: 0 0.8rem 0.8rem 0;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--lcars-chrome-bg) transparent;
+    }
+
+    .lcars-guide__details {
+        display: grid;
+        grid-template: auto minmax(0, 1fr) / auto minmax(0, 1fr);
+        min-block-size: 0;
+
+        > .lcars-guide__rail { grid-area: 1 / 1 / span 2; &::before { flex-basis: calc(1.5rem + var(--lcars-curve)); } }
+        > .lcars-bar {
+            flex-wrap: nowrap;
+
+            &::before { flex-basis: 1rem; border-radius: 0; }
+            > .lcars-spacer { flex-basis: 0; }
+        }
+    }
+
+    .lcars-guide__content {
+        min-inline-size: 0;
+        padding: 0.8rem 0 0 1rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+
+        > :first-child { margin-block-start: 0; }
+    }
+
+    /* Chrome at both ends, buttons in between, black joints. The free length belongs to the end. */
+    .lcars-guide__rail {
+        display: flex;
+        flex-direction: column;
+        gap: var(--lcars-gap);
+        overflow-y: auto;
+        scrollbar-width: none;
+
+        &::before,
+        &::after { content: ""; flex: 0 0 1rem; background-color: var(--lcars-chrome-bg); }
+        &::after { flex-grow: 1; }
+
+        > .lcars-button { flex: 0 0 auto; min-inline-size: 5rem; }
+    }
+
+    .lcars-guide__menu { display: none; }
+
+    /* No length for decoration: the end cap fills the bar. */
+    @media (width < 40rem) {
+        .lcars-guide__details > .lcars-bar {
+            > .lcars-spacer { display: none; }
+            &::after { flex-grow: 1; }
+        }
+    }
+
+    @media (width >= 40rem) {
+        .lcars-guide { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 2fr); }
+    }
+
+    /* No height to spare: the frame goes, and its menu moves into the rail between overview and details. */
+    @media (width >= 40rem) and (height < 31rem) {
+        .lcars-frame:has(.lcars-guide__menu) {
+            grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+
+            &::before,
+            &::after,
+            > :not(.lcars-layout__content) { display: none; }
+            > .lcars-layout__content { grid-area: 1 / 1; }
+
+            .lcars-guide__menu { display: contents; > .lcars-button { flex: 0 0 auto; min-inline-size: 5rem; } }
+            .lcars-guide__overview > .lcars-guide__rail::before { display: block; }
+            .lcars-guide__list { --lcars-button-width: 6rem; }
+        }
+    }
+}
+/*
+ * data-lcars-percent="<0 to 100>" as a length: a component has no style attribute, and only Chromium reads a number from
+ * an attribute so far.
+ */
+@layer lcars {
+    [data-lcars-percent="0"] { --lcars-percent: 0%; }
+    [data-lcars-percent="1"] { --lcars-percent: 1%; }
+    [data-lcars-percent="2"] { --lcars-percent: 2%; }
+    [data-lcars-percent="3"] { --lcars-percent: 3%; }
+    [data-lcars-percent="4"] { --lcars-percent: 4%; }
+    [data-lcars-percent="5"] { --lcars-percent: 5%; }
+    [data-lcars-percent="6"] { --lcars-percent: 6%; }
+    [data-lcars-percent="7"] { --lcars-percent: 7%; }
+    [data-lcars-percent="8"] { --lcars-percent: 8%; }
+    [data-lcars-percent="9"] { --lcars-percent: 9%; }
+    [data-lcars-percent="10"] { --lcars-percent: 10%; }
+    [data-lcars-percent="11"] { --lcars-percent: 11%; }
+    [data-lcars-percent="12"] { --lcars-percent: 12%; }
+    [data-lcars-percent="13"] { --lcars-percent: 13%; }
+    [data-lcars-percent="14"] { --lcars-percent: 14%; }
+    [data-lcars-percent="15"] { --lcars-percent: 15%; }
+    [data-lcars-percent="16"] { --lcars-percent: 16%; }
+    [data-lcars-percent="17"] { --lcars-percent: 17%; }
+    [data-lcars-percent="18"] { --lcars-percent: 18%; }
+    [data-lcars-percent="19"] { --lcars-percent: 19%; }
+    [data-lcars-percent="20"] { --lcars-percent: 20%; }
+    [data-lcars-percent="21"] { --lcars-percent: 21%; }
+    [data-lcars-percent="22"] { --lcars-percent: 22%; }
+    [data-lcars-percent="23"] { --lcars-percent: 23%; }
+    [data-lcars-percent="24"] { --lcars-percent: 24%; }
+    [data-lcars-percent="25"] { --lcars-percent: 25%; }
+    [data-lcars-percent="26"] { --lcars-percent: 26%; }
+    [data-lcars-percent="27"] { --lcars-percent: 27%; }
+    [data-lcars-percent="28"] { --lcars-percent: 28%; }
+    [data-lcars-percent="29"] { --lcars-percent: 29%; }
+    [data-lcars-percent="30"] { --lcars-percent: 30%; }
+    [data-lcars-percent="31"] { --lcars-percent: 31%; }
+    [data-lcars-percent="32"] { --lcars-percent: 32%; }
+    [data-lcars-percent="33"] { --lcars-percent: 33%; }
+    [data-lcars-percent="34"] { --lcars-percent: 34%; }
+    [data-lcars-percent="35"] { --lcars-percent: 35%; }
+    [data-lcars-percent="36"] { --lcars-percent: 36%; }
+    [data-lcars-percent="37"] { --lcars-percent: 37%; }
+    [data-lcars-percent="38"] { --lcars-percent: 38%; }
+    [data-lcars-percent="39"] { --lcars-percent: 39%; }
+    [data-lcars-percent="40"] { --lcars-percent: 40%; }
+    [data-lcars-percent="41"] { --lcars-percent: 41%; }
+    [data-lcars-percent="42"] { --lcars-percent: 42%; }
+    [data-lcars-percent="43"] { --lcars-percent: 43%; }
+    [data-lcars-percent="44"] { --lcars-percent: 44%; }
+    [data-lcars-percent="45"] { --lcars-percent: 45%; }
+    [data-lcars-percent="46"] { --lcars-percent: 46%; }
+    [data-lcars-percent="47"] { --lcars-percent: 47%; }
+    [data-lcars-percent="48"] { --lcars-percent: 48%; }
+    [data-lcars-percent="49"] { --lcars-percent: 49%; }
+    [data-lcars-percent="50"] { --lcars-percent: 50%; }
+    [data-lcars-percent="51"] { --lcars-percent: 51%; }
+    [data-lcars-percent="52"] { --lcars-percent: 52%; }
+    [data-lcars-percent="53"] { --lcars-percent: 53%; }
+    [data-lcars-percent="54"] { --lcars-percent: 54%; }
+    [data-lcars-percent="55"] { --lcars-percent: 55%; }
+    [data-lcars-percent="56"] { --lcars-percent: 56%; }
+    [data-lcars-percent="57"] { --lcars-percent: 57%; }
+    [data-lcars-percent="58"] { --lcars-percent: 58%; }
+    [data-lcars-percent="59"] { --lcars-percent: 59%; }
+    [data-lcars-percent="60"] { --lcars-percent: 60%; }
+    [data-lcars-percent="61"] { --lcars-percent: 61%; }
+    [data-lcars-percent="62"] { --lcars-percent: 62%; }
+    [data-lcars-percent="63"] { --lcars-percent: 63%; }
+    [data-lcars-percent="64"] { --lcars-percent: 64%; }
+    [data-lcars-percent="65"] { --lcars-percent: 65%; }
+    [data-lcars-percent="66"] { --lcars-percent: 66%; }
+    [data-lcars-percent="67"] { --lcars-percent: 67%; }
+    [data-lcars-percent="68"] { --lcars-percent: 68%; }
+    [data-lcars-percent="69"] { --lcars-percent: 69%; }
+    [data-lcars-percent="70"] { --lcars-percent: 70%; }
+    [data-lcars-percent="71"] { --lcars-percent: 71%; }
+    [data-lcars-percent="72"] { --lcars-percent: 72%; }
+    [data-lcars-percent="73"] { --lcars-percent: 73%; }
+    [data-lcars-percent="74"] { --lcars-percent: 74%; }
+    [data-lcars-percent="75"] { --lcars-percent: 75%; }
+    [data-lcars-percent="76"] { --lcars-percent: 76%; }
+    [data-lcars-percent="77"] { --lcars-percent: 77%; }
+    [data-lcars-percent="78"] { --lcars-percent: 78%; }
+    [data-lcars-percent="79"] { --lcars-percent: 79%; }
+    [data-lcars-percent="80"] { --lcars-percent: 80%; }
+    [data-lcars-percent="81"] { --lcars-percent: 81%; }
+    [data-lcars-percent="82"] { --lcars-percent: 82%; }
+    [data-lcars-percent="83"] { --lcars-percent: 83%; }
+    [data-lcars-percent="84"] { --lcars-percent: 84%; }
+    [data-lcars-percent="85"] { --lcars-percent: 85%; }
+    [data-lcars-percent="86"] { --lcars-percent: 86%; }
+    [data-lcars-percent="87"] { --lcars-percent: 87%; }
+    [data-lcars-percent="88"] { --lcars-percent: 88%; }
+    [data-lcars-percent="89"] { --lcars-percent: 89%; }
+    [data-lcars-percent="90"] { --lcars-percent: 90%; }
+    [data-lcars-percent="91"] { --lcars-percent: 91%; }
+    [data-lcars-percent="92"] { --lcars-percent: 92%; }
+    [data-lcars-percent="93"] { --lcars-percent: 93%; }
+    [data-lcars-percent="94"] { --lcars-percent: 94%; }
+    [data-lcars-percent="95"] { --lcars-percent: 95%; }
+    [data-lcars-percent="96"] { --lcars-percent: 96%; }
+    [data-lcars-percent="97"] { --lcars-percent: 97%; }
+    [data-lcars-percent="98"] { --lcars-percent: 98%; }
+    [data-lcars-percent="99"] { --lcars-percent: 99%; }
+    [data-lcars-percent="100"] { --lcars-percent: 100%; }
+}
+/*
+ * data-lcars-color="<name>": what the color parameter of the components writes. It takes a role of the theme, a short name
+ * of the Voyager and Starfleet palettes, or any palette name of tokens.css. Prefer the roles: they follow the theme.
+ * Imported last, so it outranks the default color of a component.
+ */
+@layer lcars {
+    [data-lcars-color="primary"] { --lcars-chrome-bg: var(--lcars-theme-primary); }
+    [data-lcars-color="primary-alt-1"] { --lcars-chrome-bg: var(--lcars-theme-primary-alt-1); }
+    [data-lcars-color="primary-alt-2"] { --lcars-chrome-bg: var(--lcars-theme-primary-alt-2); }
+    [data-lcars-color="primary-alt-3"] { --lcars-chrome-bg: var(--lcars-theme-primary-alt-3); }
+    [data-lcars-color="secondary"] { --lcars-chrome-bg: var(--lcars-theme-secondary); }
+    [data-lcars-color="secondary-alt-1"] { --lcars-chrome-bg: var(--lcars-theme-secondary-alt-1); }
+    [data-lcars-color="secondary-alt-2"] { --lcars-chrome-bg: var(--lcars-theme-secondary-alt-2); }
+    [data-lcars-color="secondary-alt-3"] { --lcars-chrome-bg: var(--lcars-theme-secondary-alt-3); }
+
+    /* Voyager and Starfleet */
+    [data-lcars-color="orange"] { --lcars-chrome-bg: var(--lcars-color-atomic-tangerine); }
+    [data-lcars-color="lilac"] { --lcars-chrome-bg: var(--lcars-color-lilac); }
+    [data-lcars-color="blue-gray"] { --lcars-chrome-bg: var(--lcars-color-blue-bell); }
+    [data-lcars-color="russet"] { --lcars-chrome-bg: var(--lcars-color-chestnut-rose); }
+    [data-lcars-color="beige"] { --lcars-chrome-bg: var(--lcars-color-peach-orange); }
+    [data-lcars-color="light-blue"] { --lcars-chrome-bg: var(--lcars-color-melrose); }
+    [data-lcars-color="apricot"] { --lcars-chrome-bg: var(--lcars-color-orange-peel); }
+    [data-lcars-color="pink"] { --lcars-chrome-bg: var(--lcars-color-hopbush); }
+    [data-lcars-color="light-pink"] { --lcars-chrome-bg: var(--lcars-color-pale-magenta); }
+    [data-lcars-color="light-orange"] { --lcars-chrome-bg: var(--lcars-color-light-orange); }
+    [data-lcars-color="blue-1"] { --lcars-chrome-bg: var(--lcars-color-anakiwa); }
+    [data-lcars-color="blue-2"] { --lcars-chrome-bg: var(--lcars-color-bavaria-blue); }
+    [data-lcars-color="blue-3"] { --lcars-chrome-bg: var(--lcars-color-baltic-blue); }
+    [data-lcars-color="blue-4"] { --lcars-chrome-bg: var(--lcars-color-dark-midnight-blue); }
+    [data-lcars-color="green-1"] { --lcars-chrome-bg: var(--lcars-color-grayish-green); }
+    [data-lcars-color="green-2"] { --lcars-chrome-bg: var(--lcars-color-carribean-green); }
+    [data-lcars-color="green-3"] { --lcars-chrome-bg: var(--lcars-color-dark-cyan); }
+    [data-lcars-color="green-4"] { --lcars-chrome-bg: var(--lcars-color-very-dark-cyan); }
+
+    /* the whole palette */
+    [data-lcars-color="black"] { --lcars-chrome-bg: var(--lcars-color-black); }
+    [data-lcars-color="navy-blue"] { --lcars-chrome-bg: var(--lcars-color-navy-blue); }
+    [data-lcars-color="strong-blue"] { --lcars-chrome-bg: var(--lcars-color-strong-blue); }
+    [data-lcars-color="pure-blue"] { --lcars-chrome-bg: var(--lcars-color-pure-blue); }
+    [data-lcars-color="blue"] { --lcars-chrome-bg: var(--lcars-color-blue); }
+    [data-lcars-color="dark-midnight-blue"] { --lcars-chrome-bg: var(--lcars-color-dark-midnight-blue); }
+    [data-lcars-color="nearly-pure-blue"] { --lcars-chrome-bg: var(--lcars-color-nearly-pure-blue); }
+    [data-lcars-color="very-dark-cyan"] { --lcars-chrome-bg: var(--lcars-color-very-dark-cyan); }
+    [data-lcars-color="baltic-blue"] { --lcars-chrome-bg: var(--lcars-color-baltic-blue); }
+    [data-lcars-color="mostly-pure-blue"] { --lcars-chrome-bg: var(--lcars-color-mostly-pure-blue); }
+    [data-lcars-color="dark-cyan"] { --lcars-chrome-bg: var(--lcars-color-dark-cyan); }
+    [data-lcars-color="carribean-green"] { --lcars-chrome-bg: var(--lcars-color-carribean-green); }
+    [data-lcars-color="pure-green"] { --lcars-chrome-bg: var(--lcars-color-pure-green); }
+    [data-lcars-color="monochrome-green-2"] { --lcars-chrome-bg: var(--lcars-color-monochrome-green-2); }
+    [data-lcars-color="monochrome-green-3"] { --lcars-chrome-bg: var(--lcars-color-monochrome-green-3); }
+    [data-lcars-color="cyan-blue"] { --lcars-chrome-bg: var(--lcars-color-cyan-blue); }
+    [data-lcars-color="gray"] { --lcars-chrome-bg: var(--lcars-color-gray); }
+    [data-lcars-color="main-blue"] { --lcars-chrome-bg: var(--lcars-color-main-blue); }
+    [data-lcars-color="monochrome-black"] { --lcars-chrome-bg: var(--lcars-color-monochrome-black); }
+    [data-lcars-color="very-dark-red"] { --lcars-chrome-bg: var(--lcars-color-very-dark-red); }
+    [data-lcars-color="dark-moderate-blue"] { --lcars-chrome-bg: var(--lcars-color-dark-moderate-blue); }
+    [data-lcars-color="azure-blue"] { --lcars-chrome-bg: var(--lcars-color-azure-blue); }
+    [data-lcars-color="mariner"] { --lcars-chrome-bg: var(--lcars-color-mariner); }
+    [data-lcars-color="dodger-blue-alt"] { --lcars-chrome-bg: var(--lcars-color-dodger-blue-alt); }
+    [data-lcars-color="bavaria-blue"] { --lcars-chrome-bg: var(--lcars-color-bavaria-blue); }
+    [data-lcars-color="monochrome-green-1"] { --lcars-chrome-bg: var(--lcars-color-monochrome-green-1); }
+    [data-lcars-color="monochrome-apple"] { --lcars-chrome-bg: var(--lcars-color-monochrome-apple); }
+    [data-lcars-color="saturated-blue"] { --lcars-chrome-bg: var(--lcars-color-saturated-blue); }
+    [data-lcars-color="indigo"] { --lcars-chrome-bg: var(--lcars-color-indigo); }
+    [data-lcars-color="moderate-blue"] { --lcars-chrome-bg: var(--lcars-color-moderate-blue); }
+    [data-lcars-color="black-swan"] { --lcars-chrome-bg: var(--lcars-color-black-swan); }
+    [data-lcars-color="dodger-blue"] { --lcars-chrome-bg: var(--lcars-color-dodger-blue); }
+    [data-lcars-color="blood-red"] { --lcars-chrome-bg: var(--lcars-color-blood-red); }
+    [data-lcars-color="dark-brown"] { --lcars-chrome-bg: var(--lcars-color-dark-brown); }
+    [data-lcars-color="eggplant"] { --lcars-chrome-bg: var(--lcars-color-eggplant); }
+    [data-lcars-color="lead-gray"] { --lcars-chrome-bg: var(--lcars-color-lead-gray); }
+    [data-lcars-color="danub"] { --lcars-chrome-bg: var(--lcars-color-danub); }
+    [data-lcars-color="monochrome-apple-c"] { --lcars-chrome-bg: var(--lcars-color-monochrome-apple-c); }
+    [data-lcars-color="cosmic"] { --lcars-chrome-bg: var(--lcars-color-cosmic); }
+    [data-lcars-color="steel-gray"] { --lcars-chrome-bg: var(--lcars-color-steel-gray); }
+    [data-lcars-color="tamarillo"] { --lcars-chrome-bg: var(--lcars-color-tamarillo); }
+    [data-lcars-color="very-light-blue"] { --lcars-chrome-bg: var(--lcars-color-very-light-blue); }
+    [data-lcars-color="chelsea-gem"] { --lcars-chrome-bg: var(--lcars-color-chelsea-gem); }
+    [data-lcars-color="very-soft-blue"] { --lcars-chrome-bg: var(--lcars-color-very-soft-blue); }
+    [data-lcars-color="crimson-red"] { --lcars-chrome-bg: var(--lcars-color-crimson-red); }
+    [data-lcars-color="orange-brown"] { --lcars-chrome-bg: var(--lcars-color-orange-brown); }
+    [data-lcars-color="lavender-purple"] { --lcars-chrome-bg: var(--lcars-color-lavender-purple); }
+    [data-lcars-color="cold-gray"] { --lcars-chrome-bg: var(--lcars-color-cold-gray); }
+    [data-lcars-color="anakiwa"] { --lcars-chrome-bg: var(--lcars-color-anakiwa); }
+    [data-lcars-color="blue-bell"] { --lcars-chrome-bg: var(--lcars-color-blue-bell); }
+    [data-lcars-color="melrose"] { --lcars-chrome-bg: var(--lcars-color-melrose); }
+    [data-lcars-color="medium-carmine"] { --lcars-chrome-bg: var(--lcars-color-medium-carmine); }
+    [data-lcars-color="rust"] { --lcars-chrome-bg: var(--lcars-color-rust); }
+    [data-lcars-color="bourbon"] { --lcars-chrome-bg: var(--lcars-color-bourbon); }
+    [data-lcars-color="husk"] { --lcars-chrome-bg: var(--lcars-color-husk); }
+    [data-lcars-color="free-speech-red"] { --lcars-chrome-bg: var(--lcars-color-free-speech-red); }
+    [data-lcars-color="rangoon-red"] { --lcars-chrome-bg: var(--lcars-color-rangoon-red); }
+    [data-lcars-color="chestnut-rose"] { --lcars-chrome-bg: var(--lcars-color-chestnut-rose); }
+    [data-lcars-color="hopbush"] { --lcars-chrome-bg: var(--lcars-color-hopbush); }
+    [data-lcars-color="strong-orange"] { --lcars-chrome-bg: var(--lcars-color-strong-orange); }
+    [data-lcars-color="desaturated-red"] { --lcars-chrome-bg: var(--lcars-color-desaturated-red); }
+    [data-lcars-color="chinese-silver"] { --lcars-chrome-bg: var(--lcars-color-chinese-silver); }
+    [data-lcars-color="grayish-green"] { --lcars-chrome-bg: var(--lcars-color-grayish-green); }
+    [data-lcars-color="periwinkle"] { --lcars-chrome-bg: var(--lcars-color-periwinkle); }
+    [data-lcars-color="red-damask"] { --lcars-chrome-bg: var(--lcars-color-red-damask); }
+    [data-lcars-color="very-light-gray"] { --lcars-chrome-bg: var(--lcars-color-very-light-gray); }
+    [data-lcars-color="sandy-brown"] { --lcars-chrome-bg: var(--lcars-color-sandy-brown); }
+    [data-lcars-color="sunset-orange"] { --lcars-chrome-bg: var(--lcars-color-sunset-orange); }
+    [data-lcars-color="pure-red"] { --lcars-chrome-bg: var(--lcars-color-pure-red); }
+    [data-lcars-color="bittersweet"] { --lcars-chrome-bg: var(--lcars-color-bittersweet); }
+    [data-lcars-color="bright-coral"] { --lcars-chrome-bg: var(--lcars-color-bright-coral); }
+    [data-lcars-color="very-light-red"] { --lcars-chrome-bg: var(--lcars-color-very-light-red); }
+    [data-lcars-color="atomic-tangerine"] { --lcars-chrome-bg: var(--lcars-color-atomic-tangerine); }
+    [data-lcars-color="neon-carrot"] { --lcars-chrome-bg: var(--lcars-color-neon-carrot); }
+    [data-lcars-color="orange-peel"] { --lcars-chrome-bg: var(--lcars-color-orange-peel); }
+    [data-lcars-color="pale-magenta"] { --lcars-chrome-bg: var(--lcars-color-pale-magenta); }
+    [data-lcars-color="very-light-pink"] { --lcars-chrome-bg: var(--lcars-color-very-light-pink); }
+    [data-lcars-color="light-salmon-pink"] { --lcars-chrome-bg: var(--lcars-color-light-salmon-pink); }
+    [data-lcars-color="all-gold"] { --lcars-chrome-bg: var(--lcars-color-all-gold); }
+    [data-lcars-color="patient-pink"] { --lcars-chrome-bg: var(--lcars-color-patient-pink); }
+    [data-lcars-color="amber"] { --lcars-chrome-bg: var(--lcars-color-amber); }
+    [data-lcars-color="pale-red"] { --lcars-chrome-bg: var(--lcars-color-pale-red); }
+    [data-lcars-color="light-amber"] { --lcars-chrome-bg: var(--lcars-color-light-amber); }
+    [data-lcars-color="golden-tanoi"] { --lcars-chrome-bg: var(--lcars-color-golden-tanoi); }
+    [data-lcars-color="peach-orange"] { --lcars-chrome-bg: var(--lcars-color-peach-orange); }
+    [data-lcars-color="light-red"] { --lcars-chrome-bg: var(--lcars-color-light-red); }
+    [data-lcars-color="medium-yellow"] { --lcars-chrome-bg: var(--lcars-color-medium-yellow); }
+    [data-lcars-color="very-pale-red"] { --lcars-chrome-bg: var(--lcars-color-very-pale-red); }
+    [data-lcars-color="laser-lemon"] { --lcars-chrome-bg: var(--lcars-color-laser-lemon); }
+    [data-lcars-color="pale-canary"] { --lcars-chrome-bg: var(--lcars-color-pale-canary); }
+    [data-lcars-color="white"] { --lcars-chrome-bg: var(--lcars-color-white); }
+}

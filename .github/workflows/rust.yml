@@ -1,0 +1,70 @@
+# The Rust library and gallery in rust/: generated files, format, lints, tests, and the comparison with the gallery on the JVM. The
+# dependencies are checked every day, too, as new vulnerabilities become known without a commit.
+name: rust
+
+on:
+  pull_request:
+    paths: [rust/**, kte/**, components/**, gallery/**, jvm/**, tools/compare-galleries.sh, .github/workflows/rust.yml]
+  push:
+    branches: [main]
+    paths: [rust/**, kte/**, components/**, gallery/**, jvm/**, tools/compare-galleries.sh, .github/workflows/rust.yml]
+  schedule:
+    - cron: "38 5 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Rust is part of the image of the runner.
+      - name: The generated files are up to date
+        run: |
+          ./generate.sh
+          git diff --stat --exit-code || { echo "::error::run rust/generate.sh and commit the result"; exit 1; }
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace
+      - name: Oldest supported Rust
+        run: |
+          version=$(sed -n 's/^rust-version = "\(.*\)"$/\1/p' Cargo.toml)
+          rustup toolchain install "$version" --profile minimal
+          cargo "+$version" check --locked --workspace
+
+  compare:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: tools/compare-galleries.sh
+
+  deny:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        with:
+          manifest-path: rust/Cargo.toml

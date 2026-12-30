@@ -1,0 +1,17 @@
+[package]
+name = "gallery"
+version = "0.0.0"
+description = "Serves every component on real pages, with live htmx round trips"
+publish = false
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+form_urlencoded = "1"
+htmxlcars = { path = "../htmxlcars" }
+# For the time zone of the system.
+jiff = { version = "0.2", default-features = false, features = ["std", "tz-system"] }
+kte-runtime = { path = "../../kte/runtime" }
+tokio = { version = "1", default-features = false, features = ["net", "rt-multi-thread"] }

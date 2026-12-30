@@ -15,6 +15,7 @@ components and how an app uses them.
 | `gallery` | the pages that show every component. Not in the JAR |
 | `jvm` | the Gradle build of the JAR, and the small server of the gallery for live round trips |
 | `kte` | `generator` turns kte into Rust, `runtime` is what the result calls, `check` tests both. Knows nothing of LCARS, its README lists what it supports |
+| `rust` | `htmxlcars` is the Rust library of the components, `gallery` serves the gallery without a JVM. `generated.rs` and `assets` come from `rust/generate.sh`: never edit them |
 | `tools` | the checks |
 
 ## Rules
@@ -45,3 +46,7 @@ components and how an app uses them.
 
 After a change in `kte` or in a template: `cd kte && cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings &&
 cargo test --workspace`. A template may only use what `kte-generator` supports.
+
+After a change in `components`, `gallery` or `kte/generator`: run `rust/generate.sh` and commit the result, then the same three
+cargo commands in `rust`, and `tools/compare-galleries.sh`: both galleries have to answer the same. A new page, endpoint or
+script also needs its line in `rust/gallery/src/main.rs` or `rust/htmxlcars/src/lib.rs`.
