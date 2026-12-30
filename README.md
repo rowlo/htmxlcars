@@ -42,7 +42,7 @@ In `jvm`:
 
 ```
 ./gradlew build                     # JAR in build/libs, every component rendered to build/gallery
-./gradlew publishToMavenLocal       # de.rowlo:htmxlcars:0.1.0-SNAPSHOT
+./gradlew publishToMavenLocal       # de.rowlo:htmxlcars:0.2.0-SNAPSHOT
 ./gradlew serveGallery              # the gallery with live htmx round trips, http://localhost:8080 (-Pport=…)
 ```
 
@@ -69,7 +69,7 @@ cargo run --package gallery         # the gallery without a JVM, http://localhos
 Packages. A tag publishes the release of its version, there and as a GitHub release with the JAR:
 
 ```
-git tag v0.1.0 && git push origin v0.1.0        # de.rowlo:htmxlcars:0.1.0
+git tag v0.2.0 && git push origin v0.2.0        # de.rowlo:htmxlcars:0.2.0
 ```
 
 The tag is also the release of the Rust library, so its version in `rust/htmxlcars/Cargo.toml` has to be the same. After a
@@ -77,16 +77,16 @@ release, raise it there, and the snapshot version in `jvm/build.gradle.kts`.
 
 ## Use it in an app
 
-For an app with Spring Boot, jte 3.2 and the Gradle plugin `gg.jte.gradle`. In `build.gradle.kts`, with `mavenLocal()` in the
-repositories, or `includeBuild("../htmxlcars/jvm")` in `settings.gradle.kts`. The published JARs are in the Maven repository
-`https://maven.pkg.github.com/rowlo/htmxlcars`, which wants a GitHub user and a token with `read:packages` even for reading.
+For an app with Spring Boot, jte 3.2 and the Gradle plugin `gg.jte.gradle`. The JARs are in the Maven repository
+`https://maven.pkg.github.com/rowlo/htmxlcars`, which wants a GitHub user and a token with `read:packages` even for reading. To
+work on both, use `includeBuild("../htmxlcars/jvm")` in `settings.gradle.kts` instead. In `build.gradle.kts`:
 
 ```kotlin
 val lcars = configurations.create("lcars")
 configurations.runtimeOnly { extendsFrom(lcars) }               // serves /lcars/lcars.css
 
 dependencies {
-    lcars("de.rowlo:htmxlcars:0.1.0-SNAPSHOT")
+    lcars("de.rowlo:htmxlcars:0.1.0")
 }
 
 val unpackLcarsTemplates = tasks.register<Sync>("unpackLcarsTemplates") {
