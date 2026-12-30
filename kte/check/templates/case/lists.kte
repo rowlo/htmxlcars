@@ -1,0 +1,3 @@
+@template.part.lists()
+@template.part.lists(items = listOf("a", "b"), names = mapOf("a" to "Alpha", "c" to "<C>"))
+@for(part in "x,y,z".split(","))(${part})@endfor

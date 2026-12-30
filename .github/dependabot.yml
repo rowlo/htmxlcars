@@ -13,6 +13,14 @@ updates:
       # Has to be the version that jte-kotlin brings along, so it changes together with jte, by hand.
       - dependency-name: "org.jetbrains.kotlin:*"
 
+  - package-ecosystem: cargo
+    directory: /kte
+    schedule:
+      interval: monthly
+    groups:
+      cargo:
+        patterns: ["*"]
+
   # The actions are pinned to a commit, for which GitHub sends no alert: only these pull requests keep them current.
   - package-ecosystem: github-actions
     directory: /

@@ -35,6 +35,7 @@ them beside its own and compiles both together. That also gives completion in th
 | `components` | templates, stylesheet, scripts and font: the source of everything |
 | `gallery` | the pages that show every component |
 | `jvm` | the Gradle build: the JAR, and the server of the gallery |
+| `kte` | the crates `kte-generator` and `kte-runtime`: they turn kte templates into Rust, for an app without a JVM. Independent of LCARS, with a [README](kte/README.md) of its own |
 
 In `jvm`:
 

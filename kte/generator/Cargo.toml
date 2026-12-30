@@ -1,0 +1,8 @@
+[package]
+name = "kte-generator"
+version = "0.1.0"
+description = "Turns kte templates, the Kotlin templates of jte, into plain Rust functions"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true

@@ -1,0 +1,8 @@
+@param items: List<String> = listOf()
+@param names: Map<String, String> = mapOf()
+@for(item in items)[${item}=${names[item] ?: "none"}]@endfor
+@for((index, item) in items.withIndex())${index + 1}/${items.size}:${item} @endfor
+@for((key, value) in names)${key}>${value};@endfor
+@for(entry in names.entries)${entry.key}-${entry.value};@endfor
+@if("b" in items)has b@endif @if("x" !in items)no x@endif
+${items.joinToString("+")} ${(items + listOf("end")).joinToString()}

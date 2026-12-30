@@ -1,0 +1,3 @@
+@template.part.attributes()
+@template.part.attributes(id = "x\"'<&>", size = 3, ratio = 2.0, on = true, type = "a'b")
+<a href="${"javascript:alert(1)"}">bad</a><a href="${"/a?b=1&c=2"}">good</a>

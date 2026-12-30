@@ -1,0 +1,6 @@
+@param id: String? = null
+@param size: Int? = null
+@param ratio: Double = 0.5
+@param on: Boolean = false
+@param type: String = "text"
+<input id="${id}" size="${size}" data-ratio="${ratio}" aria-label="${on}" disabled="${on}" type="${type}" class="a ${type} b">
