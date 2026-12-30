@@ -1,7 +1,7 @@
 [package]
 name = "htmxlcars"
 # The one of the JAR, see jvm/build.gradle.kts.
-version = "0.1.0"
+version = "0.2.0"
 description = "LCARS components for apps with htmx 4: functions that write HTML, and the stylesheet, font and scripts"
 edition.workspace = true
 rust-version.workspace = true

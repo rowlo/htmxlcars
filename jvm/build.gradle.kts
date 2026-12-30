@@ -7,7 +7,7 @@ plugins {
 
 group = "de.rowlo"
 // A release takes its version from the git tag, see .github/workflows/build.yml.
-version = providers.gradleProperty("releaseVersion").getOrElse("0.1.0-SNAPSHOT")
+version = providers.gradleProperty("releaseVersion").getOrElse("0.2.0-SNAPSHOT")
 
 // ---------------------------------------------------------------- the JAR
 //
