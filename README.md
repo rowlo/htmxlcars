@@ -2,10 +2,11 @@
 
 ## tl;dr
 
-Run this and see it live on <http://localhost:8080>:
+Run one of these and see it live on <http://localhost:8080>:
 
 ```
-cd jvm && ./gradlew serveGallery
+cd jvm && ./gradlew serveGallery            # with Java
+cd rust && cargo run --package gallery      # with Rust
 ```
 
 ## What it is
