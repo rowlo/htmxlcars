@@ -25,11 +25,11 @@ pub(crate) enum Type {
     MultiMap,
     Entry,
     Range,
-    Time,
-    /// `&DateTime`
-    DateTime,
-    /// `DateTime`
-    OwnedDateTime,
+    LocalTime,
+    /// `&ZonedDateTime`
+    ZonedDateTime,
+    /// `ZonedDateTime`
+    OwnedZonedDateTime,
     Opt(Box<Type>),
     Indexed(Box<Type>),
     Keys,
@@ -53,9 +53,9 @@ impl Type {
             "&[&str]" => List,
             "&[(&str, &str)]" => Map,
             "&[(&str, &[&str])]" => MultiMap,
-            "Time" => Time,
-            "&DateTime" => DateTime,
-            "DateTime" => OwnedDateTime,
+            "LocalTime" => LocalTime,
+            "&ZonedDateTime" => ZonedDateTime,
+            "ZonedDateTime" => OwnedZonedDateTime,
             _ => return Err(format!("unsupported type {name}")),
         })
     }
@@ -73,8 +73,8 @@ impl Type {
             "List<String>" => List,
             "Map<String, String>" => Map,
             "Map<String, List<String>>" => MultiMap,
-            "LocalTime" => Time,
-            "ZonedDateTime" => DateTime,
+            "LocalTime" => LocalTime,
+            "ZonedDateTime" => ZonedDateTime,
             _ => return Err(format!("unsupported type {name}")),
         })
     }
@@ -90,8 +90,8 @@ impl Type {
             List => "&'a [&'a str]".into(),
             Map => "&'a [(&'a str, &'a str)]".into(),
             MultiMap => "&'a [(&'a str, &'a [&'a str])]".into(),
-            Time => "rt::Time".into(),
-            DateTime => "&'a rt::DateTime".into(),
+            LocalTime => "rt::LocalTime".into(),
+            ZonedDateTime => "&'a rt::ZonedDateTime".into(),
             Opt(inner) => format!("Option<{}>", inner.rust()),
             other => unreachable!("{other:?} is no type of a parameter"),
         }
@@ -106,8 +106,8 @@ impl Type {
             List => "List<String>".into(),
             Map => "Map<String, String>".into(),
             MultiMap => "Map<String, List<String>>".into(),
-            Time => "LocalTime".into(),
-            DateTime | OwnedDateTime => "ZonedDateTime".into(),
+            LocalTime => "LocalTime".into(),
+            ZonedDateTime | OwnedZonedDateTime => "ZonedDateTime".into(),
             Opt(inner) => format!("{}?", inner.name()),
             Function(..) => "function".into(),
             other => format!("{other:?}"),
@@ -553,7 +553,7 @@ impl Emitter<'_> {
                 let (borrow, kind) = match kind {
                     Null => return Err("a val needs a value that is not always null".into()),
                     Owned => (format!("\nlet {rust} = {rust}.as_str();"), Str),
-                    OwnedDateTime => (format!("\nlet {rust} = &{rust};"), DateTime),
+                    OwnedZonedDateTime => (format!("\nlet {rust} = &{rust};"), ZonedDateTime),
                     Opt(inner) if *inner == Owned => (format!("\nlet {rust} = {rust}.as_deref();"), Opt(Box::new(Str))),
                     kind => (String::new(), kind),
                 };
@@ -689,7 +689,7 @@ impl Emitter<'_> {
     fn coerce(&mut self, (code, from): Value, to: &Type) -> Result<String> {
         Ok(match (&from, to) {
             (from, to) if from == to => code,
-            (Owned, Str) | (OwnedDateTime, DateTime) => format!("&{}", self.hoist(&code)),
+            (Owned, Str) | (OwnedZonedDateTime, ZonedDateTime) => format!("&{}", self.hoist(&code)),
             (Str, Owned) => format!("{code}.to_string()"),
             (Int, Double) => as_double(&code),
             (Null, Opt(_)) => "None".into(),
@@ -1083,15 +1083,15 @@ impl Emitter<'_> {
                 let body = self.scoped(&[("it".into(), Str)], |emitter| emitter.text(body))?;
                 (format!("&{code}.iter().map(|&it| (it, {body})).collect::<Vec<_>>()"), Map)
             }
-            (Time, "format", [Expr::Call(function, pattern)])
+            (LocalTime, "format", [Expr::Call(function, pattern)])
                 if matches!(&**function, Expr::Member(_, name, false) if name == "ofPattern") && pattern.len() == 1 =>
             {
                 (format!("rt::time({code}, {})", self.text(&pattern[0])?), Owned)
             }
-            (DateTime | OwnedDateTime, "year", []) => (format!("i32::from({code}.year())"), Int),
-            (DateTime | OwnedDateTime, "dayOfYear", []) => (format!("i32::from({code}.day_of_year())"), Int),
-            (DateTime | OwnedDateTime, "toLocalTime", []) => (format!("{code}.time()"), Time),
-            (Time, "toSecondOfDay", []) => (format!("rt::second_of_day({code})"), Int),
+            (ZonedDateTime | OwnedZonedDateTime, "year", []) => (format!("i32::from({code}.year())"), Int),
+            (ZonedDateTime | OwnedZonedDateTime, "dayOfYear", []) => (format!("i32::from({code}.day_of_year())"), Int),
+            (ZonedDateTime | OwnedZonedDateTime, "toLocalTime", []) => (format!("{code}.time()"), LocalTime),
+            (LocalTime, "toSecondOfDay", []) => (format!("rt::second_of_day({code})"), Int),
             _ => return Err(format!("{name} with {} arguments on a {} is not supported", arguments.len(), kind.name()).into()),
         })
     }
