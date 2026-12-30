@@ -2276,7 +2276,7 @@ pub mod widgets {
     /// The time of the server in 24 hours. With `hxGet`, an endpoint that renders this template again, it refreshes itself `every` few seconds.
     #[derive(Clone, Copy)]
     pub struct Clock<'a> {
-        pub time: rt::Time,
+        pub time: rt::LocalTime,
         pub id: &'a str,
         pub pattern: &'a str,
         pub large: bool,
@@ -2285,7 +2285,7 @@ pub mod widgets {
     }
 
     impl<'a> Clock<'a> {
-        pub fn new(time: rt::Time) -> Self {
+        pub fn new(time: rt::LocalTime) -> Self {
             Self { time, id: "lcars-clock", pattern: "HH:mm", large: false, hx_get: None, every: "10s" }
         }
 
@@ -2309,7 +2309,7 @@ pub mod widgets {
     /// The stardate of htmLCARS: 40500 at the start of 1987, 1000 units for each year. A unit lasts almost nine hours, so a tenth changes every 53 minutes. With `hxGet` it refreshes itself, as the clock does.
     #[derive(Clone, Copy)]
     pub struct Stardate<'a> {
-        pub at: &'a rt::DateTime,
+        pub at: &'a rt::ZonedDateTime,
         pub id: &'a str,
         pub large: bool,
         pub hx_get: Option<&'a str>,
@@ -2317,7 +2317,7 @@ pub mod widgets {
     }
 
     impl<'a> Stardate<'a> {
-        pub fn new(at: &'a rt::DateTime) -> Self {
+        pub fn new(at: &'a rt::ZonedDateTime) -> Self {
             Self { at, id: "lcars-stardate", large: false, hx_get: None, every: "60s" }
         }
 

@@ -1,11 +1,11 @@
 //! What the templates call as `LocalTime.now()` and `ZonedDateTime.now()`.
 
-use htmxlcars::{DateTime, Time};
+use htmxlcars::{LocalTime, ZonedDateTime};
 
-pub fn date_time() -> DateTime {
-    DateTime::now()
+pub fn zoned_date_time() -> ZonedDateTime {
+    ZonedDateTime::now()
 }
 
-pub fn time() -> Time {
-    date_time().time()
+pub fn local_time() -> LocalTime {
+    zoned_date_time().time()
 }

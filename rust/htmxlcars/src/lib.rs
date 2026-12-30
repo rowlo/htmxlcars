@@ -11,7 +11,7 @@
 #[rustfmt::skip]
 mod generated;
 pub use generated::*;
-pub use kte_runtime::{Content, DateTime, Time};
+pub use kte_runtime::{Content, LocalTime, ZonedDateTime};
 
 /// A file that the app has to serve at `path`.
 #[derive(Debug, Clone, Copy)]

@@ -5,11 +5,11 @@ pub type Content<'a> = &'a dyn Fn(&mut String);
 
 /// `java.time.LocalTime`
 #[cfg(feature = "time")]
-pub type Time = jiff::civil::Time;
+pub type LocalTime = jiff::civil::Time;
 
 /// `java.time.ZonedDateTime`
 #[cfg(feature = "time")]
-pub type DateTime = jiff::ZonedDateTime;
+pub type ZonedDateTime = jiff::ZonedDateTime;
 
 /// Empty content.
 pub fn nothing(_: &mut String) {}
@@ -125,13 +125,13 @@ pub fn capitalized(text: &str) -> String {
 }
 
 #[cfg(feature = "time")]
-pub fn second_of_day(time: Time) -> i32 {
+pub fn second_of_day(time: LocalTime) -> i32 {
     i32::from(time.hour()) * 3600 + i32::from(time.minute()) * 60 + i32::from(time.second())
 }
 
 /// `DateTimeFormatter`, only with the letters HH, mm and ss. All others stay as they are.
 #[cfg(feature = "time")]
-pub fn time(time: Time, pattern: &str) -> String {
+pub fn time(time: LocalTime, pattern: &str) -> String {
     pattern
         .replace("HH", &format!("{:02}", time.hour()))
         .replace("mm", &format!("{:02}", time.minute()))

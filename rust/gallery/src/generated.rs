@@ -23,7 +23,7 @@ pub mod api {
                 large: true,
                 hx_get: Some("/api/clock"),
                 every: "1s",
-                ..htmxlcars::widgets::Clock::new(crate::clock::time())
+                ..htmxlcars::widgets::Clock::new(crate::clock::local_time())
             }
             .render(out);
             out.push('\n');
@@ -87,7 +87,7 @@ pub mod api {
         pub fn render(&self, out: &mut String) {
             let Self { query } = *self;
             out.push('\n');
-            let kte_part1 = crate::clock::date_time();
+            let kte_part1 = crate::clock::zoned_date_time();
             htmxlcars::widgets::Stardate {
                 large: true,
                 hx_get: Some("/api/stardate"),
@@ -502,7 +502,7 @@ pub mod pages {
                 };
                 let kte_part4 = |out: &mut String| {
                     out.push_str("\n            <h1>Astrometrics</h1>\n            <p>Stardate ");
-                    let kte_part3 = crate::clock::date_time();
+                    let kte_part3 = crate::clock::zoned_date_time();
                     htmxlcars::widgets::Stardate::new(&kte_part3).render(out);
                     out.push_str("</p>\n            ");
                     htmxlcars::components::Meter::new("Scan", 47.0).render(out);
@@ -1841,7 +1841,7 @@ pub mod pages {
                             large: true,
                             hx_get: Some("/api/clock"),
                             every: "1s",
-                            ..htmxlcars::widgets::Clock::new(crate::clock::time())
+                            ..htmxlcars::widgets::Clock::new(crate::clock::local_time())
                         }
                         .render(out);
                         out.push_str("\n        ");
@@ -1854,7 +1854,7 @@ pub mod pages {
                     out.push_str("\n        ");
                     let kte_part3 = |out: &mut String| {
                         out.push_str("\n            ");
-                        let kte_part2 = crate::clock::date_time();
+                        let kte_part2 = crate::clock::zoned_date_time();
                         htmxlcars::widgets::Stardate {
                             large: true,
                             hx_get: Some("/api/stardate"),

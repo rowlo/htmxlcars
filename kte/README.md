@@ -56,8 +56,10 @@ One statement a line, `#` starts a comment, folders are relative to the file.
 | `fun <Object>.<name> = <path>(<types>) -> <type>` | a function of the app that templates call |
 | `val <Object>.<name> = <path>: <type>` | a value of the app that templates read |
 
-Types are `bool`, `i32`, `f64`, `&str`, `String`, `&[&str]`, `&[(&str, &str)]`, `&[(&str, &[&str])]`, `Time`, `&DateTime`,
-`DateTime` and `Option<…>`. `--set <token>=<value>` replaces a text in every template, such as the hash of a stylesheet.
+Types are `bool`, `i32`, `f64`, `&str`, `String`, `&[&str]`, `&[(&str, &str)]`, `&[(&str, &[&str])]`, `LocalTime`,
+`&ZonedDateTime`, `ZonedDateTime` and `Option<…>`. `kte-runtime` exports both types for time.
+
+`--set <token>=<value>` replaces a text in every template, such as the hash of a stylesheet.
 
 ## What it supports
 
