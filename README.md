@@ -36,6 +36,7 @@ them beside its own and compiles both together. That also gives completion in th
 | `gallery` | the pages that show every component |
 | `jvm` | the Gradle build: the JAR, and the server of the gallery |
 | `kte` | the crates `kte-generator` and `kte-runtime`: they turn kte templates into Rust, for an app without a JVM. Independent of LCARS, with a [README](kte/README.md) of its own |
+| `rust` | the Rust library `htmxlcars`, and the same gallery in Rust |
 
 In `jvm`:
 
@@ -51,6 +52,15 @@ In the root folder:
 tools/rules.sh                      # conventions
 tools/screenshot-gallery.sh         # every page at six viewports: overflow, contrast, touch size (Docker)
 tools/walk-gallery.sh               # htmx round trips, dialog, menu, focus in a real browser (Docker)
+tools/compare-galleries.sh          # the galleries on the JVM and in Rust give the same answers
+```
+
+In `rust`:
+
+```
+./generate.sh                       # templates and stylesheet to Rust, after a change in components or gallery
+cargo test --workspace
+cargo run --package gallery         # the gallery without a JVM, http://localhost:8080 (or: -- <port>)
 ```
 
 ### Releases
@@ -62,7 +72,8 @@ Packages. A tag publishes the release of its version, there and as a GitHub rele
 git tag v0.1.0 && git push origin v0.1.0        # de.rowlo:htmxlcars:0.1.0
 ```
 
-After a release, raise the snapshot version in `jvm/build.gradle.kts`.
+The tag is also the release of the Rust library, so its version in `rust/htmxlcars/Cargo.toml` has to be the same. After a
+release, raise it there, and the snapshot version in `jvm/build.gradle.kts`.
 
 ## Use it in an app
 
@@ -142,6 +153,34 @@ Content-Security-Policy. `document` links the stylesheet with a hash of its cont
 - An `id` on a control lets htmx give the focus back after a swap.
 - No component carries a `style` attribute, a script or `hx-on`, so none needs `unsafe-inline` in a
   Content-Security-Policy.
+
+## Use it in a Rust app
+
+The same components as functions that write HTML, with the same output. No JVM, no macro, no generator in the build:
+
+```toml
+[dependencies]
+htmxlcars = { git = "https://github.com/rowlo/htmxlcars", tag = "v0.1.0" }
+```
+
+Every template is a struct: `lcars.components.button-list` is `htmxlcars::components::ButtonList`. `new` takes the parameters
+without a default, all others are fields in snake case. A `Content` is a closure that writes:
+
+```rust
+use htmxlcars::{components::Button, layouts::Document};
+
+let mut html = String::new();
+Document::new("Wallbox", &|out| {
+    Button { label: "History", href: Some("/history"), color: Some("hopbush"), ..Button::new() }.render(out);
+})
+.render(&mut html);
+```
+
+The app serves the files in `htmxlcars::ASSETS`, each at its path, and brings htmx itself. `rust/gallery` does all of this with
+axum. The library works with any web framework, and its only dependency from outside is `jiff`, for clock and stardate. An app
+with kte templates of its own translates them with [kte-generator](kte/README.md).
+
+A closure has to escape text that it writes itself. The components escape what they get as a parameter.
 
 ## Components
 

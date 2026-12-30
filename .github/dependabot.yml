@@ -14,7 +14,7 @@ updates:
       - dependency-name: "org.jetbrains.kotlin:*"
 
   - package-ecosystem: cargo
-    directory: /kte
+    directories: [/kte, /rust]
     schedule:
       interval: monthly
     groups:

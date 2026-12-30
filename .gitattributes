@@ -1,0 +1,3 @@
+# GitHub folds these in a pull request.
+rust/*/src/generated.rs linguist-generated
+rust/htmxlcars/assets/lcars.css linguist-generated
