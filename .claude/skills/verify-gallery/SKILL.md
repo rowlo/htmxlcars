@@ -8,12 +8,12 @@ description: Use after any change to a template or stylesheet of htmxlcars, and 
 | Command | Proves | Needs |
 |---|---|---|
 | `tools/rules.sh` | the conventions of `AGENTS.md` | nothing |
-| `./gradlew build` | every template compiles from the finished JAR and renders | nothing |
+| `(cd jvm && ./gradlew build)` | every template compiles from the finished JAR and renders | nothing |
 | `tools/screenshot-gallery.sh [page …]` | no overflow, readable contrast, touch size, no console error, at six viewports | Docker |
 | `tools/walk-gallery.sh` | htmx round trips, dialog, menu, focus after a swap | Docker |
 
 1. Run them in this order. The last two do not depend on each other.
-2. **Look at the pictures** in `build/screenshots`: `<page>-<viewport>.png` is what a person sees first, `-full.png` the whole page. A green check does not see an ugly joint. Look at desktop, phone and phone-landscape of each page you touched, and at `themes` after a change of color.
+2. **Look at the pictures** in `jvm/build/screenshots`: `<page>-<viewport>.png` is what a person sees first, `-full.png` the whole page. A green check does not see an ugly joint. Look at desktop, phone and phone-landscape of each page you touched, and at `themes` after a change of color.
 3. A new interaction gets a step in `tools/walk-gallery.js`. Watch it fail once.
 
 ## Failures that mislead

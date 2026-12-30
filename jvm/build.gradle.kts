@@ -15,14 +15,18 @@ version = providers.gradleProperty("releaseVersion").getOrElse("0.1.0-SNAPSHOT")
 //   META-INF/resources/lcars/**     stylesheet, font, scripts, which Spring Boot and every servlet container serve at /lcars/
 //
 // It holds no class and has no dependency. The two below are for the IDE: without them it knows neither listOf nor Content in
-// a template.
+// a template. The source folder is for the IDE, too: it holds no Java, but makes the templates part of this project.
 
 dependencies {
     compileOnly(libs.jte.runtime)
     compileOnly(libs.kotlin.stdlib)
 }
 
-val stylesheets: File = file("src/main/css")
+val sources: File = file("../components")
+
+sourceSets.main { java.srcDir(File(sources, "jte")) }
+
+val stylesheets: File = File(sources, "css")
 
 // lcars.css with its imports inlined: one request instead of eleven.
 val stylesheet: String = File(stylesheets, "lcars.css").readText()
@@ -42,14 +46,14 @@ val bundleStylesheet = tasks.register<WriteText>("bundleStylesheet") {
 tasks.processResources {
     val hash = stylesheetHash
     inputs.property("stylesheetHash", hash)
-    from("src/main/jte") {
+    from(File(sources, "jte")) {
         into("jte")
         exclude(".jteroot") // marks the folder for the jte plugin of IntelliJ
         filter { line -> line.replace("@stylesheetHash@", hash) }
     }
-    into("META-INF/resources/lcars") { from(bundleStylesheet, "src/main/font") }
-    into("META-INF/resources/lcars/js") { from("src/main/js") }
-    into("META-INF") { from("LICENSE", "NOTICE.md") }
+    into("META-INF/resources/lcars") { from(bundleStylesheet, File(sources, "font")) }
+    into("META-INF/resources/lcars/js") { from(File(sources, "js")) }
+    into("META-INF") { from("../LICENSE", "../NOTICE.md") }
 }
 
 publishing {
@@ -74,7 +78,9 @@ publishing {
 // Every component on real pages. It takes the templates out of the finished JAR, the way an app does, so it proves the
 // JAR and not the source folder. `check` renders it: a template that does not compile or render fails the build.
 
-val gallery: SourceSet = sourceSets.create("gallery")
+val gallery: SourceSet = sourceSets.create("gallery") {
+    java.srcDir("../gallery/jte") // for the IDE, as above
+}
 
 dependencies {
     "galleryImplementation"(libs.jte.kotlin)
@@ -89,8 +95,8 @@ val galleryTemplates = tasks.register<Sync>("galleryTemplates") {
         eachFile { path = path.removePrefix("jte/") }
         includeEmptyDirs = false
     }
-    // lcars is a link to src/main/jte/lcars: the kte plugin of IntelliJ looks for templates below one .jteroot only.
-    from("src/gallery/jte") { exclude(".jteroot", "lcars") }
+    // lcars is a link to components/jte/lcars: the kte plugin of IntelliJ looks for templates below one .jteroot only.
+    from("../gallery/jte") { exclude(".jteroot", "lcars") }
     into(layout.buildDirectory.dir("gallery-templates"))
 }
 
@@ -116,7 +122,7 @@ tasks.register<JavaExec>("serveGallery") {
 }
 
 tasks.named<ProcessResources>(gallery.processResourcesTaskName) {
-    into("META-INF/resources") { from("src/gallery/static") }
+    into("META-INF/resources") { from("../gallery/static") }
 }
 
 tasks.check {

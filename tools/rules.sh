@@ -13,9 +13,9 @@ report() { # <rule> <matches>
     violations=1
 }
 
-templates=src/main/jte
-styles=src/main/css
-scripts=src/main/js
+templates=components/jte
+styles=components/css
+scripts=components/js
 
 report "no style attribute, script or inline handler in a component: a strict Content-Security-Policy refuses them" \
     "$(grep -rnE '\bstyle="|<script|\son[a-z]+="|\shx-on' "$templates" | grep -vE '/layouts/scripts\.kte:[0-9]+:<script src="[^"]+" defer nonce=')"
@@ -52,7 +52,7 @@ report "a script builds no markup from strings" \
 while IFS= read -r file; do
     name="${file#"$templates"/}"
     name="${name%.kte}"
-    grep -rqF "@template.${name//\//.}(" src/gallery/jte "$templates/lcars/layouts/document.kte" ||
+    grep -rqF "@template.${name//\//.}(" gallery/jte "$templates/lcars/layouts/document.kte" ||
         report "this template is on no gallery page, so nobody sees it break" "$file"
 done < <(find "$templates" -name '*.kte')
 

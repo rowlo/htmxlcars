@@ -5,7 +5,7 @@ description: Use before adding a template, a CSS class or a new HTML pattern to 
 
 # Check the LCARS components first
 
-1. List `src/main/jte/lcars/{layouts,components,widgets}`. Each template opens with its parameters and a comment on what it is for. The table in `README.md` is the overview, the gallery shows them all.
+1. List `components/jte/lcars/{layouts,components,widgets}`. Each template opens with its parameters and a comment on what it is for. The table in `README.md` is the overview, the gallery shows them all.
 2. Decide:
 
 | Situation | Do |

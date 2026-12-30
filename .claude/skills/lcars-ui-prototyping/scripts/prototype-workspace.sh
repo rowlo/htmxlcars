@@ -4,7 +4,7 @@
 #
 #   prototype-workspace.sh <folder> [port]
 #
-# The folder gets symlinks to src/main/css and the font, so an edit of a stylesheet shows on reload, and template.html as
+# The folder gets symlinks to components/css and the font, so an edit of a stylesheet shows on reload, and template.html as
 # index.html when it has none yet. Serves on 127.0.0.1:<port> (default 8098) in the foreground: start it in the background.
 
 set -euo pipefail
@@ -20,7 +20,7 @@ skill="$(cd "$(dirname "$0")/.." && pwd)"
 repository="$(cd "$skill/../../.." && pwd)"
 
 mkdir -p "$folder/lcars"
-for file in "$repository"/src/main/css/*.css "$repository"/src/main/font/*.ttf; do
+for file in "$repository"/components/css/*.css "$repository"/components/font/*.ttf; do
     ln -sfn "$file" "$folder/lcars/$(basename "$file")"
 done
 [[ -e "$folder/index.html" ]] || cp "$skill/template.html" "$folder/index.html"

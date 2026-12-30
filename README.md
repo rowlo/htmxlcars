@@ -5,7 +5,7 @@
 Run this and see it live on <http://localhost:8080>:
 
 ```
-./gradlew serveGallery
+cd jvm && ./gradlew serveGallery
 ```
 
 ## What it is
@@ -30,10 +30,23 @@ them beside its own and compiles both together. That also gives completion in th
 
 ## Build
 
+| | |
+|---|---|
+| `components` | templates, stylesheet, scripts and font: the source of everything |
+| `gallery` | the pages that show every component |
+| `jvm` | the Gradle build: the JAR, and the server of the gallery |
+
+In `jvm`:
+
 ```
 ./gradlew build                     # JAR in build/libs, every component rendered to build/gallery
 ./gradlew publishToMavenLocal       # de.rowlo:htmxlcars:0.1.0-SNAPSHOT
 ./gradlew serveGallery              # the gallery with live htmx round trips, http://localhost:8080 (-Pport=…)
+```
+
+In the root folder:
+
+```
 tools/rules.sh                      # conventions
 tools/screenshot-gallery.sh         # every page at six viewports: overflow, contrast, touch size (Docker)
 tools/walk-gallery.sh               # htmx round trips, dialog, menu, focus in a real browser (Docker)
@@ -48,12 +61,12 @@ Packages. A tag publishes the release of its version, there and as a GitHub rele
 git tag v0.1.0 && git push origin v0.1.0        # de.rowlo:htmxlcars:0.1.0
 ```
 
-After a release, raise the snapshot version in `build.gradle.kts`.
+After a release, raise the snapshot version in `jvm/build.gradle.kts`.
 
 ## Use it in an app
 
 For an app with Spring Boot, jte 3.2 and the Gradle plugin `gg.jte.gradle`. In `build.gradle.kts`, with `mavenLocal()` in the
-repositories, or `includeBuild("../htmxlcars")` in `settings.gradle.kts`. The published JARs are in the Maven repository
+repositories, or `includeBuild("../htmxlcars/jvm")` in `settings.gradle.kts`. The published JARs are in the Maven repository
 `https://maven.pkg.github.com/rowlo/htmxlcars`, which wants a GitHub user and a token with `read:packages` even for reading.
 
 ```kotlin
@@ -159,7 +172,7 @@ Each template opens with its parameters and a comment on their values.
 | `lcars.widgets` | |
 |---|---|
 | `clock`, `stardate` | refresh themselves with `hxGet` |
-| `calculator` | every key is a request, the server calculates. `src/gallery/java/gallery/Calculator.java` is an example |
+| `calculator` | every key is a request, the server calculates. `jvm/src/gallery/java/gallery/Calculator.java` is an example |
 
 Not taken over from htmLCARS: its Vue components as such. Radio, check and toggle buttons, clock, stardate and calculator are
 templates here, and `frame` does the work of the grid layout with media queries. Only its tiled view, which it takes on wide
@@ -176,7 +189,7 @@ and very low screens, does not appear by itself: that look is the layout `slide`
   `alert = true` with `alertLevel`.
 - **Links** have the color of the theme. The class `lcars-link-alt` gives a link the second one, for example for a term that
   opens its definition.
-- **Colors**: `color` takes the name of a palette color (`hopbush`, `golden-tanoi`, …; `src/main/css/tokens.css`) or a role
+- **Colors**: `color` takes the name of a palette color (`hopbush`, `golden-tanoi`, …; `components/css/tokens.css`) or a role
   of the theme (`primary`, `secondary-alt-1`, …). The text on it turns black or white by itself.
 - **Fonts**: titles, buttons and labels use the LCARS font (`--lcars-title-font`). Everything a person reads as a sentence uses
   Helvetica (`--lcars-text-font`): running text, a status, a tooltip.
@@ -184,7 +197,7 @@ and very low screens, does not appear by itself: that look is the layout `slide`
   Measures are custom properties, for example `--lcars-size`, the thickness of a bar.
 
 Some values differ from their source because they were hard to read: one gray, a few link colors (noted in
-`src/main/css/themes.css`), and white text on dark colors.
+`components/css/themes.css`), and white text on dark colors.
 
 ## Responsiveness
 
