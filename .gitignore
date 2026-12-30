@@ -3,10 +3,10 @@
 .env
 
 # Build output
-/build/
-/.gradle/
-/.kotlin/
-/jte-classes/
+build/
+.gradle/
+.kotlin/
+jte-classes/
 
 # Originals of recordings and other scratch files
 /tmp/

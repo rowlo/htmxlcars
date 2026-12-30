@@ -13,8 +13,8 @@ cd "$(dirname "$0")/.."
 
 playwright=1.56.1
 port="${PORT:-8097}"
-gradle="${GRADLE:-./gradlew}"
-mkdir -p build/screenshots
+gradle="${GRADLE:-jvm/gradlew}"
+mkdir -p jvm/build/screenshots
 
 if curl -s -o /dev/null "http://localhost:$port/"; then
     echo "port $port is taken, pass another one as PORT" >&2
@@ -22,20 +22,20 @@ if curl -s -o /dev/null "http://localhost:$port/"; then
 fi
 
 # --no-daemon, so that stopping this process also stops the server.
-"$gradle" --quiet serveGallery "-Pport=$port" >build/walk-gallery.log 2>&1 &
+"$gradle" -p jvm --quiet serveGallery "-Pport=$port" >jvm/build/walk-gallery.log 2>&1 &
 server=$!
 trap 'pkill -P "$server" 2>/dev/null || true; kill "$server" 2>/dev/null || true' EXIT
 
 for _ in $(seq 1 60); do
     curl -sf -o /dev/null "http://localhost:$port/" && break
-    kill -0 "$server" 2>/dev/null || { cat build/walk-gallery.log >&2; exit 1; }
+    kill -0 "$server" 2>/dev/null || { cat jvm/build/walk-gallery.log >&2; exit 1; }
     sleep 0.5
 done
 
 docker run --rm \
     --add-host=host.docker.internal:host-gateway \
     -v "$PWD/tools/walk-gallery.js:/walk-gallery.js:ro" \
-    -v "$PWD/build/screenshots:/shots" \
+    -v "$PWD/jvm/build/screenshots:/shots" \
     -v "htmxlcars-playwright-$playwright:/opt/playwright" \
     -e NODE_PATH=/opt/playwright/node_modules -e SHOTS=/shots -e "BASE=http://host.docker.internal:$port" \
     "mcr.microsoft.com/playwright:v$playwright-noble" \

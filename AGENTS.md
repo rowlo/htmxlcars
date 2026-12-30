@@ -9,17 +9,18 @@ components and how an app uses them.
 
 | | |
 |---|---|
-| `src/main/jte/lcars` | the templates |
-| `src/main/css` | one part file per group; `tokens.css` and `themes.css` hold all literal colors |
-| `src/main/js` | the scripts of tooltip and dial, versioned by file name |
-| `src/gallery` | the pages that show every component, and a small server for live round trips. Not in the JAR |
+| `components/jte/lcars` | the templates, the one source of every library built here |
+| `components/css` | one part file per group; `tokens.css` and `themes.css` hold all literal colors |
+| `components/js` | the scripts of tooltip and dial, versioned by file name |
+| `gallery` | the pages that show every component. Not in the JAR |
+| `jvm` | the Gradle build of the JAR, and the small server of the gallery for live round trips |
 | `tools` | the checks |
 
 ## Rules
 
 1. No `style` attribute, no `hx-on`. A native element (`dialog`, `popover`, `command`, `details`) before anything else, and a
    script only for what neither HTML, CSS nor htmx can do.
-2. A script is `src/main/js/<name>-<major>.<minor>.<patch>.js`, loaded by `layouts/scripts.kte`. **A change of its content is a
+2. A script is `components/js/<name>-<major>.<minor>.<patch>.js`, loaded by `layouts/scripts.kte`. **A change of its content is a
    new version in its name**: browsers keep the old file. No semicolons, no markup from strings, no inline style, listeners on
    the document, so that swapped-in content works.
 3. A parameter is a primitive, a `String`, a `Content`, a `Map<String, String>`, a `List<String>` or a type of `java.time`.
@@ -38,5 +39,5 @@ components and how an app uses them.
 
 ## Checks
 
-`tools/rules.sh && ./gradlew build`, then `tools/screenshot-gallery.sh` and `tools/walk-gallery.sh`. The skill
+`tools/rules.sh && (cd jvm && ./gradlew build)`, then `tools/screenshot-gallery.sh` and `tools/walk-gallery.sh`. The skill
 `verify-gallery` says what each proves. Look at the screenshots.

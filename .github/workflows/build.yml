@@ -38,13 +38,14 @@ jobs:
           java-version: 25
       - run: tools/rules.sh
       - run: ./gradlew build
+        working-directory: jvm
       - run: tools/screenshot-gallery.sh
       - run: tools/walk-gallery.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
           name: screenshots
-          path: build/screenshots
+          path: jvm/build/screenshots
           if-no-files-found: ignore
           retention-days: 7
 
@@ -65,6 +66,7 @@ jobs:
           distribution: temurin
           java-version: 25
       - run: ./gradlew publishAllPublicationsToGithubRepository
+        working-directory: jvm
         env:
           ORG_GRADLE_PROJECT_githubUsername: ${{ github.actor }}
           ORG_GRADLE_PROJECT_githubPassword: ${{ github.token }}
@@ -86,6 +88,7 @@ jobs:
           distribution: temurin
           java-version: 25
       - run: ./gradlew jar "-PreleaseVersion=${GITHUB_REF_NAME#v}"
+        working-directory: jvm
       # Before the package: a package version cannot be published twice, so everything that may fail comes first.
       - name: Create the GitHub release
         env:
@@ -94,8 +97,9 @@ jobs:
           options=(--verify-tag --generate-notes)
           [[ "$GITHUB_REF_NAME" == *-* ]] && options+=(--prerelease)
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" "${options[@]}"
-          gh release upload "$GITHUB_REF_NAME" "build/libs/htmxlcars-${GITHUB_REF_NAME#v}.jar" --clobber
+          gh release upload "$GITHUB_REF_NAME" "jvm/build/libs/htmxlcars-${GITHUB_REF_NAME#v}.jar" --clobber
       - run: ./gradlew publishAllPublicationsToGithubRepository "-PreleaseVersion=${GITHUB_REF_NAME#v}"
+        working-directory: jvm
         env:
           ORG_GRADLE_PROJECT_githubUsername: ${{ github.actor }}
           ORG_GRADLE_PROJECT_githubPassword: ${{ github.token }}
