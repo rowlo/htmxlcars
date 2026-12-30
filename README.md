@@ -39,10 +39,22 @@ tools/screenshot-gallery.sh         # every page at six viewports: overflow, con
 tools/walk-gallery.sh               # htmx round trips, dialog, menu, focus in a real browser (Docker)
 ```
 
+### Releases
+
+`.github/workflows/build.yml` runs these checks on every pull request. A merge to `main` also publishes the snapshot to GitHub
+Packages. A tag publishes the release of its version, there and as a GitHub release with the JAR:
+
+```
+git tag v0.1.0 && git push origin v0.1.0        # de.rowlo:htmxlcars:0.1.0
+```
+
+After a release, raise the snapshot version in `build.gradle.kts`.
+
 ## Use it in an app
 
 For an app with Spring Boot, jte 3.2 and the Gradle plugin `gg.jte.gradle`. In `build.gradle.kts`, with `mavenLocal()` in the
-repositories, or `includeBuild("../htmxlcars")` in `settings.gradle.kts`:
+repositories, or `includeBuild("../htmxlcars")` in `settings.gradle.kts`. The published JARs are in the Maven repository
+`https://maven.pkg.github.com/rowlo/htmxlcars`, which wants a GitHub user and a token with `read:packages` even for reading.
 
 ```kotlin
 val lcars = configurations.create("lcars")
