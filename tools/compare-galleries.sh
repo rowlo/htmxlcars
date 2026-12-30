@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Serves the gallery on the JVM and in Rust, and sends the same requests to both: every page, every asset, and the endpoints
-# with usual and hostile input. Status, content type and body have to be the same, but for the time of day.
+# with usual and hostile input. Status, content type and body have to be the same, but for minutes and seconds.
 #
 #   tools/compare-galleries.sh          on the ports 8098 and 8099
 #
@@ -31,6 +31,9 @@ for port in "$java" "$rust"; do
 done
 trap stop EXIT
 
+# Not UTC, which a server also shows when it does not find the time zone.
+export TZ=Asia/Tokyo
+
 cargo build --quiet --locked --manifest-path rust/Cargo.toml --package gallery
 # --no-daemon, so that stopping this process also stops the server.
 jvm/gradlew -p jvm --no-daemon --quiet serveGallery "-Pport=$java" >"$work/java.log" 2>&1 &
@@ -57,7 +60,8 @@ ask() { # <path> [curl arguments]
     for name in java rust; do
         curl -s -b "$work/$name.cookies" -c "$work/$name.cookies" -o "$work/$name.body" "$@" \
             -w '%{http_code} %{content_type}\n' "http://localhost:${!name}$path" >"$work/$name"
-        sed -E 's/(id="lcars-(clock|stardate)"[^>]*>)[0-9:.]+/\1NOW/' "$work/$name.body" >>"$work/$name"
+        sed -E 's/(id="lcars-clock"[^>]*>[0-9]+):[0-9:]+/\1:NOW/; s/(id="lcars-stardate"[^>]*>[0-9]+)\.[0-9]+/\1.NOW/' \
+            "$work/$name.body" >>"$work/$name"
     done
     requests=$((requests + 1))
     if ! cmp -s "$work/java" "$work/rust"; then
