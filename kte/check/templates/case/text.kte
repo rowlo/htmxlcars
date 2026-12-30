@@ -1,0 +1,6 @@
+<!-- a comment --><%-- another
+one --%>mail@example.org costs 5$ @raw ${not} @if this @endraw end
+<script>if (1 < 2 && "a" > 'b') { run("@media") }</script>
+<style>a > b { color: red }</style>
+${"<b>\"quoted\" & 'single'</b>"} $unsafe{"<b>raw</b>"} <i lang='${mapOf("k" to "it's")["k"]}' dir='${mapOf("k" to "v")["x"]}' title='${"it's"}'>x</i>
+${"Umlaut ü → \$x \\ tab\tend"} ${" x ".trim()} ${"a-b".replace("-", "+")} ${"key=value".substringBefore("=")} ${"warp".replaceFirstChar { it.uppercase() }}

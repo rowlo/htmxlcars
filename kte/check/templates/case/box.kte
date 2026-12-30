@@ -1,0 +1,3 @@
+!{val name = "Data & <Lore>"}
+@template.part.box(title = name, content = @`<b>${name}</b>@if(name.contains("Lore")) brother@endif`)
+@template.part.box(title = "Plain", content = @`text`, footer = @`<i>${name.uppercase()}</i>`)

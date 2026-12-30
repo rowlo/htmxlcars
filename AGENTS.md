@@ -14,6 +14,7 @@ components and how an app uses them.
 | `components/js` | the scripts of tooltip and dial, versioned by file name |
 | `gallery` | the pages that show every component. Not in the JAR |
 | `jvm` | the Gradle build of the JAR, and the small server of the gallery for live round trips |
+| `kte` | `generator` turns kte into Rust, `runtime` is what the result calls, `check` tests both. Knows nothing of LCARS, its README lists what it supports |
 | `tools` | the checks |
 
 ## Rules
@@ -41,3 +42,6 @@ components and how an app uses them.
 
 `tools/rules.sh && (cd jvm && ./gradlew build)`, then `tools/screenshot-gallery.sh` and `tools/walk-gallery.sh`. The skill
 `verify-gallery` says what each proves. Look at the screenshots.
+
+After a change in `kte` or in a template: `cd kte && cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings &&
+cargo test --workspace`. A template may only use what `kte-generator` supports.

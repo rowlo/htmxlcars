@@ -16,3 +16,6 @@ jte-classes/
 *.iml
 .DS_Store
 /.claude/settings.local.json
+
+# Rust
+target/

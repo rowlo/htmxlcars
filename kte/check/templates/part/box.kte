@@ -1,0 +1,6 @@
+@import gg.jte.Content
+<%-- A box with a title. --%>
+@param title: String
+@param content: Content
+@param footer: Content? = null
+<section><h2>${title}</h2>${content}@if(footer != null)<footer>${footer}</footer>@endif</section>

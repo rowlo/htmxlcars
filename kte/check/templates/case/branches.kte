@@ -1,0 +1,7 @@
+@for(n in listOf("one", "two", "three"))
+@if(n == "one")1@elseif(n.startsWith("tw") && !n.isEmpty())2@else?@endif
+${if (n == "one") "first" else "later"}
+@endfor
+!{val some = mapOf("k" to "v")["k"]}
+@if(some == null)nothing@else${some}@endif
+${mapOf("k" to "v")["x"] ?: "default"}
