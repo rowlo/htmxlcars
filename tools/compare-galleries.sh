@@ -41,15 +41,19 @@ servers+=("$!")
 rust/target/debug/gallery "$rust" >"$work/rust.log" 2>&1 &
 servers+=("$!")
 
-for name in java rust; do
-    for _ in $(seq 1 120); do
-        curl -sf -o /dev/null "http://localhost:${!name}/" && continue 2
+# Up to three minutes: without a build before, Gradle first downloads itself and compiles everything.
+wait_for() { # <name> <process>
+    for _ in $(seq 1 360); do
+        curl -sf -o /dev/null "http://localhost:${!1}/" && return
+        kill -0 "$2" 2>/dev/null || break
         sleep 0.5
     done
-    echo "the gallery in $name does not answer" >&2
-    cat "$work/$name.log" >&2
+    echo "the gallery in $1 does not answer" >&2
+    cat "$work/$1.log" >&2
     exit 1
-done
+}
+wait_for java "${servers[0]}"
+wait_for rust "${servers[1]}"
 
 requests=0
 differences=0
