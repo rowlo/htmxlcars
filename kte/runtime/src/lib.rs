@@ -9,7 +9,7 @@ pub type Time = jiff::civil::Time;
 
 /// `java.time.ZonedDateTime`
 #[cfg(feature = "time")]
-pub type DateTime = jiff::Zoned;
+pub type DateTime = jiff::ZonedDateTime;
 
 /// Empty content.
 pub fn nothing(_: &mut String) {}

@@ -11,7 +11,8 @@ license.workspace = true
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
 form_urlencoded = "1"
 htmxlcars = { path = "../htmxlcars" }
-# For the time zone of the system.
-jiff = { version = "0.2", default-features = false, features = ["std", "tz-system"] }
+# The time zone of the system, and its rules: from the system, or from a bundle where it has none, as on Windows. Without the
+# rules every time is in UTC.
+jiff = { version = "1", default-features = false, features = ["std", "tz-system", "tzdb-bundle-platform", "tzdb-zoneinfo"] }
 kte-runtime = { path = "../../kte/runtime" }
 tokio = { version = "1", default-features = false, features = ["net", "rt-multi-thread"] }
