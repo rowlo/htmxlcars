@@ -1,6 +1,6 @@
 # Used by the gallery and by the IDE only. The published JAR has no dependency at all.
 [versions]
-jte = "3.2.5"
+jte = "3.3.0"
 # The one that jte-kotlin brings along.
 kotlin = "2.2.20"
 
